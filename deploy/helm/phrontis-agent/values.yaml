@@ -1,5 +1,5 @@
 image:
-  repository: ghcr.io/cursopic/phrontis-agent
+  repository: ghcr.io/cursopic/phrontis-agent-public
   tag: ""                 # empty = the chart appVersion
   pullPolicy: IfNotPresent
 

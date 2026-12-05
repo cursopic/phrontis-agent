@@ -43,6 +43,14 @@ helm install phrontis-agent deploy/helm/phrontis-agent \
   --set api.existingSecret=<secret that holds the cluster key>
 ```
 
+The chart runs `ghcr.io/cursopic/phrontis-agent-public:0.2.0` (linux/amd64, linux/arm64). To pin it by digest, add `--set image.tag=0.2.0@sha256:b983434a2ab7b6c20d4a15be35fdcf5cfc57c1976246172a5d4873d1d0d4c0a9`. The image is signed with keyless cosign; verify it before you deploy:
+
+```bash
+cosign verify ghcr.io/cursopic/phrontis-agent-public@sha256:b983434a2ab7b6c20d4a15be35fdcf5cfc57c1976246172a5d4873d1d0d4c0a9 \
+  --certificate-identity "https://github.com/cursopic/phrontis-agent/.github/workflows/release.yml@refs/tags/v0.2.0" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
 The chart's ClusterRole only has `get`, `list` and `watch`. The agent reads no Secrets, ConfigMaps or logs. It sends nothing except its samples to the API URL you set.
 
 ## License
