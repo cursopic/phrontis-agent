@@ -1,6 +1,6 @@
 // Package cli is the phrontis command (cmd/phrontis). It prints what a Kubernetes cluster costs per namespace and workload,
 // how much of it sits idle, and which container requests to change.
-// It is read-only: it only lists nodes, pods, replicasets, statefulsets, daemonsets, jobs, limit ranges, persistent volumes,
+// It is read-only: it only lists nodes, pods, deployments, replicasets, statefulsets, daemonsets, jobs, limit ranges, persistent volumes,
 // storage classes, services and pod metrics.
 // With --api it runs as the in-cluster agent instead and sends a sample to the API every --every (agent.go).
 // Other builds may add subcommands through Commands and FromDB (below).
@@ -8,36 +8,24 @@ package cli
 
 import (
 	"bytes"
-	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	"maps"
 	"os"
 	"path/filepath"
-	"regexp"
 	"slices"
 	"strings"
-	"text/tabwriter"
 	"time"
 
-	autoscalingv2 "k8s.io/api/autoscaling/v2"
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	k8slabels "k8s.io/apimachinery/pkg/labels"
-	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
-	"k8s.io/client-go/tools/pager"
-	metricsv1beta1 "k8s.io/metrics/pkg/apis/metrics/v1beta1"
 	metrics "k8s.io/metrics/pkg/client/clientset/versioned"
 
-	"github.com/cursopic/phrontis/internal/nodepolicy"
 	"github.com/cursopic/phrontis/internal/perms"
 	"github.com/cursopic/phrontis/internal/pricing"
 	"github.com/cursopic/phrontis/internal/report"
@@ -70,8 +58,16 @@ func Main() {
 			perms.Markdown(os.Stdout)
 		case os.Args[2] == "--json":
 			os.Stdout.Write(perms.JSON())
+		case os.Args[2] == "--aws-json":
+			os.Stdout.Write(perms.AWSJSON())
+		case os.Args[2] == "--azure-json":
+			os.Stdout.Write(perms.AzureJSON())
+		case os.Args[2] == "--gcp-json":
+			os.Stdout.Write(perms.GCPJSON())
+		case os.Args[2] == "--oci-json":
+			os.Stdout.Write(perms.OCIJSON())
 		default:
-			fmt.Fprintln(os.Stderr, "usage: phrontis permissions [--md|--json]")
+			fmt.Fprintln(os.Stderr, "usage: phrontis permissions [--md|--json|--aws-json|--azure-json|--gcp-json|--oci-json]")
 			os.Exit(2)
 		}
 		return
@@ -130,8 +126,11 @@ func Main() {
 		skipNS = append(skipNS, ns...)
 		return err
 	})
-	cloud := flag.Bool("cloud-prices", true, "price nodes from AWS/Azure public list prices (USD); false = flat prices only")
+	cloud := flag.Bool("cloud-prices", true, "price nodes from public list prices (USD): fetches public price lists from AWS, Azure, Google Cloud and Oracle Cloud; no cluster data is sent; turn off with --cloud-prices=false (then flat --cpu-hour/--gib-hour prices)")
 	api := flag.String("api", "", "agent mode: instead of a report, POST a sample every --every to this Phrontis API (key in $PHRONTIS_API_KEY)")
+	metricsPort := flag.Int("metrics-port", 0, "agent mode: serve read-only Prometheus gauges (resource figures from the latest sample, no prices) at /metrics on this port; 0 = off")
+	metricsHost := flag.String("metrics-host", "", "agent mode: address --metrics-port binds to (the pod IP, IPv4 or IPv6); empty = all addresses")
+	metricsCluster := flag.String("metrics-cluster", "default", "agent mode: value of the cluster label on the metrics")
 	sec := flag.Bool("security", false, "print configuration checks (privileged, host access, root, :latest, no limits) instead of the cost report")
 	every := flag.Duration("every", time.Minute, "agent mode: time between samples")
 	promURL := flag.String("prometheus", "", "read p95 CPU and peak memory over --history from this Prometheus (or Thanos, VictoriaMetrics, Mimir) instead of sampling")
@@ -165,7 +164,7 @@ func Main() {
 	case *sec:
 		err = securityRun(os.Stdout, kctx)
 	case *api != "":
-		err = agent(kctx, *api, *every)
+		err = agent(kctx, *api, *every, *metricsHost, *metricsPort, *metricsCluster)
 	case db != nil && *db != "":
 		err = FromDB(os.Stdout, *db, prices, *window, *asJSON, *cloud, time.Now().UTC())
 	default:
@@ -246,7 +245,7 @@ func run(out io.Writer, kctx string, prices report.Prices, window time.Duration,
 	if err != nil {
 		return err
 	}
-	s := snapshot{kctx, nodes, pods, keys, vols, lbs, samples, window, false, pdbs, nil, nil}
+	s := snapshot{kctx, nodes, pods, keys, vols, lbs, samples, window, false, pdbs, nil, nil, nil, nil}
 	if prom != nil {
 		if s.samples, err = prom.applyHistory(context.Background(), s.pods); err != nil {
 			return err
@@ -255,6 +254,7 @@ func run(out io.Writer, kctx string, prices report.Prices, window time.Duration,
 	}
 	s.hpas = listHPAs(context.Background(), cs, os.Stderr)
 	s.limitRanges = listLimitRanges(context.Background(), cs, os.Stderr)
+	s.quotas = listQuotas(context.Background(), cs, os.Stderr)
 	return output(context.Background(), out, s, prices, pr, asJSON, time.Now().UTC())
 }
 
@@ -281,15 +281,16 @@ type Sample = sample
 
 // ReportStored writes the report of usage the agent stored: CPU sized on its p95, memory on its peak over window.
 func ReportStored(ctx context.Context, out io.Writer, label string, nodes []report.Node, pods []report.Pod, keys map[string]pricing.Key,
-	vols []report.Volume, lbs []report.LoadBalancer, samples int, window time.Duration, pdbs []report.PDB, hpas []report.HPA,
-	prices report.Prices, pr Pricer, asJSON bool, now time.Time) error {
-	return output(ctx, out, snapshot{label, nodes, pods, keys, vols, lbs, samples, window, true, pdbs, hpas, nil}, prices, pr, asJSON, now)
+	vols []report.Volume, lbs []report.LoadBalancer, samples int, window time.Duration, pdbs []report.PDB, hpas []report.HPA, quotas []report.Quota,
+	prices report.Prices, pr Pricer, asJSON bool, now time.Time, leaks []report.Leaked) error {
+	return output(ctx, out, snapshot{label, nodes, pods, keys, vols, lbs, samples, window, true, pdbs, hpas, nil, leaks, quotas}, prices, pr, asJSON, now)
 }
 
 // Cost is the report's cost for one stored sample: nodes priced as the report prices them (priceNodes), then
 // report.Build, and where each node's price came from. The daily alert check (P62) uses it so its numbers match the report.
 func Cost(ctx context.Context, pr Pricer, nodes []report.Node, pods []report.Pod, keys map[string]pricing.Key) (report.Report, []NodePrice) {
 	np := priceNodes(ctx, pr, nodes, keys, DefaultPrices, io.Discard)
+	deriveFamily(nodes, keys) // as assemble does, so GPU nodes split CPU, memory and GPU the same way as in the report
 	return report.Build(nodes, pods, DefaultPrices), np
 }
 
@@ -307,6 +308,8 @@ type snapshot struct {
 	pdbs        []report.PDB
 	hpas        []report.HPA                       // stored reports: the latest sample's (#229)
 	limitRanges map[string][]corev1.LimitRangeItem // by namespace; live reports only
+	leaks       []report.Leaked                    // stored reports: containers with a leak (spec 039)
+	quotas      []report.Quota                     // live reports only (spec 056)
 }
 
 // newPricer is the one client a process shares (nil without --cloud-prices): its in-memory region cache lives as long as it does.
@@ -314,7 +317,7 @@ func newPricer(cloud bool) pricer {
 	if !cloud {
 		return nil
 	}
-	c := &pricing.Client{}
+	c := &pricing.Client{GCPKey: strings.TrimSpace(os.Getenv("PHRONTIS_GCP_API_KEY"))}
 	if d, err := os.UserCacheDir(); err == nil {
 		c.CacheDir = filepath.Join(d, "phrontis")
 	}
@@ -425,7 +428,8 @@ func output(ctx context.Context, out io.Writer, s snapshot, prices report.Prices
 	}
 	renderStorage(out, e.Storage)
 	renderLoadBalancers(out, e.LoadBalancers)
-	renderNetwork(out, e.Network, s.window.String())
+	renderNetwork(out, e.Network, report.SpanText(s.window))
+	renderGPUSharing(out, e.GPUSharing)
 	renderSpot(out, e.Spot)
 	renderKarpenter(out, e.NodePool)
 	renderConsolidation(out, e.Consolidation)
@@ -439,10 +443,13 @@ func assemble(ctx context.Context, s snapshot, prices report.Prices, pr pricer, 
 	var seen bytes.Buffer // the same lines go into the JSON, so a flat-price fallback is visible to API readers
 	warn = io.MultiWriter(warn, &seen)
 	np := priceNodes(ctx, pr, s.nodes, s.keys, prices, warn)
+	deriveFamily(s.nodes, s.keys)
 	r := report.Build(s.nodes, s.pods, prices)
 	r.Risks = report.Risks(s.pods, s.hpas)
 	report.MarkHPA(r.Recs, s.hpas)
 	report.MarkLimitRanges(r.Recs, s.limitRanges)
+	report.MarkQuotas(r.Recs, s.quotas)
+	r.Risks = report.AddLeaks(r.Risks, r.Recs, s.leaks)
 	report.ExplainAll(r.Recs, s.windowed, s.window)
 	listed, unlisted := map[string]bool{}, 0
 	for _, n := range s.nodes {
@@ -457,8 +464,9 @@ func assemble(ctx context.Context, s snapshot, prices report.Prices, pr pricer, 
 		fmt.Fprintf(warn, "phrontis: %d pod(s) on nodes missing from the node list are costed at flat prices, on top of the cluster total\n", unlisted)
 	}
 	st := report.BuildStorage(s.volumes, ebsPrices(ctx, pr, s.volumes, s.keys, warn))
-	lb := report.BuildLoadBalancers(s.lbs, lbPrices(ctx, pr, s.lbs, s.keys, warn))
-	pool := report.BuildNodePool(s.pods, r.Recs, nodeOffers(ctx, pr, s.keys, warn), r.Monthly)
+	lbp := lbPrices(ctx, pr, s.lbs, s.keys, warn)
+	lb := report.BuildLoadBalancers(s.lbs, lbp)
+	pool := report.BuildNodePool(s.pods, r.Recs, nodeOffers(ctx, pr, s.keys, warn), r.Monthly-report.GPUNodesMonthly(s.nodes, prices))
 	var kp *karpenter
 	if pool.Type != "" {
 		if y, err := nodePoolYAML(pool); err != nil {
@@ -471,13 +479,15 @@ func assemble(ctx context.Context, s snapshot, prices report.Prices, pr pricer, 
 	if seen.Len() > 0 {
 		warnings = strings.Split(strings.TrimSpace(seen.String()), "\n")
 	}
-	e := export{r, s.kctx, prices, np, s.samples, s.window.String(), basis(s.windowed), at, st, lb, kp, warnings, buildSpot(ctx, pr, s, r), report.BuildSecurity(s.pods), nil, nil, nil, nil, nil}
+	e := export{r, s.kctx, prices, np, s.samples, s.window.String(), basis(s.windowed), at, st, lb, report.BuildIdleLBs(s.lbs, lbp), kp, warnings, buildSpot(ctx, pr, s, r), report.BuildSecurity(s.pods), nil, nil, nil, nil, nil, nil, nil}
 	if prom != nil { // spec 040: only a live --prometheus report; prom is nil in every other mode
 		e.Network = buildNetwork(ctx, *prom, pr, s.keys, s.pods, warn)
+		e.GPUSharing = buildGPUSharing(ctx, *prom, s.nodes, s.pods, prices, warn)
 	}
 	e.Consolidation = report.BuildConsolidation(flatPriced(s.nodes, prices), s.pods, s.pdbs)
 	e.Unevictable = report.BuildUnevictable(flatPriced(s.nodes, prices), s.pods, s.pdbs)
 	e.Abandoned = report.BuildAbandoned(s.pods, r.Workloads) // nil unless pods carry a Window's CPU stats
+	e.CheaperRegion = buildCheaperRegion(ctx, pr, s.keys, warn)
 	if a, ok := pr.(*adjusted); ok {
 		e.PricesAdjusted = a.labels()
 	}
@@ -496,6 +506,7 @@ type export struct {
 	At             time.Time
 	Storage        report.Storage        // PersistentVolumes by namespace, billed per GiB; separate from the compute figures above
 	LoadBalancers  report.LoadBalancers  // hourly charge only; separate from the compute figures above
+	IdleLBs        *report.IdleLBs       `json:",omitempty"` // S88: load balancers with no Ready pod behind them (already inside LoadBalancers); absent when none
 	NodePool       *karpenter            `json:",omitempty"` // simulated Karpenter NodePool; absent without a single AWS region's prices
 	Warnings       []string              `json:",omitempty"` // why prices fell back to "flat" (lookup failed or timed out); absent when none did
 	Spot           *spotReport           `json:",omitempty"` // which workloads can run on spot and what it saves; absent when there are no workloads
@@ -505,6 +516,8 @@ type export struct {
 	PricesAdjusted []string              `json:",omitempty"` // S23: the org's discounts that changed node prices, e.g. "aws -10%"; absent when none applied
 	Unevictable    *report.Unevictable   `json:",omitempty"` // S26: pods that block consolidation; absent when none do
 	Network        []networkEgress       `json:",omitempty"` // spec 040: outbound traffic per namespace, an upper bound, in no total; absent without --prometheus or on a non-AWS cluster
+	CheaperRegion  []report.RegionMove   `json:",omitempty"` // S100: node types cheaper in another region of the same jurisdiction; absent when none or without cloud prices
+	GPUSharing     *gpuSharing           `json:",omitempty"` // spec 049: GPUs held whole by one pod and busy under 30%; absent without --prometheus, without GPUs or without DCGM series
 }
 
 // karpenter is the simulation plus the NodePool manifest built from it (built once, shown by both the CLI and the dashboard).
@@ -513,764 +526,8 @@ type karpenter struct {
 	YAML string
 }
 
-// NodePrice is what one node costs per hour in total and where that figure came from ("flat" for the fallback).
-type NodePrice struct {
-	Node, Source string
-	Hourly       float64
-}
-
-type pricer interface {
-	Hourly(ctx context.Context, k pricing.Key) (float64, string, error)
-	EBSMonthly(ctx context.Context, region, volType string) (float64, error)
-	ELBHourly(ctx context.Context, region string) (map[string]float64, error)
-	DataTransferOut(ctx context.Context, region string) (float64, error)
-	EC2Types(ctx context.Context, region string) (map[string]pricing.Type, error)
-}
-
-// karpenterCategories is Karpenter's documented c/m/r instance categories: drops burstable (t), GPU, storage and metal-only families.
-var karpenterCategories = regexp.MustCompile(`^[cmr][0-9]`)
-
-// nodeOffers lists the instance types a Karpenter pool could use, priced at on-demand list price. Like lbPrices, it needs
-// exactly one AWS region among the priced nodes; otherwise (or on a lookup error) there are no offers. pr may be nil.
-// shortcut: Graviton left out — images must be multi-arch; add when the agent reports node arch.
-func nodeOffers(ctx context.Context, pr pricer, keys map[string]pricing.Key, warn io.Writer) []report.Offer {
-	regions := map[string]bool{}
-	for _, k := range keys {
-		if k.Provider == "aws" {
-			regions[k.Region] = true
-		}
-	}
-	if pr == nil || len(regions) != 1 {
-		return nil
-	}
-	region := slices.Collect(maps.Keys(regions))[0]
-	types, err := pr.EC2Types(ctx, region)
-	if err != nil {
-		fmt.Fprintf(warn, "phrontis: no instance types in %s: %v; skipping the Karpenter section\n", region, err)
-		return nil
-	}
-	var out []report.Offer
-	for _, name := range slices.Sorted(maps.Keys(types)) {
-		t, fam := types[name], strings.SplitN(name, ".", 2)[0]
-		if t.Arm || !karpenterCategories.MatchString(fam) || strings.Contains(name, ".metal") { // also m7i.metal-24xl
-			continue
-		}
-		out = append(out, report.Offer{Type: name, Family: fam, Hourly: t.Hourly,
-			Capacity: report.Resources{MilliCPU: int64(t.VCPU) * 1000, MemBytes: int64(t.MemGiB * (1 << 30))}})
-	}
-	return out
-}
-
-// nodePoolYAML is the NodePool for a simulation: the cheapest families, amd64, spot allowed only if some pods are spot-safe.
-// Phrontis does not know the cluster's EC2NodeClass, so the user points nodeClassRef at theirs.
-func nodePoolYAML(n report.NodePool) (string, error) {
-	y, err := nodepolicy.NodePool(nodepolicy.Policy{Name: "phrontis", NodeClass: "default", Families: n.Families,
-		Arch: []string{"amd64"}, Spot: n.SpotShare > 0})
-	return "# Set nodeClassRef.name to your EC2NodeClass before you apply.\n" + string(y), err
-}
-
-// renderKarpenter prints the KARPENTER section; nothing when there is no simulation.
-func renderKarpenter(out io.Writer, k *karpenter) {
-	if k == nil {
-		return
-	}
-	fmt.Fprintf(out, "\nKARPENTER (simulated from the requests above with the rightsizing applied; nothing is applied to your cluster)\n")
-	fmt.Fprintf(out, "%.2f/month now → %.2f/month simulated: %d × %s, %.0f%% of it on spot-safe nodes\n", k.Current, k.Monthly, k.Nodes, k.Type, 100*k.SpotShare)
-	fmt.Fprintln(out, "on-demand list prices; spot savings are in the SPOT section")
-	if k.Unplaced > 0 {
-		fmt.Fprintf(out, "%d pod(s) fit no instance type and are left out of the simulation\n", k.Unplaced)
-	}
-	if len(k.OnDemand) > 0 {
-		fmt.Fprintf(out, "keep on-demand (single replica or not a Deployment; nodeSelector karpenter.sh/capacity-type: on-demand): %s\n", strings.Join(k.OnDemand, ", "))
-	}
-	fmt.Fprintf(out, "\n%s", k.YAML)
-}
-
-// ebsPrices looks up USD per GiB-month for each EBS type in vols. The region is the one AWS region of the priced nodes;
-// with none or several, EBS volumes stay unpriced (a PV does not say which region it lives in). pr may be nil.
-// AWS quotes per "GB" but bills the provisioned GiB, so the per-GB rate is applied to GiB.
-func ebsPrices(ctx context.Context, pr pricer, vols []report.Volume, keys map[string]pricing.Key, warn io.Writer) map[string]float64 {
-	regions := map[string]bool{}
-	for _, k := range keys {
-		if k.Provider == "aws" {
-			regions[k.Region] = true
-		}
-	}
-	out := map[string]float64{}
-	if pr == nil || len(regions) != 1 {
-		return out
-	}
-	region := slices.Collect(maps.Keys(regions))[0]
-	for _, v := range vols {
-		if _, done := out[v.Type]; v.Type == "" || done {
-			continue
-		}
-		p, err := pr.EBSMonthly(ctx, region, v.Type)
-		if err != nil {
-			fmt.Fprintf(warn, "phrontis: no EBS price for %s in %s: %v; leaving those volumes unpriced\n", v.Type, region, err)
-			p = -1
-		}
-		out[v.Type] = p
-	}
-	for t, p := range out {
-		if p < 0 {
-			delete(out, t) // after the loop, so each failing type warns once
-		}
-	}
-	return out
-}
-
-// lbPrices looks up USD per load-balancer-hour by kind. Like ebsPrices, it needs exactly one AWS region among the priced
-// nodes; otherwise (or on a lookup error) every load balancer stays unpriced. pr may be nil.
-func lbPrices(ctx context.Context, pr pricer, lbs []report.LoadBalancer, keys map[string]pricing.Key, warn io.Writer) map[string]float64 {
-	regions := map[string]bool{}
-	for _, k := range keys {
-		if k.Provider == "aws" {
-			regions[k.Region] = true
-		}
-	}
-	if pr == nil || len(lbs) == 0 || len(regions) != 1 {
-		return nil
-	}
-	region := slices.Collect(maps.Keys(regions))[0]
-	m, err := pr.ELBHourly(ctx, region)
-	if err != nil {
-		fmt.Fprintf(warn, "phrontis: no load balancer price in %s: %v; leaving load balancers unpriced\n", region, err)
-		return nil
-	}
-	return m
-}
-
-// priceNodes sets nodes[i].Prices from pr for every node that has a key, looking each distinct key up once.
-// A failed lookup warns once and leaves those nodes on the flat prices. pr may be nil (--cloud-prices=false).
-func priceNodes(ctx context.Context, pr pricer, nodes []report.Node, keys map[string]pricing.Key, flat report.Prices, warn io.Writer) []NodePrice {
-	type res struct {
-		hourly float64
-		source string
-		err    error
-	}
-	seen := map[pricing.Key]res{}
-	out := make([]NodePrice, len(nodes))
-	for i := range nodes {
-		n := &nodes[i]
-		out[i] = NodePrice{n.Name, "flat", flat.Monthly(n.Capacity) / report.HoursPerMonth}
-		k, ok := keys[n.Name]
-		if !ok || pr == nil {
-			continue
-		}
-		r, done := seen[k]
-		if !done {
-			r.hourly, r.source, r.err = pr.Hourly(ctx, k)
-			if r.err == nil && report.Split(r.hourly, n.Capacity, flat) == (report.Prices{}) {
-				r.err = fmt.Errorf("unusable price %v", r.hourly)
-			}
-			if r.err != nil {
-				fmt.Fprintf(warn, "phrontis: no cloud price for %s %s in %s: %v; using flat prices\n", k.Provider, k.Type, k.Region, r.err)
-			}
-			seen[k] = r
-		}
-		if r.err == nil {
-			n.Prices = report.Split(r.hourly, n.Capacity, flat)
-			out[i] = NodePrice{n.Name, r.source, r.hourly}
-		}
-	}
-	return out
-}
-
 func writeJSON(out io.Writer, e export) error {
 	enc := json.NewEncoder(out)
 	enc.SetIndent("", "  ")
 	return enc.Encode(e)
-}
-
-// listPaged reads a list in pages of 500 so a huge cluster never comes back as one response.
-func listPaged[T any](ctx context.Context, list func(context.Context, metav1.ListOptions) (runtime.Object, error), opts metav1.ListOptions) ([]T, error) {
-	var items []T
-	err := pager.New(pager.ListPageFunc(list)).EachListItem(ctx, opts, func(o runtime.Object) error {
-		items = append(items, *any(o).(*T))
-		return nil
-	})
-	return items, err
-}
-
-// collect also returns the price key of every node that has one, by node name, the PersistentVolumes and the load balancers.
-func collect(ctx context.Context, cs kubernetes.Interface, mc metrics.Interface, window time.Duration) ([]report.Node, []report.Pod, map[string]pricing.Key, []report.Volume, []report.LoadBalancer, []report.PDB, int, error) {
-	nodeList, err := listPaged[corev1.Node](ctx, func(ctx context.Context, o metav1.ListOptions) (runtime.Object, error) {
-		return cs.CoreV1().Nodes().List(ctx, o)
-	}, metav1.ListOptions{})
-	if err != nil {
-		return nil, nil, nil, nil, nil, nil, 0, fmt.Errorf("list nodes: %w", err)
-	}
-	podList, err := listPaged[corev1.Pod](ctx, func(ctx context.Context, o metav1.ListOptions) (runtime.Object, error) {
-		return cs.CoreV1().Pods("").List(ctx, o)
-	}, metav1.ListOptions{FieldSelector: "status.phase=Running"})
-	if err != nil {
-		return nil, nil, nil, nil, nil, nil, 0, fmt.Errorf("list pods: %w", err)
-	}
-	owners, memLim, err := ownerIndex(ctx, cs)
-	if err != nil {
-		return nil, nil, nil, nil, nil, nil, 0, err
-	}
-
-	usage, samples := map[string]report.Resources{}, 0
-	for deadline := nowFn().Add(window); ; sleepFn(sampleEvery) {
-		pm, err := listPaged[metricsv1beta1.PodMetrics](ctx, func(ctx context.Context, o metav1.ListOptions) (runtime.Object, error) {
-			return mc.MetricsV1beta1().PodMetricses("").List(ctx, o)
-		}, metav1.ListOptions{})
-		if err != nil && samples > 0 {
-			fmt.Fprintf(os.Stderr, "phrontis: metrics sample failed, keeping %d sample(s): %v\n", samples, err)
-			break
-		}
-		if err != nil {
-			if prom == nil { // with --prometheus the usage comes from Prometheus: no metrics-server is fine
-				fmt.Fprintf(os.Stderr, "phrontis: no usage metrics (is metrics-server installed?): %v\n  costing by requests only, no rightsizing\n", err)
-			}
-			break
-		}
-		samples++
-		for _, m := range pm {
-			for _, c := range m.Containers {
-				k := m.Namespace + "/" + m.Name + "/" + c.Name
-				usage[k] = report.Max(usage[k], report.Resources{MilliCPU: c.Usage.Cpu().MilliValue(), MemBytes: c.Usage.Memory().Value()})
-			}
-		}
-		if !nowFn().Before(deadline) {
-			break
-		}
-	}
-
-	var nodes []report.Node
-	keys := map[string]pricing.Key{}
-	for _, n := range nodeList {
-		if k, ok := pricing.KeyOf(n.Spec.ProviderID, n.Labels); ok {
-			keys[n.Name] = k
-		}
-		nodes = append(nodes, report.Node{Name: n.Name, Capacity: report.Resources{
-			MilliCPU: n.Status.Capacity.Cpu().MilliValue(), MemBytes: n.Status.Capacity.Memory().Value()}, Unschedulable: n.Spec.Unschedulable})
-	}
-	var pods []report.Pod
-	var podLabels []map[string]string // parallel to podList, to resolve PDB selectors
-	for _, p := range podList {
-		if p.Spec.NodeName == "" {
-			continue
-		}
-		wl, static := workload(&p, owners)
-		rp := report.Pod{Namespace: p.Namespace, Name: p.Name, Workload: wl, Node: p.Spec.NodeName, Static: static, Labels: report.KeepLabels(p.Labels)}
-		oom := map[string]bool{}
-		for _, s := range slices.Concat(p.Status.InitContainerStatuses, p.Status.ContainerStatuses) {
-			for _, t := range []*corev1.ContainerStateTerminated{s.State.Terminated, s.LastTerminationState.Terminated} {
-				oom[s.Name] = oom[s.Name] || t != nil && t.Reason == "OOMKilled"
-			}
-		}
-		var manifest map[string]int64 // its ReplicaSet's, StatefulSet's or DaemonSet's, if any; else Limit stands in
-		if c := metav1.GetControllerOf(&p); c != nil {
-			manifest = memLim[p.Namespace+"/"+c.Kind+"/"+c.Name]
-		}
-		rp.HostNetwork, rp.HostPID, rp.HostIPC = p.Spec.HostNetwork, p.Spec.HostPID, p.Spec.HostIPC
-		rp.EvictRead, rp.NoEvict, rp.SafeEvict = true, p.Annotations[report.NoEvictAnnotation] == "false", p.Annotations[report.NoEvictAnnotation] == "true"
-		for i, c := range slices.Concat(p.Spec.Containers, sidecars(p.Spec)) {
-			u, ok := usage[p.Namespace+"/"+p.Name+"/"+c.Name]
-			rp.Containers = append(rp.Containers, report.Container{Name: c.Name, Usage: u, HasUsage: ok, OOMKilled: oom[c.Name],
-				Request:          report.Resources{MilliCPU: c.Resources.Requests.Cpu().MilliValue(), MemBytes: c.Resources.Requests.Memory().Value()},
-				Limit:            report.Resources{MilliCPU: c.Resources.Limits.Cpu().MilliValue(), MemBytes: c.Resources.Limits.Memory().Value()},
-				ManifestMemLimit: manifest[c.Name]})
-			rc := &rp.Containers[len(rp.Containers)-1]
-			if rc.Sidecar = i >= len(p.Spec.Containers); rc.Sidecar && manifest != nil {
-				_, ok := manifest[c.Name]
-				rc.Injected = !ok
-			}
-			posture(rc, p.Spec.SecurityContext, c)
-		}
-		for _, v := range p.Spec.Volumes {
-			rp.HostPath = rp.HostPath || v.HostPath != nil
-			rp.EmptyDir = rp.EmptyDir || v.EmptyDir != nil
-			if v.PersistentVolumeClaim != nil {
-				rp.PVCs = append(rp.PVCs, v.PersistentVolumeClaim.ClaimName)
-			}
-		}
-		pods = append(pods, rp)
-		podLabels = append(podLabels, p.Labels)
-	}
-	pdbs, err := budgets(ctx, cs, pods, podLabels)
-	if err != nil {
-		return nil, nil, nil, nil, nil, nil, 0, err
-	}
-	vols, err := volumes(ctx, cs)
-	if err != nil {
-		return nil, nil, nil, nil, nil, nil, 0, err
-	}
-	lbs, err := loadBalancers(ctx, cs)
-	if err != nil {
-		return nil, nil, nil, nil, nil, nil, 0, err
-	}
-	return nodes, pods, keys, vols, lbs, pdbs, samples, nil
-}
-
-// budgets lists the PodDisruptionBudgets and resolves each selector to the workloads of the pods (same namespace) it matches.
-// A PDB that matches no collected pod is dropped; one with an empty selector matches every pod of its namespace.
-func budgets(ctx context.Context, cs kubernetes.Interface, pods []report.Pod, labels []map[string]string) ([]report.PDB, error) {
-	list, err := cs.PolicyV1().PodDisruptionBudgets("").List(ctx, metav1.ListOptions{})
-	if apierrors.IsForbidden(err) {
-		return nil, nil // older ClusterRole without PDB access: every workload is judged "no PDB", which is the safe answer
-	}
-	if err != nil {
-		return nil, fmt.Errorf("list poddisruptionbudgets: %w", err)
-	}
-	var out []report.PDB
-	for _, b := range list.Items {
-		sel, err := metav1.LabelSelectorAsSelector(b.Spec.Selector)
-		if err != nil {
-			continue // an invalid selector protects nothing
-		}
-		pdb := report.PDB{Namespace: b.Namespace, Name: b.Name, Strict: b.Status.ExpectedPods > 0 && b.Status.DisruptionsAllowed == 0}
-		for i, p := range pods {
-			if p.Namespace == b.Namespace && sel.Matches(k8slabels.Set(labels[i])) && !slices.Contains(pdb.Workloads, p.Workload) {
-				pdb.Workloads = append(pdb.Workloads, p.Workload)
-			}
-		}
-		if len(pdb.Workloads) > 0 {
-			out = append(out, pdb)
-		}
-	}
-	return out, nil
-}
-
-// listLimitRanges reads each namespace's LimitRange items so a recommendation can say that its size would be rejected.
-// Forbidden (an older ClusterRole) or any other failure only drops the notes, with one warning.
-func listLimitRanges(ctx context.Context, cs kubernetes.Interface, warn io.Writer) map[string][]corev1.LimitRangeItem {
-	list, err := cs.CoreV1().LimitRanges("").List(ctx, metav1.ListOptions{})
-	if err != nil {
-		fmt.Fprintf(warn, "phrontis: cannot list LimitRanges (%v); recommendations are not checked against them\n", err)
-		return nil
-	}
-	out := map[string][]corev1.LimitRangeItem{}
-	for _, l := range list.Items {
-		out[l.Namespace] = append(out[l.Namespace], l.Spec.Limits...)
-	}
-	return out
-}
-
-// listHPAs reads the HorizontalPodAutoscalers so recommendations can say which workloads an HPA scales.
-// Forbidden (an older ClusterRole) or any other failure only drops the marks, with one warning.
-func listHPAs(ctx context.Context, cs kubernetes.Interface, warn io.Writer) []report.HPA {
-	list, err := cs.AutoscalingV2().HorizontalPodAutoscalers("").List(ctx, metav1.ListOptions{})
-	if err != nil {
-		fmt.Fprintf(warn, "phrontis: cannot list HorizontalPodAutoscalers (%v); recommendations carry no HPA marks\n", err)
-		return nil
-	}
-	var out []report.HPA
-	for _, h := range list.Items {
-		a := report.HPA{Namespace: h.Namespace, Name: h.Name, Target: h.Spec.ScaleTargetRef.Kind + "/" + h.Spec.ScaleTargetRef.Name}
-		for _, m := range h.Spec.Metrics {
-			var n corev1.ResourceName
-			switch {
-			case m.Resource != nil:
-				n = m.Resource.Name
-			case m.ContainerResource != nil:
-				n = m.ContainerResource.Name
-			}
-			if (n == corev1.ResourceCPU || n == corev1.ResourceMemory) && !slices.Contains(a.Resources, string(n)) {
-				a.Resources = append(a.Resources, string(n))
-			}
-			if u := utilization(m); u > 0 {
-				c := ""
-				if m.ContainerResource != nil {
-					c = m.ContainerResource.Container
-				}
-				// A ContainerResource target is the more specific one: it wins over a pod-wide Resource target.
-				if n == corev1.ResourceCPU && (c != "" || a.CPUContainer == "") {
-					a.CPUTarget, a.CPUContainer = u, c
-				} else if n == corev1.ResourceMemory && (c != "" || a.MemContainer == "") {
-					a.MemTarget, a.MemContainer = u, c
-				}
-			}
-		}
-		a.MinReplicas = 1 // the API default
-		if h.Spec.MinReplicas != nil {
-			a.MinReplicas = int(*h.Spec.MinReplicas)
-		}
-		a.Replicas, a.MaxReplicas = int(h.Status.CurrentReplicas), int(h.Spec.MaxReplicas)
-		out = append(out, a)
-	}
-	return out
-}
-
-// utilization is the averageUtilization percent of a Resource or ContainerResource metric; 0 for an averageValue target.
-func utilization(m autoscalingv2.MetricSpec) int {
-	var t autoscalingv2.MetricTarget
-	switch {
-	case m.Resource != nil:
-		t = m.Resource.Target
-	case m.ContainerResource != nil:
-		t = m.ContainerResource.Target
-	}
-	if t.AverageUtilization == nil {
-		return 0
-	}
-	return int(*t.AverageUtilization)
-}
-
-const ebsDriver = "ebs.csi.aws.com"
-
-// volumes lists the PersistentVolumes. An EBS CSI volume's type is its StorageClass's "type" parameter, or gp3 when the
-// class sets none (the driver's default); a missing class leaves the type empty. The in-tree awsElasticBlockStore driver is gone from Kubernetes.
-func volumes(ctx context.Context, cs kubernetes.Interface) ([]report.Volume, error) {
-	pvs, err := cs.CoreV1().PersistentVolumes().List(ctx, metav1.ListOptions{})
-	if err != nil {
-		return nil, fmt.Errorf("list persistentvolumes: %w", err)
-	}
-	scs, err := cs.StorageV1().StorageClasses().List(ctx, metav1.ListOptions{})
-	if err != nil {
-		return nil, fmt.Errorf("list storageclasses: %w", err)
-	}
-	classes := map[string]map[string]string{}
-	for _, c := range scs.Items {
-		classes[c.Name] = c.Parameters
-	}
-	var out []report.Volume
-	for _, pv := range pvs.Items {
-		v := report.Volume{Name: pv.Name, Bytes: pv.Spec.Capacity.Storage().Value(), Class: pv.Spec.StorageClassName, Created: pv.CreationTimestamp.Time}
-		if c := pv.Spec.ClaimRef; c != nil && pv.Status.Phase == corev1.VolumeBound {
-			v.Namespace, v.Claim = c.Namespace, c.Name
-		}
-		if pv.Spec.CSI != nil && pv.Spec.CSI.Driver == ebsDriver {
-			if params, ok := classes[pv.Spec.StorageClassName]; ok {
-				if v.Type = params["type"]; v.Type == "" {
-					v.Type = "gp3"
-				}
-			}
-		}
-		out = append(out, v)
-	}
-	return out, nil
-}
-
-// loadBalancers lists Services of type LoadBalancer that have an ingress (a pending one bills nothing yet).
-// Kind follows the Kubernetes/EKS docs: a loadBalancerClass of service.k8s.aws/nlb or eks.amazonaws.com/nlb is an NLB, any other
-// class belongs to another controller (unknown). With no class, the service.beta.kubernetes.io/aws-load-balancer-type
-// annotation decides: nlb, external and nlb-ip are NLB; absent is the AWS cloud provider's Classic default; else unknown.
-func loadBalancers(ctx context.Context, cs kubernetes.Interface) ([]report.LoadBalancer, error) {
-	svcs, err := cs.CoreV1().Services("").List(ctx, metav1.ListOptions{})
-	if err != nil {
-		return nil, fmt.Errorf("list services: %w", err)
-	}
-	var out []report.LoadBalancer
-	for _, s := range svcs.Items {
-		if s.Spec.Type == corev1.ServiceTypeLoadBalancer && len(s.Status.LoadBalancer.Ingress) > 0 {
-			out = append(out, report.LoadBalancer{Name: s.Name, Namespace: s.Namespace, Kind: lbKind(s)})
-		}
-	}
-	return out, nil
-}
-
-func lbKind(s corev1.Service) string {
-	if s.Spec.LoadBalancerClass != nil && *s.Spec.LoadBalancerClass != "" {
-		if c := *s.Spec.LoadBalancerClass; c == "service.k8s.aws/nlb" || c == "eks.amazonaws.com/nlb" {
-			return "nlb"
-		}
-		return "unknown"
-	}
-	switch t, ok := s.Annotations["service.beta.kubernetes.io/aws-load-balancer-type"]; {
-	case !ok:
-		return "classic"
-	case t == "nlb" || t == "external" || t == "nlb-ip":
-		return "nlb"
-	}
-	return "unknown"
-}
-
-// sidecars are the native sidecars of s: init containers that run as long as the pod (spec 031).
-func sidecars(s corev1.PodSpec) (out []corev1.Container) {
-	for _, c := range s.InitContainers {
-		if c.RestartPolicy != nil && *c.RestartPolicy == corev1.ContainerRestartPolicyAlways {
-			out = append(out, c)
-		}
-	}
-	return out
-}
-
-// ownerIndex maps "ns/ReplicaSet/x" and "ns/Job/x" to their controller, so pods roll up to a Deployment or CronJob.
-// memLim maps "ns/Kind/x" of each ReplicaSet, StatefulSet and DaemonSet to its template's memory limit per container: the
-// manifest's, which the webhook may have raised in the pod but caps memory by (report.MemCap). A container the template
-// sets none for has its namespace's LimitRange default: the API sets it before the webhook sees the pod (#147).
-// An older ClusterRole without StatefulSets, DaemonSets or LimitRanges leaves those out, and the pod's Limit stands in.
-func ownerIndex(ctx context.Context, cs kubernetes.Interface) (idx map[string]string, memLim map[string]map[string]int64, err error) {
-	idx, memLim = map[string]string{}, map[string]map[string]int64{}
-	lrs, err := cs.CoreV1().LimitRanges("").List(ctx, metav1.ListOptions{})
-	if err != nil && !apierrors.IsForbidden(err) {
-		return nil, nil, fmt.Errorf("list limitranges: %w", err)
-	}
-	def := map[string]int64{} // the largest of several: the API picks any, so the cap is never stricter than the webhook's
-	for _, lr := range lrs.Items {
-		for _, it := range lr.Spec.Limits {
-			if it.Type == corev1.LimitTypeContainer {
-				def[lr.Namespace] = max(def[lr.Namespace], it.Default.Memory().Value())
-			}
-		}
-	}
-	tmpl := func(ns, kind, name string, t corev1.PodTemplateSpec) {
-		k := ns + "/" + kind + "/" + name
-		memLim[k] = map[string]int64{}
-		for _, c := range slices.Concat(t.Spec.Containers, sidecars(t.Spec)) {
-			memLim[k][c.Name] = cmp.Or(c.Resources.Limits.Memory().Value(), def[ns])
-		}
-	}
-	rss, err := cs.AppsV1().ReplicaSets("").List(ctx, metav1.ListOptions{})
-	if err != nil {
-		return nil, nil, fmt.Errorf("list replicasets: %w", err)
-	}
-	for _, o := range rss.Items {
-		if c := metav1.GetControllerOf(&o); c != nil {
-			idx[o.Namespace+"/ReplicaSet/"+o.Name] = c.Kind + "/" + c.Name
-		}
-		tmpl(o.Namespace, "ReplicaSet", o.Name, o.Spec.Template)
-	}
-	sts, err := cs.AppsV1().StatefulSets("").List(ctx, metav1.ListOptions{})
-	if err != nil && !apierrors.IsForbidden(err) {
-		return nil, nil, fmt.Errorf("list statefulsets: %w", err)
-	}
-	for _, o := range sts.Items {
-		tmpl(o.Namespace, "StatefulSet", o.Name, o.Spec.Template)
-	}
-	dss, err := cs.AppsV1().DaemonSets("").List(ctx, metav1.ListOptions{})
-	if err != nil && !apierrors.IsForbidden(err) {
-		return nil, nil, fmt.Errorf("list daemonsets: %w", err)
-	}
-	for _, o := range dss.Items {
-		tmpl(o.Namespace, "DaemonSet", o.Name, o.Spec.Template)
-	}
-	jobs, err := cs.BatchV1().Jobs("").List(ctx, metav1.ListOptions{})
-	if err != nil {
-		return nil, nil, fmt.Errorf("list jobs: %w", err)
-	}
-	for _, o := range jobs.Items {
-		if c := metav1.GetControllerOf(&o); c != nil {
-			idx[o.Namespace+"/Job/"+o.Name] = c.Kind + "/" + c.Name
-		}
-	}
-	return idx, memLim, nil
-}
-
-// workload names the pod's top controller; static is true for mirror pods (kubelet manifests, owned by the Node).
-func workload(p *corev1.Pod, owners map[string]string) (name string, static bool) {
-	c := metav1.GetControllerOf(p)
-	if c == nil || c.Kind == "Node" {
-		return "Pod/" + p.Name, c != nil
-	}
-	self := c.Kind + "/" + c.Name
-	if up, ok := owners[p.Namespace+"/"+self]; ok {
-		return up, false
-	}
-	return self, false
-}
-
-func basis(windowed bool) string {
-	if windowed {
-		return "p95 CPU, peak memory"
-	}
-	return "peak"
-}
-
-func render(out io.Writer, r report.Report, p report.Prices, np []NodePrice, samples int, window time.Duration, windowed bool) {
-	idlePct := 0.0
-	if r.Monthly > 0 {
-		idlePct = 100 * r.IdleMonthly / r.Monthly
-	}
-	fmt.Fprintf(out, "cluster  %d nodes · %s vCPU · %.1f GiB · %.2f/month · idle %.2f (%.0f%%)\n",
-		r.Nodes, cores(r.Capacity.MilliCPU), float64(r.Capacity.MemBytes)/(1<<30), r.Monthly, r.IdleMonthly, idlePct)
-	bySource := map[string]int{}
-	for _, x := range np {
-		bySource[x.Source]++
-	}
-	if len(bySource) == 0 || len(bySource) == 1 && bySource["flat"] > 0 {
-		fmt.Fprintf(out, "prices   %.4f per vCPU-hour, %.4f per GiB-hour (flat; set --cpu-hour/--gib-hour from your bill)\n", p.CPUHour, p.GiBHour)
-	} else {
-		var parts []string
-		for _, s := range slices.Sorted(maps.Keys(bySource)) {
-			parts = append(parts, fmt.Sprintf("%d %s", bySource[s], s))
-		}
-		fmt.Fprintf(out, "prices   nodes: %s; flat rate %.4f per vCPU-hour, %.4f per GiB-hour where \"flat\"\n", strings.Join(parts, ", "), p.CPUHour, p.GiBHour)
-		fmt.Fprintln(out, "         cloud prices are USD list prices, before discounts or savings plans")
-	}
-	fmt.Fprintf(out, "usage    %s of %d sample(s) over %s", basis(windowed), samples, window)
-	if window < 24*time.Hour {
-		fmt.Fprint(out, "; size on days of data, not minutes")
-	}
-	fmt.Fprint(out, "\n")
-	idleHead, idleCols := "", func(report.Line) string { return "" }
-	if shareIdle {
-		fmt.Fprintf(out, "idle     shared per node by cost; %.2f of nodes with no charged pods is in no row\n", r.IdleUnshared)
-		idleHead = "\tIDLE SHARE\tWITH IDLE"
-		idleCols = func(l report.Line) string { return fmt.Sprintf("\t%.2f\t%.2f", l.IdleShare, l.Monthly+l.IdleShare) }
-	}
-	fmt.Fprintln(out)
-
-	w := tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(w, "NAMESPACE\tPODS\tCOST/MONTH"+idleHead+"\tCPU USED/REQ\tMEM USED/REQ")
-	for _, l := range r.Namespaces {
-		fmt.Fprintf(w, "%s\t%d\t%.2f%s\t%s\t%s\n", l.Namespace, l.Pods, l.Monthly, idleCols(l), percent(l.CPUPct), percent(l.MemPct))
-	}
-	w.Flush()
-	fmt.Fprintln(out)
-	w = tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(w, "WORKLOAD\tNAMESPACE\tPODS\tCOST/MONTH"+idleHead+"\tCPU USED/REQ\tMEM USED/REQ")
-	for _, l := range r.Workloads {
-		fmt.Fprintf(w, "%s\t%s\t%d\t%.2f%s\t%s\t%s\n", l.Workload, l.Namespace, l.Pods, l.Monthly, idleCols(l), percent(l.CPUPct), percent(l.MemPct))
-	}
-	w.Flush()
-
-	if len(r.Recs) == 0 {
-		fmt.Fprintln(out, "\nno rightsizing changes worth making")
-		return
-	}
-	var total float64
-	head := "peak +20% CPU, +30% memory"
-	if windowed {
-		head = "p95 CPU +20%, peak memory +30%"
-	}
-	fmt.Fprintf(out, "\nRIGHTSIZING (%s; memory never below an OOM kill)\n", head)
-	w = tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(w, "WORKLOAD\tNAMESPACE\tCONTAINER\tPODS\tCPU REQ → REC\tMEM REQ → REC\tSAVING/MONTH\tNOTE")
-	for _, x := range r.Recs {
-		total += x.MonthlySaving
-	}
-	shown := top(r.Recs)
-	for _, x := range shown {
-		fmt.Fprintf(w, "%s\t%s\t%s\t%d\t%s → %s\t%s → %s\t%.2f\t%s\n", x.Workload, x.Namespace, x.Container, x.Pods,
-			milli(x.Request.MilliCPU), milli(x.Recommended.MilliCPU), mebi(x.Request.MemBytes), mebi(x.Recommended.MemBytes), x.MonthlySaving, note(x))
-	}
-	w.Flush()
-	fmt.Fprintln(out, "\nWHY")
-	for _, x := range shown {
-		fmt.Fprintf(out, "%s/%s/%s: %s\n", x.Namespace, x.Workload, x.Container, x.Explanation)
-	}
-	if n := len(r.Recs) - len(shown); n > 0 {
-		fmt.Fprintf(out, "\n%d more recommendation(s) with a smaller saving not shown (--top %d); the net saving below covers them too\n", n, topN)
-	}
-	fmt.Fprintf(out, "\nnet saving %.2f/month; it reaches the bill only once nodes scale down to fit\n", total)
-}
-
-// renderRisks prints the workloads at risk; nothing when there are none.
-func renderRisks(out io.Writer, risks []report.Risk) {
-	if len(risks) == 0 {
-		return
-	}
-	fmt.Fprintf(out, "\nAT RISK (%d)\n", len(risks))
-	w := tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(w, "WORKLOAD\tNAMESPACE\tCONTAINER\tREASON")
-	for _, x := range risks {
-		fmt.Fprintf(w, "%s\t%s\t%s\t%s\n", x.Workload, x.Namespace, cmp.Or(x.Container, "-"), x.Detail)
-	}
-	w.Flush()
-}
-
-// percent prints a share of the request; "-" when nothing measured has one.
-func percent(p *float64) string {
-	if p == nil {
-		return "-"
-	}
-	return fmt.Sprintf("%.0f%%", *p)
-}
-
-// note says why a rec is unusual and which limit must rise with it (a request above its limit is rejected).
-func note(x report.Rec) string {
-	var n []string
-	switch {
-	case x.Injected:
-		n = append(n, "sidecar, not in the manifest")
-	case x.Sidecar:
-		n = append(n, "sidecar")
-	}
-	if x.OOMKilled {
-		n = append(n, "OOM-killed")
-	}
-	if x.Throttled {
-		n = append(n, "CPU-throttled")
-	}
-	if x.Limit.MilliCPU > 0 && x.Recommended.MilliCPU > x.Limit.MilliCPU {
-		n = append(n, "CPU limit "+milli(x.Limit.MilliCPU)+" → "+milli(x.Recommended.MilliCPU))
-	}
-	if x.Limit.MemBytes > 0 && x.Recommended.MemBytes > x.Limit.MemBytes {
-		n = append(n, "mem limit "+mebi(x.Limit.MemBytes)+" → "+mebi(x.Recommended.MemBytes))
-	}
-	if h := x.HPA; h != nil {
-		if len(h.Advice) == 0 {
-			n = append(n, "HPA: "+h.Name+hpaRes(h))
-		}
-		for _, a := range h.Advice { // the advice names the HPA itself
-			n = append(n, a.Text(h.Name))
-		}
-	}
-	if x.LimitRange {
-		n = append(n, "the namespace's LimitRange rejects this size")
-	}
-	return strings.Join(n, "; ")
-}
-
-// renderStorage prints the STORAGE section; nothing when the cluster has no volumes.
-func renderStorage(out io.Writer, s report.Storage) {
-	if s.Total.Volumes == 0 {
-		return
-	}
-	fmt.Fprintln(out, "\nSTORAGE (PersistentVolumes, provisioned GiB; separate from compute above)")
-	w := tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(w, "NAMESPACE\tVOLUMES\tGiB\tCOST/MONTH\tNOTE")
-	row := func(name string, l report.StorageLine) {
-		note := ""
-		if l.Unpriced > 0 {
-			note = fmt.Sprintf("%d unpriced", l.Unpriced)
-		}
-		fmt.Fprintf(w, "%s\t%d\t%.1f\t%.2f\t%s\n", name, l.Volumes, l.GiB, l.Monthly, note)
-	}
-	for _, l := range s.Namespaces {
-		row(l.Namespace, l)
-	}
-	if s.Unclaimed.Volumes > 0 {
-		row("(unclaimed: no PVC bound)", s.Unclaimed)
-	}
-	row("total", s.Total)
-	w.Flush()
-}
-
-// renderLoadBalancers prints the LOAD BALANCERS section; nothing when there are none.
-func renderLoadBalancers(out io.Writer, s report.LoadBalancers) {
-	if s.Total.Count == 0 {
-		return
-	}
-	fmt.Fprintln(out, "\nLOAD BALANCERS (hourly charge only; LCU and data processed are usage-based and not included; separate from compute above)")
-	w := tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(w, "NAMESPACE\tLOAD BALANCERS\tCOST/MONTH\tNOTE")
-	row := func(name string, l report.LBLine) {
-		note := ""
-		if l.Unpriced > 0 {
-			note = fmt.Sprintf("%d unpriced", l.Unpriced)
-		}
-		fmt.Fprintf(w, "%s\t%d\t%.2f\t%s\n", name, l.Count, l.Monthly, note)
-	}
-	for _, l := range s.Namespaces {
-		row(l.Namespace, l)
-	}
-	row("total", s.Total)
-	w.Flush()
-}
-
-func cores(m int64) string { return fmt.Sprintf("%.1f", float64(m)/1000) }
-func milli(m int64) string {
-	if m == 0 {
-		return "none"
-	}
-	return fmt.Sprintf("%dm", m)
-}
-func mebi(b int64) string {
-	if b == 0 {
-		return "none"
-	}
-	return fmt.Sprintf("%dMi", (b+(1<<20)-1)>>20)
-}
-
-func hpaRes(h *report.HPARef) string {
-	if len(h.Resources) == 0 {
-		return ""
-	}
-	return " (" + strings.Join(h.Resources, ", ") + ")"
 }

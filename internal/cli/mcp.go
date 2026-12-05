@@ -6,6 +6,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"net/url"
 	"os"
 	"strings"
@@ -18,15 +19,23 @@ import (
 
 // serveMCP runs `phrontis mcp`: a read-only MCP server on stdin/stdout. Every tool call reads the cluster afresh
 // through the kubeconfig (list/get only) and returns parts of the same document `--json` prints.
-func serveMCP(args []string) error {
+func serveMCP(args []string) error { return serveMCPIO(args, os.Stdin, os.Stdout) }
+
+// serveMCPIO is serveMCP with its input and output passed in, so a test can drive the whole local path.
+func serveMCPIO(args []string, in io.Reader, out io.Writer) error {
 	fs := flag.NewFlagSet("mcp", flag.ExitOnError)
 	kctx := fs.String("context", "", "kubeconfig context (default: current)")
 	cpuHour := fs.Float64("cpu-hour", DefaultPrices.CPUHour, "price of one vCPU for one hour")
 	gibHour := fs.Float64("gib-hour", DefaultPrices.GiBHour, "price of one GiB of memory for one hour")
-	cloud := fs.Bool("cloud-prices", true, "price nodes from AWS/Azure public list prices (USD); false = flat prices only")
+	// Local mode opens no connection except to the Kubernetes API (spec agent-skill-2026-12), so list prices are opt-in here.
+	cloud := fs.Bool("cloud-prices", false, "price nodes from AWS/Azure/GCP/OCI public list prices (USD); this fetches them from the cloud vendors, so it is off by default and the default is flat prices only")
+	eur := fs.Float64("eur-per-usd", 0, "show waste_report and explain_cost money in euros at this rate (euros per US dollar, the ECB reference rate); 0 = US dollars. Local mode fetches no rate")
 	cluster := fs.String("cluster", "", "Phrontis cluster id (Clusters page); the open_pr_link tool needs it")
 	appURL := fs.String("app-url", defaultAppURL, "dashboard address that open_pr_link links to")
 	fs.Parse(args)
+	if *eur < 0 {
+		return errors.New("--eur-per-usd must not be negative")
+	}
 	if err := checkAppURL(*appURL); err != nil {
 		return err
 	}
@@ -43,9 +52,9 @@ func serveMCP(args []string) error {
 		if err != nil {
 			return export{}, err
 		}
-		return assemble(ctx, snapshot{label, nodes, pods, keys, vols, lbs, samples, 0, false, pdbs, listHPAs(ctx, cs, os.Stderr), listLimitRanges(ctx, cs, os.Stderr)}, prices, pr, os.Stderr, time.Now().UTC()), nil
+		return assemble(ctx, snapshot{label, nodes, pods, keys, vols, lbs, samples, 0, false, pdbs, listHPAs(ctx, cs, os.Stderr), listLimitRanges(ctx, cs, os.Stderr), nil, listQuotas(ctx, cs, os.Stderr)}, prices, pr, os.Stderr, time.Now().UTC()), nil
 	}
-	return mcpServer(build, *cluster, *appURL).Serve(os.Stdin, os.Stdout)
+	return mcpServerEUR(build, *cluster, *appURL, *eur).Serve(in, out)
 }
 
 const defaultAppURL = "https://app.phrontis.ai"
@@ -89,12 +98,26 @@ var recSchema = func(extra map[string]any) map[string]any {
 	return map[string]any{"type": "object", "additionalProperties": false, "required": []string{"namespace", "workload", "container"}, "properties": props}
 }
 
-// mcpServer exposes the report built by build as seven read-only tools. cluster and appURL (already checked) only shape open_pr_link.
+// mcpServer is mcpServerEUR with money in US dollars.
 func mcpServer(build func() (export, error), cluster, appURL string) *mcp.Server {
+	return mcpServerEUR(build, cluster, appURL, 0)
+}
+
+// mcpServerEUR exposes the report built by build as nine read-only tools. cluster and appURL (already checked) only shape open_pr_link.
+// eurPerUsd > 0 turns the money of waste_report and explain_cost into euros (the same factor the dashboard applies).
+func mcpServerEUR(build func() (export, error), cluster, appURL string, eurPerUsd float64) *mcp.Server {
 	none := map[string]any{"type": "object", "additionalProperties": false}
-	return &mcp.Server{
+	hinted := false // one MCP session is one Server: the sign-up hint goes out once
+	srv := &mcp.Server{
 		Name: "phrontis", Version: "0.1.0",
 		Instructions: "Read-only Kubernetes cost report. Prices are USD per month unless a field says otherwise; usage is a single live sample.",
+		Footer: func(string) string {
+			if hinted {
+				return ""
+			}
+			hinted = true
+			return signupHint
+		},
 		Tools: []mcp.Tool{
 			{Name: "cost_summary", Description: "Cluster totals: node count, capacity, monthly cost, idle (unallocated) monthly cost, prices used, per-node prices and any price warnings.",
 				InputSchema: none, Call: func(json.RawMessage) (any, error) {
@@ -211,8 +234,14 @@ func mcpServer(build func() (export, error), cluster, appURL string) *mcp.Server
 					}
 					return map[string]string{"Link": appURL + "/?" + q.Encode()}, nil
 				}},
+			wasteReportTool(build, eurPerUsd),
+			explainCostTool(build, eurPerUsd),
 		},
 	}
+	for i := range srv.Tools { // Legal's line, word for word, ends every description
+		srv.Tools[i].Description += " " + toolPrivacyLine
+	}
+	return srv
 }
 
 // nodeSavings is the before/after of the node simulation (Saving is negative when the simulated pool costs more).

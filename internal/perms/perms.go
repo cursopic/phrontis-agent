@@ -22,12 +22,12 @@ type Rule struct {
 
 // Rules mirrors the chart's ClusterRole rule by rule.
 var Rules = []Rule{
-	{"", []string{"nodes", "pods", "persistentvolumes", "services", "limitranges"}, nil,
-		"Node size and price, what each pod requests, volumes and load balancers, and the defaults a namespace sets."},
+	{"", []string{"nodes", "pods", "persistentvolumes", "services", "limitranges", "resourcequotas"}, nil,
+		"Node size and price, what each pod requests, volumes and load balancers, the defaults a namespace sets, and the quotas that cap how much it may request."},
 	{"", []string{"namespaces"}, []string{"kube-system"},
 		"Only kube-system. Its UID names the cluster, so the API key can be checked against it."},
-	{"apps", []string{"replicasets", "statefulsets", "daemonsets"}, nil,
-		"Find the workload that owns each pod, so cost is shown per workload."},
+	{"apps", []string{"deployments", "replicasets", "statefulsets", "daemonsets"}, nil,
+		"Find the workload that owns each pod, so cost is shown per workload. Of a Deployment only its labels and annotations are read, to tell whether Git manages it."},
 	{"policy", []string{"poddisruptionbudgets"}, nil,
 		"Flag pods that cannot be evicted safely."},
 	{"autoscaling", []string{"horizontalpodautoscalers"}, nil,

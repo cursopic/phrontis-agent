@@ -36,15 +36,21 @@ type sample struct {
 	PDBs          []report.PDB
 	Pending       []report.PendingPod `json:",omitempty"` // S87: omitted when none; an API without the field refuses a sample that has them
 	HPAs          []report.HPA        `json:",omitempty"` // omitted when none, so an API older than #229 still takes the sample
+	Quotas        []report.Quota      `json:",omitempty"` // spec 056: same, so an API older than #609 still takes the sample
 
 	WorkloadController bool   `json:",omitempty"`
 	ClusterUID         string `json:",omitempty"`
+
+	Advice    *adviceReport  `json:",omitempty"` // S90: AWS Cost Optimization Hub advice, same conditions
+	Anomalies *anomalyReport `json:",omitempty"` // S108: AWS cost anomalies, once a day and only when the customer turned the read on
+	Idle      *idleReport    `json:",omitempty"` // S91: the daily idle checks of the AWS account, same conditions; an API without the field refuses it
+	Cloud     *cloudStatus   `json:",omitempty"` // S89: the daily AWS test, only when the pod has an AWS role; an API without the field refuses it
 }
 
 var ErrBadKey = errors.New("the API rejected the key (401): check PHRONTIS_API_KEY")
 
 // agent runs in the cluster: one sample every interval, POSTed to the API, until SIGTERM.
-func agent(kctx, api string, every time.Duration) error {
+func agent(kctx, api string, every time.Duration, metricsHost string, metricsPort int, metricsCluster string) error {
 	if every <= 0 {
 		return errors.New("--every must be positive")
 	}
@@ -58,8 +64,14 @@ func agent(kctx, api string, every time.Duration) error {
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	if metricsPort != 0 {
+		agentMetrics = &metricsStore{cluster: metricsCluster}
+		if err := serveMetrics(ctx, metricsHost, metricsPort, agentMetrics, os.Stderr); err != nil {
+			return err
+		}
+	}
 	fmt.Fprintf(os.Stderr, "phrontis agent: sending a sample to %s every %s\n", base, every)
-	return runAgent(ctx, cs, mc, base+"/v1/samples", key, every, &http.Client{Timeout: 30 * time.Second}, os.Stderr)
+	return runAgent(ctx, cs, mc, base+"/v1/samples", key, every, &http.Client{Timeout: 30 * time.Second}, os.Stderr, newCloudDaily(ctx, os.Stderr))
 }
 
 // APITarget checks --api and $PHRONTIS_API_KEY and returns the base URL without a trailing slash.
@@ -82,12 +94,13 @@ func APITarget(api string) (base, key string, err error) {
 // so a wrong key shows up as a crash-looping pod instead of a quiet log.
 // shortcut: samples taken while the API is down are lost; add a retry queue if gaps hide peaks.
 // shortcut: one sample must fit the API's 8 MiB body or every tick gets 413; gzip or split it when a cluster outgrows that.
-func runAgent(ctx context.Context, cs kubernetes.Interface, mc metrics.Interface, endpoint, key string, every time.Duration, hc *http.Client, log io.Writer) error {
+func runAgent(ctx context.Context, cs kubernetes.Interface, mc metrics.Interface, endpoint, key string, every time.Duration, hc *http.Client, log io.Writer, cloud *awsDaily) error {
 	tick := time.NewTicker(every)
 	defer tick.Stop()
-	hpaWarn := &onceWriter{w: log} // an old chart without HPA access would warn every tick
+	hpaWarn := &onceWriter{w: log}   // an old chart without HPA access would warn every tick
+	quotaWarn := &onceWriter{w: log} // same for ResourceQuotas
 	for {
-		if err := shipOnce(ctx, cs, mc, endpoint, key, hc, log, hpaWarn); errors.Is(err, ErrBadKey) {
+		if err := shipOnce(ctx, cs, mc, endpoint, key, hc, log, hpaWarn, quotaWarn, cloud); errors.Is(err, ErrBadKey) {
 			return err
 		} else if err != nil && ctx.Err() == nil {
 			fmt.Fprintln(log, "phrontis agent:", err)
@@ -100,17 +113,18 @@ func runAgent(ctx context.Context, cs kubernetes.Interface, mc metrics.Interface
 	}
 }
 
-func shipOnce(ctx context.Context, cs kubernetes.Interface, mc metrics.Interface, endpoint, key string, hc *http.Client, log, hpaWarn io.Writer) error {
+func shipOnce(ctx context.Context, cs kubernetes.Interface, mc metrics.Interface, endpoint, key string, hc *http.Client, log, hpaWarn, quotaWarn io.Writer, cloud *awsDaily) error {
 	nodes, pods, keys, vols, lbs, pdbs, _, err := collect(ctx, cs, mc, 0)
 	if err != nil {
 		return err
 	}
+	agentMetrics.update(nodes, pods)
 	ctl, err := controllerRunning(ctx, cs)
 	if err != nil {
 		return err
 	}
 	s := sample{Nodes: nodes, Pods: pods, Keys: keys, Volumes: vols, LoadBalancers: lbs, PDBs: pdbs, WorkloadController: ctl,
-		HPAs: listHPAs(ctx, cs, hpaWarn), Pending: listPending(ctx, cs, log)}
+		HPAs: listHPAs(ctx, cs, hpaWarn), Quotas: listQuotas(ctx, cs, quotaWarn), Pending: listPending(ctx, cs, log)}
 	// The kube-system UID names the cluster (#134). Without it (say, the RBAC of an older chart) the sample still feeds
 	// the report.
 	if ns, err := cs.CoreV1().Namespaces().Get(ctx, "kube-system", metav1.GetOptions{}); err == nil {
@@ -118,7 +132,14 @@ func shipOnce(ctx context.Context, cs kubernetes.Interface, mc metrics.Interface
 	} else {
 		fmt.Fprintln(log, "phrontis agent: no cluster UID in this sample, so the node policy cannot be checked against this cluster:", err)
 	}
-	return PostJSON(ctx, hc, endpoint, key, s)
+	s.Cloud = cloud.take(ctx)
+	own := func() (clusterIDs, error) { return listClusterIDs(ctx, cs) }
+	s.Idle = cloud.takeIdle(ctx, own)
+	s.Advice = cloud.takeAdvice(ctx, own)
+	s.Anomalies = cloud.takeAnomalies(ctx)
+	err = PostJSON(ctx, hc, endpoint, key, s)
+	cloud.shipped(err == nil)
+	return err
 }
 
 // maxPending bounds the sample: a cluster with thousands of pending pods still sends the oldest 50.

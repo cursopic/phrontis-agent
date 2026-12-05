@@ -122,3 +122,33 @@ func TestNodePoolNoOffers(t *testing.T) {
 		t.Fatalf("got %+v", got)
 	}
 }
+
+func TestNodePoolLeavesGPUPodsOut(t *testing.T) {
+	g := Pod{Namespace: "ns", Name: "g", Workload: "StatefulSet/g", Containers: []Container{{Name: "c", Request: Resources{1000, 1 << 20}, GPU: 1}}}
+	offers := []Offer{off("m.big", "m", 10000, 1)}
+	pods := []Pod{np("StatefulSet/a", 1000), g}
+	got := BuildNodePool(pods, nil, offers, 0)
+	want := BuildNodePool(pods[:1], nil, offers, 0)
+	want.GPUPods = 1
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %+v, want %+v", got, want)
+	}
+	if got := BuildNodePool(pods[1:], nil, offers, 0); got.Type != "" || got.GPUPods != 1 {
+		t.Fatalf("only GPU pods: %+v", got)
+	}
+	if got := BuildNodePool(pods[:1], nil, offers, 0); got.GPUPods != 0 {
+		t.Fatalf("no GPUs: %+v", got)
+	}
+}
+
+func TestGPUNodesMonthly(t *testing.T) {
+	c := Resources{1000, gi}
+	nodes := []Node{{Name: "a", Capacity: c, Prices: Prices{1, 0}}, {Name: "g", Capacity: c, GPU: 2, Prices: Prices{3, 0}}, {Name: "h", Capacity: c, GPU: 1}}
+	fb := Prices{5, 0}
+	if got, want := GPUNodesMonthly(nodes, fb), (Prices{3, 0}).Monthly(c)+fb.Monthly(c); got != want {
+		t.Fatalf("got %v want %v", got, want)
+	}
+	if GPUNodesMonthly(nodes[:1], fb) != 0 {
+		t.Fatal("no GPU nodes must cost 0")
+	}
+}

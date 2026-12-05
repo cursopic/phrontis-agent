@@ -10,7 +10,7 @@ import (
 type Risk struct {
 	Namespace, Workload string
 	Container           string // empty for "hpa"
-	Kind                string // "oom", "cpu" or "hpa"
+	Kind                string // "oom", "cpu", "hpa" or "leak" (AddLeaks)
 	Detail              string
 }
 
@@ -53,9 +53,13 @@ func Risks(pods []Pod, hpas []HPA) []Risk {
 			out = append(out, Risk{h.Namespace, h.Target, "", "hpa", fmt.Sprintf("HPA %s at its maximum, %d replicas", h.Name, h.MaxReplicas)})
 		}
 	}
+	sortRisks(out)
+	return out
+}
+
+func sortRisks(out []Risk) {
 	slices.SortFunc(out, func(a, b Risk) int {
 		return cmp.Or(cmp.Compare(a.Namespace, b.Namespace), cmp.Compare(a.Workload, b.Workload), cmp.Compare(a.Container, b.Container),
 			cmp.Compare(a.Kind, b.Kind), cmp.Compare(a.Detail, b.Detail))
 	})
-	return out
 }

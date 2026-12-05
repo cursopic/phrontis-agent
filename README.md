@@ -1,7 +1,7 @@
 # Phrontis
 
 Phrontis shows what a Kubernetes cluster costs per namespace and workload, how much of it sits idle, and which container requests to change.
-It is read-only: it only lists and reads cluster objects (nodes, pods, persistent volumes, services, limit ranges, replicasets, statefulsets, daemonsets, jobs, pod disruption budgets, horizontal pod autoscalers, storage classes and pod metrics). Of namespaces it reads only `kube-system`, to get the cluster UID. It does not change anything in your cluster.
+It is read-only: it only lists and reads cluster objects (nodes, pods, persistent volumes, services, limit ranges, resource quotas, deployments, replicasets, statefulsets, daemonsets, jobs, pod disruption budgets, horizontal pod autoscalers, storage classes and pod metrics). Of namespaces it reads only `kube-system`, to get the cluster UID. It does not change anything in your cluster.
 
 ## Install
 
@@ -20,7 +20,7 @@ phrontis --context my-cluster --json   # the same report as JSON
 phrontis --help                        # all flags
 ```
 
-The CLI reads the cluster through your kubeconfig. Node prices come from public AWS and Azure list prices; switch that off with `--cloud-prices=false` to use flat `--cpu-hour` and `--gib-hour` prices.
+The CLI reads the cluster through your kubeconfig. Node prices come from public AWS, Azure, Google Cloud and Oracle Cloud list prices; switch that off with `--cloud-prices=false` to use flat `--cpu-hour` and `--gib-hour` prices.
 
 Without metrics-server history, point it at Prometheus (or Thanos, VictoriaMetrics, Mimir) for p95 CPU and peak memory over a longer span:
 
@@ -43,7 +43,7 @@ helm install phrontis-agent deploy/helm/phrontis-agent \
   --set api.existingSecret=<secret that holds the cluster key>
 ```
 
-The chart runs `ghcr.io/cursopic/phrontis-agent-public:0.2.0` (linux/amd64, linux/arm64). To pin it by digest, add `--set image.tag=0.2.0@sha256:b983434a2ab7b6c20d4a15be35fdcf5cfc57c1976246172a5d4873d1d0d4c0a9`. The image is signed with keyless cosign; verify it before you deploy:
+The chart runs `ghcr.io/cursopic/phrontis-agent-public:0.3.0` (linux/amd64, linux/arm64). To pin it by digest, add `--set image.tag=0.2.0@sha256:b983434a2ab7b6c20d4a15be35fdcf5cfc57c1976246172a5d4873d1d0d4c0a9`. The image is signed with keyless cosign; verify it before you deploy:
 
 ```bash
 cosign verify ghcr.io/cursopic/phrontis-agent-public@sha256:b983434a2ab7b6c20d4a15be35fdcf5cfc57c1976246172a5d4873d1d0d4c0a9 \
@@ -52,6 +52,12 @@ cosign verify ghcr.io/cursopic/phrontis-agent-public@sha256:b983434a2ab7b6c20d4a
 ```
 
 The chart's ClusterRole only has `get`, `list` and `watch`. The agent reads no Secrets, ConfigMaps or logs. It sends nothing except its samples to the API URL you set.
+
+## Optional, off by default
+
+**Cloud account reading.** With the `cloud.aws`, `cloud.azure`, `cloud.gcp` or `cloud.oci` chart values the agent also reads your cloud account through workload identity (no stored keys), only with read calls, and adds the result to its samples. The values are documented in `deploy/helm/phrontis-agent/values.yaml`; grant only read permissions (`phrontis permissions --aws-json`, `--azure-json`, `--gcp-json`, `--oci-json`). The role templates named in the chart comments are not in this repository.
+
+**Prometheus metrics.** `--set metrics.enabled=true` (flags `--metrics-port`, `--metrics-host`, `--metrics-cluster`) serves read-only gauges inside the cluster. See [docs/integrations/metrics.md](docs/integrations/metrics.md).
 
 ## License
 

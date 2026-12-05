@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -13,9 +14,11 @@ import (
 
 	autoscalingv2 "k8s.io/api/autoscaling/v2"
 	corev1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/resource"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/client-go/kubernetes/fake"
 	k8stesting "k8s.io/client-go/testing"
 	metricsv1beta1 "k8s.io/metrics/pkg/apis/metrics/v1beta1"
@@ -26,7 +29,7 @@ func agentFakes() (*fake.Clientset, *metricsfake.Clientset) {
 	cs := fake.NewClientset(
 		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: "kube-system", UID: "uid-1"}},
 		&corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "n1", Labels: map[string]string{
-			"node.kubernetes.io/instance-type": "m5.large", "topology.kubernetes.io/region": "eu-central-1"}},
+			"node.kubernetes.io/instance-type": "m5.large", "topology.kubernetes.io/region": "eu-central-1", "karpenter.sh/nodepool": "default"}},
 			Spec: corev1.NodeSpec{ProviderID: "aws:///eu-central-1a/i-0abc"}, Status: corev1.NodeStatus{Capacity: corev1.ResourceList{
 				corev1.ResourceCPU: resource.MustParse("2"), corev1.ResourceMemory: resource.MustParse("4Gi")}}},
 		pod("db-0", "StatefulSet", "db", "n1", "500m"),
@@ -34,6 +37,8 @@ func agentFakes() (*fake.Clientset, *metricsfake.Clientset) {
 		svc("web", "", "", "", true),
 		&autoscalingv2.HorizontalPodAutoscaler{ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "db"},
 			Spec: autoscalingv2.HorizontalPodAutoscalerSpec{ScaleTargetRef: autoscalingv2.CrossVersionObjectReference{Kind: "StatefulSet", Name: "db"}}},
+		&corev1.ResourceQuota{ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "q"}, Status: corev1.ResourceQuotaStatus{
+			Hard: corev1.ResourceList{corev1.ResourceRequestsCPU: resource.MustParse("1")}, Used: corev1.ResourceList{corev1.ResourceRequestsCPU: resource.MustParse("1")}}},
 	)
 	mc := &metricsfake.Clientset{}
 	mc.AddReactor("list", "pods", func(k8stesting.Action) (bool, runtime.Object, error) {
@@ -98,9 +103,12 @@ func TestAgentShips(t *testing.T) {
 		if err := dec.Decode(&s); err != nil {
 			t.Errorf("call %d: API would reject the body: %v", n, err)
 		}
-		if len(s.Nodes) != 1 || len(s.Pods) != 1 || len(s.Volumes) != 1 || len(s.LoadBalancers) != 1 || len(s.HPAs) != 1 || s.Keys["n1"].Type != "m5.large" || !s.WorkloadController || s.ClusterUID != "uid-1" ||
+		if len(s.Nodes) != 1 || len(s.Pods) != 1 || len(s.Volumes) != 1 || len(s.LoadBalancers) != 1 || len(s.HPAs) != 1 || len(s.Quotas) != 1 || s.Quotas[0].Name != "q" || s.Quotas[0].Hard["requests.cpu"] != resource.MustParse("1") || s.Keys["n1"].Type != "m5.large" || !s.WorkloadController || s.ClusterUID != "uid-1" ||
 			len(s.Pending) != 1 || s.Pending[0].Name != "stuck-0" || s.Pending[0].Since.Minute() != 1 {
 			t.Errorf("call %d: sample = %+v", n, s)
+		}
+		if l := s.Nodes[0].Labels; len(l) != 1 || l["karpenter.sh/nodepool"] != "default" { // spec 035: only the labels that tell the mode leave the cluster
+			t.Errorf("call %d: node labels = %v", n, l)
 		}
 		if n == 1 {
 			w.WriteHeader(http.StatusInternalServerError) // logged, then the next tick ships again
@@ -112,7 +120,7 @@ func TestAgentShips(t *testing.T) {
 	defer srv.Close()
 
 	var log strings.Builder
-	if err := runAgent(ctx, cs, mc, srv.URL+"/v1/samples", "pt_k", 10*time.Millisecond, srv.Client(), &log); err != nil {
+	if err := runAgent(ctx, cs, mc, srv.URL+"/v1/samples", "pt_k", 10*time.Millisecond, srv.Client(), &log, nil); err != nil {
 		t.Fatal(err)
 	}
 	if calls.Load() != 2 || !strings.Contains(log.String(), "500 Internal Server Error") {
@@ -126,7 +134,7 @@ func TestAgentStopsOnBadKey(t *testing.T) {
 	defer srv.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	if err := runAgent(ctx, cs, mc, srv.URL, "pt_bad", time.Millisecond, srv.Client(), &strings.Builder{}); !errors.Is(err, ErrBadKey) {
+	if err := runAgent(ctx, cs, mc, srv.URL, "pt_bad", time.Millisecond, srv.Client(), &strings.Builder{}, nil); !errors.Is(err, ErrBadKey) {
 		t.Fatalf("err = %v, want ErrBadKey", err)
 	}
 }
@@ -140,7 +148,7 @@ func TestAgentLogsNoClusterUID(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusAccepted) }))
 	defer srv.Close()
 	var log strings.Builder
-	if err := shipOnce(context.Background(), cs, mc, srv.URL, "pt_k", srv.Client(), &log, &log); err != nil || !strings.Contains(log.String(), "no cluster UID") {
+	if err := shipOnce(context.Background(), cs, mc, srv.URL, "pt_k", srv.Client(), &log, &log, &log, nil); err != nil || !strings.Contains(log.String(), "no cluster UID") {
 		t.Fatalf("err = %v, log = %q", err, log.String())
 	}
 }
@@ -153,5 +161,31 @@ func TestOnceWriter(t *testing.T) {
 	o.Write([]byte("b"))
 	if b.String() != "a" {
 		t.Fatalf("got %q", b.String())
+	}
+}
+
+// An old chart without ResourceQuota access: shipOnce still ships, and the agent says so once per process, not every tick.
+func TestShipOnceQuotaForbiddenWarnsOnce(t *testing.T) {
+	cs, mc := agentFakes()
+	cs.PrependReactor("list", "resourcequotas", func(k8stesting.Action) (bool, runtime.Object, error) {
+		return true, nil, apierrors.NewForbidden(schema.GroupResource{Resource: "resourcequotas"}, "", errors.New("rbac"))
+	})
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var s Sample
+		if err := json.NewDecoder(r.Body).Decode(&s); err != nil || len(s.Quotas) != 0 {
+			t.Errorf("sample: %v, quotas %v", err, s.Quotas)
+		}
+		w.WriteHeader(http.StatusAccepted)
+	}))
+	defer srv.Close()
+	var log strings.Builder
+	warn := &onceWriter{w: &log}
+	for i := 0; i < 3; i++ {
+		if err := shipOnce(context.Background(), cs, mc, srv.URL, "pt_k", srv.Client(), io.Discard, io.Discard, warn, nil); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if n := strings.Count(log.String(), "ResourceQuotas"); n != 1 {
+		t.Fatalf("warned %d times: %q", n, log.String())
 	}
 }

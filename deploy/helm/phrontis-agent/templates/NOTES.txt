@@ -2,3 +2,16 @@ Phrontis agent {{ .Chart.AppVersion }} is installed. It sends read-only cluster 
 
 Upgrade order: upgrade the Phrontis API before this agent. An older API rejects samples
 that carry fields it does not know yet (for example HPAs), and those samples are lost.
+
+AWS (optional, read-only): create the role from deploy/aws/phrontis-readonly-role.yaml.
+  IRSA:         helm upgrade ... --set cloud.aws.roleArn=<the RoleArn output> --set cloud.aws.region=<region>
+  Pod Identity: create the association for that role, this cluster, namespace {{ .Release.Namespace }} and service account {{ .Release.Name }}; also set cloud.aws.podIdentity=true and cloud.aws.region=<region>.
+Azure (optional, read-only, AKS with workload identity): deploy deploy/azure/phrontis-readonly.json for namespace {{ .Release.Namespace }} and service account {{ .Release.Name }}, then
+  helm upgrade ... --set cloud.azure.clientId=<clientId> --set cloud.azure.tenantId=<tenantId> --set cloud.azure.subscriptionId=<subscriptionId>
+Google Cloud (optional, read-only, GKE with Workload Identity Federation): run deploy/gcp/setup.sh with NAMESPACE={{ .Release.Namespace }} and KSA={{ .Release.Name }}, then
+  helm upgrade ... --set cloud.gcp.projectId=<project id>
+  Idle Cloud NAT check (off by default): run setup.sh with NAT_CHECK=1 and add --set cloud.gcp.natCheck=true. It needs monitoring.timeSeries.list, which reads all metrics of the project.
+Oracle Cloud (optional, read-only, OKE enhanced cluster with workload identity): render the policy with deploy/oci/render.sh using NAMESPACE={{ .Release.Namespace }} and SERVICE_ACCOUNT={{ .Release.Name }}, add it in the OCI console, then
+  helm upgrade ... --set cloud.oci.compartmentId=<compartment OCID> --set cloud.oci.region=<cluster region>
+The deploy/aws, azure, gcp and oci files named above are not in the public repository; `phrontis permissions --help` lists the read-only permission sets.
+No cloud keys are stored anywhere. Nobody else may use this service account or create pods in this namespace.

@@ -69,8 +69,24 @@ type promSeries struct {
 	val                float64
 }
 
-// query runs one instant query. Errors carry the HTTP code at most: never the body, the URL or the token.
+// query runs one instant query and keeps the namespace, pod and container labels.
 func (s promSource) query(ctx context.Context, q string) ([]promSeries, error) {
+	raw, err := s.queryLabels(ctx, q)
+	var out []promSeries
+	for _, r := range raw {
+		out = append(out, promSeries{r.labels["namespace"], r.labels["pod"], r.labels["container"], r.val})
+	}
+	return out, err
+}
+
+// promSample is one series of an instant query with all its labels.
+type promSample struct {
+	labels map[string]string
+	val    float64
+}
+
+// queryLabels runs one instant query. Errors carry the HTTP code at most: never the body, the URL or the token.
+func (s promSource) queryLabels(ctx context.Context, q string) ([]promSample, error) {
 	ctx, cancel := context.WithTimeout(ctx, promTimeout)
 	defer cancel()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, strings.TrimRight(s.url, "/")+"/api/v1/query?"+url.Values{"query": {q}}.Encode(), nil)
@@ -105,14 +121,14 @@ func (s promSource) query(ctx context.Context, q string) ([]promSeries, error) {
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 256<<20)).Decode(&body); err != nil || body.Status != "success" {
 		return nil, errors.New("prometheus: HTTP 200 but not a query result")
 	}
-	var out []promSeries
+	var out []promSample
 	for _, r := range body.Data.Result {
 		str, _ := r.Value[1].(string)
 		v, err := strconv.ParseFloat(str, 64)
 		if err != nil || math.IsNaN(v) || math.IsInf(v, 0) || v < 0 {
 			continue
 		}
-		out = append(out, promSeries{r.Metric["namespace"], r.Metric["pod"], r.Metric["container"], v})
+		out = append(out, promSample{r.Metric, v})
 	}
 	return out, nil
 }

@@ -37,11 +37,17 @@ func Explain(r Rec, windowed bool, window time.Duration) string {
 	if r.Throttled {
 		parts = append(parts, fmt.Sprintf("CPU usage is within %.0f%% of its limit, so the container is likely throttled and the limit must rise too", (1-throttleAt)*100))
 	}
+	if r.MemGrowing {
+		parts = append(parts, "memory still growing, a larger request may hide a leak")
+	}
 	if h := r.HPA; h != nil {
 		parts = append(parts, "HPA "+h.Name+" scales this workload, so a request change can move its replica count")
 	}
 	return strings.Join(parts, "; ") + "."
 }
+
+// SpanText is spanText for other packages.
+func SpanText(d time.Duration) string { return spanText(d) }
 
 // spanText prints a window as people read it: whole hours under 2 days, else whole days ("7 days", never "166h0m0s").
 func spanText(d time.Duration) string {

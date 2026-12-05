@@ -1,0 +1,9 @@
+[
+  {
+    "group": "advisor",
+    "label": "Cloud Advisor",
+    "verb": "read",
+    "resource": "optimizer-api-family",
+    "reason": "Read the cost advice that Oracle already made: which resources it suggests to shrink, stop or delete, and Oracle's estimate of the saving. It needs about 7 days of data before it advises."
+  }
+]

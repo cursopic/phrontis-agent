@@ -4,6 +4,16 @@ metadata:
   name: {{ .Release.Name }}
   namespace: {{ .Release.Namespace }}
   labels: {{- include "phrontis-agent.labels" . | nindent 4 }}
+  {{- if or .Values.cloud.aws.roleArn .Values.cloud.azure.clientId }}
+  annotations:
+    {{- with .Values.cloud.aws.roleArn }}
+    eks.amazonaws.com/role-arn: {{ . | quote }}
+    {{- end }}
+    {{- if .Values.cloud.azure.clientId }}
+    azure.workload.identity/client-id: {{ .Values.cloud.azure.clientId | quote }}
+    azure.workload.identity/tenant-id: {{ required "set cloud.azure.tenantId when cloud.azure.clientId is set" .Values.cloud.azure.tenantId | quote }}
+    {{- end }}
+  {{- end }}
 ---
 # Read-only: the agent never writes to the cluster.
 apiVersion: rbac.authorization.k8s.io/v1
@@ -13,7 +23,7 @@ metadata:
   labels: {{- include "phrontis-agent.labels" . | nindent 4 }}
 rules:
   - apiGroups: [""]
-    resources: [nodes, pods, persistentvolumes, services, limitranges]
+    resources: [nodes, pods, persistentvolumes, services, limitranges, resourcequotas]
     verbs: [get, list, watch]
   # Only kube-system: its UID names the cluster, so the API key can be checked against it.
   - apiGroups: [""]
@@ -21,7 +31,7 @@ rules:
     resourceNames: [kube-system]
     verbs: [get, list, watch]
   - apiGroups: [apps]
-    resources: [replicasets, statefulsets, daemonsets]
+    resources: [deployments, replicasets, statefulsets, daemonsets]
     verbs: [get, list, watch]
   - apiGroups: [policy]
     resources: [poddisruptionbudgets]
