@@ -12,7 +12,7 @@ import (
 	"github.com/cursopic/phrontis/internal/report"
 )
 
-// posture fills the security fields of one container from its spec (spec 023). RunAsNonRoot is the effective value:
+// posture fills the security fields of one container from its spec. RunAsNonRoot is the effective value:
 // the container's own setting, else the pod's.
 func posture(c *report.Container, ps *corev1.PodSecurityContext, spec corev1.Container) {
 	c.Image = spec.Image

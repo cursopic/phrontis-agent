@@ -12,7 +12,7 @@ import (
 var CSVHeader = []string{"namespace", "workload", "container", "pods", "cpu_request_m", "cpu_recommended_m",
 	"mem_request_mib", "mem_recommended_mib", "monthly_saving_usd", "pod", "cpu_usage_m", "mem_usage_mib", "monthly_cost_usd"}
 
-// safeCell stops a spreadsheet from running a text cell as a formula (spec 022).
+// safeCell stops a spreadsheet from running a text cell as a formula.
 func safeCell(s string) string {
 	if s != "" && strings.ContainsRune("=+-@\t\r\n", rune(s[0])) {
 		return "'" + s

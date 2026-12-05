@@ -2,7 +2,7 @@ package perms
 
 import "encoding/json"
 
-// GCPRead is one group of Google Cloud reads the agent may make (spec 048). Role is a predefined IAM role that covers the group;
+// GCPRead is one group of Google Cloud reads the agent may make. Role is a predefined IAM role that covers the group;
 // Permissions are the permissions of the custom role. Names checked on docs.cloud.google.com on 2026-11-28
 // (https://docs.cloud.google.com/recommender/docs/reference/rest/v1/projects.locations.recommenders.recommendations/list).
 type GCPRead struct {

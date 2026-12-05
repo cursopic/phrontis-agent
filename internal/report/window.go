@@ -25,8 +25,8 @@ type Window struct {
 	oom     map[ckey]int64                 // OOM-killed in the window: the highest OOMFloor seen at a kill
 	last    []Pod
 	seen    map[[2]string]Pod          // each Deployment's and StatefulSet's latest pod, for Seen
-	lb      map[[2]string]LoadBalancer // S88: each load balancer merged over the samples, see AddLBs
-	lbSpan  map[[2]string][2]time.Time // S88: first and last sample time that listed it
+	lb      map[[2]string]LoadBalancer // each load balancer merged over the samples, see AddLBs
+	lbSpan  map[[2]string][2]time.Time // first and last sample time that listed it
 }
 
 // Add takes one sample and the time it was taken; call it oldest first.

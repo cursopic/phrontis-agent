@@ -198,7 +198,7 @@ func listLimitRanges(ctx context.Context, cs kubernetes.Interface, warn io.Write
 	return out
 }
 
-// listQuotas reads each namespace's ResourceQuotas so a recommendation can be capped to the room they leave (spec 056).
+// listQuotas reads each namespace's ResourceQuotas so a recommendation can be capped to the room they leave.
 // Forbidden (an older ClusterRole) or any other failure only drops the cap, with one warning.
 func listQuotas(ctx context.Context, cs kubernetes.Interface, warn io.Writer) []report.Quota {
 	list, err := cs.CoreV1().ResourceQuotas("").List(ctx, metav1.ListOptions{})
@@ -324,7 +324,7 @@ func volumes(ctx context.Context, cs kubernetes.Interface) ([]report.Volume, err
 // Kind follows the Kubernetes/EKS docs: a loadBalancerClass of service.k8s.aws/nlb or eks.amazonaws.com/nlb is an NLB, any other
 // class belongs to another controller (unknown). With no class, the service.beta.kubernetes.io/aws-load-balancer-type
 // annotation decides: nlb, external and nlb-ip are NLB; absent is the AWS cloud provider's Classic default; else unknown.
-// S88: HasSelector and Ready say how many Ready pods of the namespace the Service selector matches (pods is the Running list).
+// HasSelector and Ready say how many Ready pods of the namespace the Service selector matches (pods is the Running list).
 func loadBalancers(ctx context.Context, cs kubernetes.Interface, pods []corev1.Pod) ([]report.LoadBalancer, error) {
 	svcs, err := cs.CoreV1().Services("").List(ctx, metav1.ListOptions{})
 	if err != nil {
@@ -376,7 +376,7 @@ func lbKind(s corev1.Service) string {
 	return "unknown"
 }
 
-// sidecars are the native sidecars of s: init containers that run as long as the pod (spec 031).
+// sidecars are the native sidecars of s: init containers that run as long as the pod.
 func sidecars(s corev1.PodSpec) (out []corev1.Container) {
 	for _, c := range s.InitContainers {
 		if c.RestartPolicy != nil && *c.RestartPolicy == corev1.ContainerRestartPolicyAlways {
@@ -391,7 +391,7 @@ var deploymentsForbidden sync.Once
 // ownerIndex maps "ns/ReplicaSet/x" and "ns/Job/x" to their controller, so pods roll up to a Deployment or CronJob.
 // memLim maps "ns/Kind/x" of each ReplicaSet, StatefulSet and DaemonSet to its template's memory limit per container: the
 // manifest's, which the webhook may have raised in the pod but caps memory by (report.MemCap). A container the template
-// sets none for has its namespace's LimitRange default: the API sets it before the webhook sees the pod (#147).
+// sets none for has its namespace's LimitRange default: the API sets it before the webhook sees the pod.
 // An older ClusterRole without StatefulSets, DaemonSets or LimitRanges leaves those out, and the pod's Limit stands in.
 func ownerIndex(ctx context.Context, cs kubernetes.Interface, warn io.Writer) (idx map[string]string, memLim map[string]map[string]int64, gitops map[string]string, err error) {
 	idx, memLim, gitops = map[string]string{}, map[string]map[string]int64{}, map[string]string{}
@@ -418,7 +418,7 @@ func ownerIndex(ctx context.Context, cs kubernetes.Interface, warn io.Writer) (i
 		}
 	}
 	// Flux and Argo CD mark the Deployment itself, not its pod template. Only the GitOps kind is kept; Forbidden (a chart
-	// from before S106) leaves GitOps to the other sources, with one warning.
+	// from before it could list Deployments) leaves GitOps to the other sources, with one warning.
 	deps, err := listPaged[appsv1.Deployment](ctx, func(ctx context.Context, o metav1.ListOptions) (runtime.Object, error) {
 		return cs.AppsV1().Deployments("").List(ctx, o)
 	}, metav1.ListOptions{})
@@ -491,7 +491,7 @@ func workload(p *corev1.Pod, owners map[string]string) (name string, static bool
 }
 
 // deriveFamily gives each GPU node the median per-vCPU and per-GiB rates of the cloud-priced non-GPU nodes of the same cloud and
-// region, so its CPU and memory are priced like the cluster's other nodes and the GPUs get the rest (spec 044). No such node: Family stays nil.
+// region, so its CPU and memory are priced like the cluster's other nodes and the GPUs get the rest. No such node: Family stays nil.
 func deriveFamily(nodes []report.Node, keys map[string]pricing.Key) {
 	type where struct{ provider, region string }
 	cpu, mem := map[where][]float64{}, map[where][]float64{}
@@ -516,7 +516,7 @@ func deriveFamily(nodes []report.Node, keys map[string]pricing.Key) {
 }
 
 // gpuUnits counts the GPU units a node declares or a container requests: nvidia.com/gpu, amd.com/gpu and every nvidia.com/mig-*
-// slice, as declared (spec 044). Read-only: capacity and requests were already in the lists the agent reads.
+// slice, as declared. Read-only: capacity and requests were already in the lists the agent reads.
 func gpuUnits(rl corev1.ResourceList) (n int64) {
 	for name, q := range rl {
 		if s := string(name); s == "nvidia.com/gpu" || s == "amd.com/gpu" || strings.HasPrefix(s, "nvidia.com/mig-") {

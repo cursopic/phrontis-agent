@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// MaxDiscount is the largest percent an org may take off list prices (S23).
+// MaxDiscount is the largest percent an org may take off list prices.
 const MaxDiscount = 90
 
 // Override takes Percent (an integer, 1..MaxDiscount) off the compute price of one cloud ("aws", "azure", "gcp") or one

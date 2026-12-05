@@ -2,7 +2,7 @@ package report
 
 import "time"
 
-// Realized-savings audit (S28): what a workload cost per month before and after an applied change, from stored samples.
+// Realized-savings audit: what a workload cost per month before and after an applied change, from stored samples.
 const (
 	SavingsBefore = 7 * 24 * time.Hour // the cost before a change is the mean over this window
 	SavingsSettle = time.Hour          // after a change, old pods are still replaced: samples in this hour do not count
@@ -18,7 +18,7 @@ type Point struct {
 // Realized is the audit of one change. Saving is Before minus After: negative means the cost went up.
 type Realized struct {
 	// "saved", "increase", "flat" or "pending" (not enough data yet); "nobaseline" (no cost before the change) and "superseded"
-	// (the next change came before SavingsMin of data) are final: no later sample can make a number (S42)
+	// (the next change came before SavingsMin of data) are final: no later sample can make a number
 	Status        string
 	Before, After float64
 	Saving        float64

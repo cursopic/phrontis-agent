@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
+      - run: scripts/check-allowlist.sh
       - run: go mod verify
       - run: go vet ./...
       - run: go test -count=1 ./...
@@ -25,5 +26,5 @@ jobs:
           set_args=(--set api.url=https://api.example.com --set api.key=k)
           helm lint deploy/helm/phrontis-agent "${set_args[@]}"
           out=$(helm template r deploy/helm/phrontis-agent "${set_args[@]}")
-          grep -qF 'image: "ghcr.io/cursopic/phrontis-agent-public:0.3.0"' <<<"$out" || { echo "wrong default image"; exit 1; }
+          grep -qF 'image: "ghcr.io/cursopic/phrontis-agent-public:0.3.1"' <<<"$out" || { echo "wrong default image"; exit 1; }
           if helm template r deploy/helm/phrontis-agent --set api.key=k >/dev/null 2>&1; then echo "api.url must be required"; exit 1; fi

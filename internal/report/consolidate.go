@@ -10,7 +10,7 @@ import (
 // NoEvictAnnotation stops the Cluster Autoscaler from removing a node that runs the pod.
 const NoEvictAnnotation = "cluster-autoscaler.kubernetes.io/safe-to-evict"
 
-// NodeVerdict is one candidate node (requests under 50% of CPU and of memory) and whether its pods fit elsewhere (spec 019).
+// NodeVerdict is one candidate node (requests under 50% of CPU and of memory) and whether its pods fit elsewhere.
 type NodeVerdict struct {
 	Node     string
 	CPU, Mem float64  // requests as a share of capacity, 0..1
@@ -78,7 +78,7 @@ func blocker(p Pod) string {
 	return ""
 }
 
-// Consolidate says which lightly loaded nodes could be emptied (spec 019). A candidate has requests under 50% of CPU and
+// Consolidate says which lightly loaded nodes could be emptied. A candidate has requests under 50% of CPU and
 // of memory. Candidates go least loaded first; its movable pods are placed first-fit-decreasing on the other nodes within
 // capacity. A node that is emptied takes no more pods, and a node that took pods is not emptied later. Pods of a
 // DaemonSet stay and block nothing.

@@ -14,7 +14,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 )
 
-// Spec 048: Google Recommender's own cost advice, once a day. One list call per recommender and location
+// Google Recommender's own cost advice, once a day. One list call per recommender and location
 // (https://docs.cloud.google.com/recommender/docs/reference/rest/v1/projects.locations.recommenders.recommendations/list, filter stateInfo.state = ACTIVE;
 // recommender ids from https://docs.cloud.google.com/recommender/docs/recommenders; the location of a recommender is a zone, a region or global, as in
 // https://docs.cloud.google.com/compute/docs/instances/viewing-and-applying-idle-vm-recommendations).
@@ -113,7 +113,7 @@ func gcSaving(r gcRec) (float64, bool) {
 	return 0, false
 }
 
-// gcConvert applies the rules of spec 048. The id is the first target name that is a name of this project; no USD figure drops the item (never a guess),
+// gcConvert applies these rules. The id is the first target name that is a name of this project; no USD figure drops the item (never a guess),
 // except a commitment, which is shown without an amount, as one item for the project. Nodes and PV disks of this cluster are marked Own.
 func gcConvert(recs []gcRec, st gcStep, project string, own clusterIDs, seen map[string]bool) (items []adviceItem) {
 	for _, r := range recs {

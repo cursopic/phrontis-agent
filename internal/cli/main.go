@@ -287,7 +287,7 @@ func ReportStored(ctx context.Context, out io.Writer, label string, nodes []repo
 }
 
 // Cost is the report's cost for one stored sample: nodes priced as the report prices them (priceNodes), then
-// report.Build, and where each node's price came from. The daily alert check (P62) uses it so its numbers match the report.
+// report.Build, and where each node's price came from. The daily alert check uses it so its numbers match the report.
 func Cost(ctx context.Context, pr Pricer, nodes []report.Node, pods []report.Pod, keys map[string]pricing.Key) (report.Report, []NodePrice) {
 	np := priceNodes(ctx, pr, nodes, keys, DefaultPrices, io.Discard)
 	deriveFamily(nodes, keys) // as assemble does, so GPU nodes split CPU, memory and GPU the same way as in the report
@@ -306,10 +306,10 @@ type snapshot struct {
 	window      time.Duration
 	windowed    bool
 	pdbs        []report.PDB
-	hpas        []report.HPA                       // stored reports: the latest sample's (#229)
+	hpas        []report.HPA                       // stored reports: the latest sample's
 	limitRanges map[string][]corev1.LimitRangeItem // by namespace; live reports only
-	leaks       []report.Leaked                    // stored reports: containers with a leak (spec 039)
-	quotas      []report.Quota                     // live reports only (spec 056)
+	leaks       []report.Leaked                    // stored reports: containers with a leak
+	quotas      []report.Quota                     // live reports only
 }
 
 // newPricer is the one client a process shares (nil without --cloud-prices): its in-memory region cache lives as long as it does.
@@ -460,7 +460,7 @@ func assemble(ctx context.Context, s snapshot, prices report.Prices, pr pricer, 
 			unlisted++
 		}
 	}
-	if unlisted > 0 { // spec 001: they are charged flat, so namespaces + idle exceed the cluster total by their cost
+	if unlisted > 0 { // they are charged flat, so namespaces + idle exceed the cluster total by their cost
 		fmt.Fprintf(warn, "phrontis: %d pod(s) on nodes missing from the node list are costed at flat prices, on top of the cluster total\n", unlisted)
 	}
 	st := report.BuildStorage(s.volumes, ebsPrices(ctx, pr, s.volumes, s.keys, warn))
@@ -480,7 +480,7 @@ func assemble(ctx context.Context, s snapshot, prices report.Prices, pr pricer, 
 		warnings = strings.Split(strings.TrimSpace(seen.String()), "\n")
 	}
 	e := export{r, s.kctx, prices, np, s.samples, s.window.String(), basis(s.windowed), at, st, lb, report.BuildIdleLBs(s.lbs, lbp), kp, warnings, buildSpot(ctx, pr, s, r), report.BuildSecurity(s.pods), nil, nil, nil, nil, nil, nil, nil}
-	if prom != nil { // spec 040: only a live --prometheus report; prom is nil in every other mode
+	if prom != nil { // only a live --prometheus report; prom is nil in every other mode
 		e.Network = buildNetwork(ctx, *prom, pr, s.keys, s.pods, warn)
 		e.GPUSharing = buildGPUSharing(ctx, *prom, s.nodes, s.pods, prices, warn)
 	}
@@ -506,18 +506,18 @@ type export struct {
 	At             time.Time
 	Storage        report.Storage        // PersistentVolumes by namespace, billed per GiB; separate from the compute figures above
 	LoadBalancers  report.LoadBalancers  // hourly charge only; separate from the compute figures above
-	IdleLBs        *report.IdleLBs       `json:",omitempty"` // S88: load balancers with no Ready pod behind them (already inside LoadBalancers); absent when none
+	IdleLBs        *report.IdleLBs       `json:",omitempty"` // load balancers with no Ready pod behind them (already inside LoadBalancers); absent when none
 	NodePool       *karpenter            `json:",omitempty"` // simulated Karpenter NodePool; absent without a single AWS region's prices
 	Warnings       []string              `json:",omitempty"` // why prices fell back to "flat" (lookup failed or timed out); absent when none did
 	Spot           *spotReport           `json:",omitempty"` // which workloads can run on spot and what it saves; absent when there are no workloads
-	Security       report.SecurityReport // configuration checks, not a vulnerability scan (spec 023)
-	Consolidation  *report.Consolidation `json:",omitempty"` // S29: nodes that could be emptied; absent with fewer than 2 nodes
-	Abandoned      *report.Abandoned     `json:",omitempty"` // S27: idle workloads; absent without a usage window or when none is idle
-	PricesAdjusted []string              `json:",omitempty"` // S23: the org's discounts that changed node prices, e.g. "aws -10%"; absent when none applied
-	Unevictable    *report.Unevictable   `json:",omitempty"` // S26: pods that block consolidation; absent when none do
-	Network        []networkEgress       `json:",omitempty"` // spec 040: outbound traffic per namespace, an upper bound, in no total; absent without --prometheus or on a non-AWS cluster
-	CheaperRegion  []report.RegionMove   `json:",omitempty"` // S100: node types cheaper in another region of the same jurisdiction; absent when none or without cloud prices
-	GPUSharing     *gpuSharing           `json:",omitempty"` // spec 049: GPUs held whole by one pod and busy under 30%; absent without --prometheus, without GPUs or without DCGM series
+	Security       report.SecurityReport // configuration checks, not a vulnerability scan
+	Consolidation  *report.Consolidation `json:",omitempty"` // nodes that could be emptied; absent with fewer than 2 nodes
+	Abandoned      *report.Abandoned     `json:",omitempty"` // idle workloads; absent without a usage window or when none is idle
+	PricesAdjusted []string              `json:",omitempty"` // the org's discounts that changed node prices, e.g. "aws -10%"; absent when none applied
+	Unevictable    *report.Unevictable   `json:",omitempty"` // pods that block consolidation; absent when none do
+	Network        []networkEgress       `json:",omitempty"` // outbound traffic per namespace, an upper bound, in no total; absent without --prometheus or on a non-AWS cluster
+	CheaperRegion  []report.RegionMove   `json:",omitempty"` // node types cheaper in another region of the same jurisdiction; absent when none or without cloud prices
+	GPUSharing     *gpuSharing           `json:",omitempty"` // GPUs held whole by one pod and busy under 30%; absent without --prometheus, without GPUs or without DCGM series
 }
 
 // karpenter is the simulation plus the NodePool manifest built from it (built once, shown by both the CLI and the dashboard).

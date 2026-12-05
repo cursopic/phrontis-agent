@@ -2,7 +2,7 @@ package perms
 
 import "encoding/json"
 
-// AzureRead is one group of Azure reads the agent may make, and the role actions that group needs (spec 048).
+// AzureRead is one group of Azure reads the agent may make, and the role actions that group needs.
 // Each action was checked on learn.microsoft.com on 2026-11-28
 // (https://learn.microsoft.com/en-us/azure/role-based-access-control/permissions/management-and-governance, .../compute, .../networking).
 type AzureRead struct {

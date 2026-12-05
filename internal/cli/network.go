@@ -15,10 +15,10 @@ import (
 	"github.com/cursopic/phrontis/internal/report"
 )
 
-// networkBasis marks every figure as a ceiling, never a bill (spec 040).
+// networkBasis marks every figure as a ceiling, never a bill.
 const networkBasis = "upper-bound"
 
-// networkCaption is shown under the table. It needs a Lawyer check before release (owner rule for cost labels).
+// networkCaption is shown under the table.
 const networkCaption = "All traffic is priced at the internet rate; same-zone traffic is free, so the real cost is lower."
 
 // networkEgress is one namespace's outbound traffic over the --history window and its monthly price at the internet rate.

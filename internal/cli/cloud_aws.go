@@ -29,7 +29,7 @@ import (
 	"github.com/cursopic/phrontis/internal/perms"
 )
 
-// Spec 046: the agent reads AWS with the role the customer gave its service account (IRSA or EKS Pod Identity) and
+// The agent reads AWS with the role the customer gave its service account (IRSA or EKS Pod Identity) and
 // sends only the result of a daily test: which read groups work, and for a failed one the AWS error code. No message,
 // ARN, account id or response body ever leaves the cluster. What to call comes from this file, never from the server.
 
@@ -128,13 +128,13 @@ type awsDaily struct {
 	next       time.Time
 	label      string      // "AWS", "Azure" or "Google Cloud", for the log
 	provider   string      // "azure", "gcp" or "oci"; empty is AWS: the Cloud field says which cloud the groups are from
-	idle       idleScanner // S91: nil = no idle checks (no region)
+	idle       idleScanner // nil = no idle checks (no region)
 	nextIdle   time.Time
 	holdIdle   *idleReport
-	advice     adviceScanner // S90: nil = no advice (no region)
+	advice     adviceScanner // nil = no advice (no region)
 	nextAdvice time.Time
 	holdAdvice *adviceReport
-	anomalies  anomalyScanner // S108: nil = no anomalies (off, or no region)
+	anomalies  anomalyScanner // nil = no anomalies (off, or no region)
 	nextAnom   time.Time
 	holdAnom   *anomalyReport
 	armed      bool // set after the first accepted sample: a crash-looping agent with a wrong key must not call AWS (Cost Explorer costs money per call)
@@ -170,7 +170,7 @@ func cmpLabel(s string) string {
 	return s
 }
 
-// takeIdle is take for the S91 idle checks: once a day, after the first accepted sample, and only with a region.
+// takeIdle is take for the idle checks: once a day, after the first accepted sample, and only with a region.
 func (d *awsDaily) takeIdle(ctx context.Context, own func() (clusterIDs, error)) *idleReport {
 	if d == nil || !d.armed || d.idle == nil {
 		return nil
@@ -181,7 +181,7 @@ func (d *awsDaily) takeIdle(ctx context.Context, own func() (clusterIDs, error))
 	return d.holdIdle
 }
 
-// takeAdvice is takeIdle for the S90 Cost Optimization Hub advice: once a day. own lists this cluster's nodes and volumes, only when a read is due.
+// takeAdvice is takeIdle for the Cost Optimization Hub advice: once a day. own lists this cluster's nodes and volumes, only when a read is due.
 func (d *awsDaily) takeAdvice(ctx context.Context, own func() (clusterIDs, error)) *adviceReport {
 	if d == nil || !d.armed || d.advice == nil {
 		return nil
@@ -192,7 +192,7 @@ func (d *awsDaily) takeAdvice(ctx context.Context, own func() (clusterIDs, error
 	return d.holdAdvice
 }
 
-// takeAnomalies is takeAdvice for the S108 AWS cost anomalies: once a day, and only when the customer turned the read on. The scan is the read of
+// takeAnomalies is takeAdvice for the AWS cost anomalies: once a day, and only when the customer turned the read on. The scan is the read of
 // the group "cost-anomalies", so its code joins today's status (at most 5 AWS calls a day, with no second test call).
 func (d *awsDaily) takeAnomalies(ctx context.Context) *anomalyReport {
 	if d == nil || !d.armed || d.anomalies == nil {

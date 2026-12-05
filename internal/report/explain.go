@@ -21,7 +21,7 @@ func Explain(r Rec, windowed bool, window time.Duration) string {
 		basis = "Sized on p95 CPU and peak memory over " + spanText(window)
 	}
 	parts := []string{fmt.Sprintf("%s, plus %.0f%% CPU and %.0f%% memory headroom", basis, (cpuHeadroom-1)*100, (memHeadroom-1)*100)}
-	// Build never raises a request below the minimum (S36): a value at the minimum is a cut, or an unset request.
+	// Build never raises a request below the minimum: a value at the minimum is a cut, or an unset request.
 	atMin := func(rec, min, req int64) (held, set bool) { return rec == min && req > min, rec == min && req == 0 }
 	cpuHeld, cpuSet := atMin(r.Recommended.MilliCPU, minMilliCPU, r.Request.MilliCPU)
 	memHeld, memSet := atMin(r.Recommended.MemBytes, minMemBytes, r.Request.MemBytes)

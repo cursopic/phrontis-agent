@@ -102,7 +102,7 @@ func TestListHPAs(t *testing.T) {
 	if !reflect.DeepEqual(got, want) || warn.Len() > 0 {
 		t.Fatalf("got %+v warn %q", got, warn.String())
 	}
-	// Spec 020: Resource and ContainerResource utilization targets, min and current replicas; averageValue is no target.
+	// Resource and ContainerResource utilization targets, min and current replicas; averageValue is no target.
 	util := func(n corev1.ResourceName, u int32) autoscalingv2.MetricTarget {
 		return autoscalingv2.MetricTarget{Type: autoscalingv2.UtilizationMetricType, AverageUtilization: &u}
 	}
@@ -204,9 +204,9 @@ func TestNoteHPA(t *testing.T) {
 	}
 }
 
-// #147: the manifest's 512Mi comes from a StatefulSet's or a DaemonSet's template, or from the LimitRange default the API
+// the manifest's 512Mi comes from a StatefulSet's or a DaemonSet's template, or from the LimitRange default the API
 // gives a container whose template sets none. The webhook raised the pod to 1Gi and it was OOM-killed there; the dry-run
-// row shows the 1Gi the webhook writes for the next pod, not 1332Mi, as #145 did for ReplicaSets.
+// row shows the 1Gi the webhook writes for the next pod, not 1332Mi, as for ReplicaSets.
 func TestDryRunCapBeyondReplicaSets(t *testing.T) {
 	tmpl := func(lim string) (t corev1.PodTemplateSpec) {
 		t.Spec.Containers = []corev1.Container{{Name: "app"}}

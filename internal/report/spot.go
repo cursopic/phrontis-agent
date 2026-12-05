@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-// PendingPod is a pod waiting for a node (S87). It only feeds the pending-pod alert: it is never costed or rightsized.
+// PendingPod is a pod waiting for a node. It only feeds the pending-pod alert: it is never costed or rightsized.
 type PendingPod struct {
 	Namespace, Name, Workload string
 	Since                     time.Time // the PodScheduled=False time, else the creation time
@@ -18,7 +18,7 @@ type PendingPod struct {
 type PDB struct {
 	Namespace, Name string
 	Workloads       []string // "Kind/name", as in Pod.Workload
-	Strict          bool     `json:",omitempty"` // status.disruptionsAllowed is 0: it blocks a drain (S26)
+	Strict          bool     `json:",omitempty"` // status.disruptionsAllowed is 0: it blocks a drain
 }
 
 // SpotVerdict says whether a workload may run on spot nodes, and why (Reason is for the report, in plain words).
@@ -28,7 +28,7 @@ type SpotVerdict struct {
 	Reason              string
 }
 
-// SpotSafety judges each workload in pods (spec 011): only a Deployment with 2+ pods, no PVC and a PDB is safe.
+// SpotSafety judges each workload in pods: only a Deployment with 2+ pods, no PVC and a PDB is safe.
 // Replicas are the pods seen in this sample. Static pods are skipped: they cannot be moved. Sorted by namespace, workload.
 func SpotSafety(pods []Pod, pdbs []PDB) []SpotVerdict {
 	type wl struct{ ns, name string }
@@ -75,7 +75,7 @@ type SpotLine struct {
 	Monthly, Saving     float64
 }
 
-// SpotSavings prices the safe workloads of verdicts (spec 011). discount is the share of its price a node saves on
+// SpotSavings prices the safe workloads of verdicts. discount is the share of its price a node saves on
 // spot (0..1), by node name; a pod on a node without an entry saves nothing. A workload's cost is split evenly over its
 // pods, so this is an estimate. Biggest saving first.
 func SpotSavings(verdicts []SpotVerdict, workloads []Line, pods []Pod, discount map[string]float64) []SpotLine {

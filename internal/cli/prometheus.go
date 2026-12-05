@@ -18,7 +18,7 @@ import (
 	"github.com/cursopic/phrontis/internal/report"
 )
 
-// promTimeout bounds one query (spec 038); a var so a test need not wait a minute.
+// promTimeout bounds one query; a var so a test need not wait a minute.
 var promTimeout = 60 * time.Second
 
 const (

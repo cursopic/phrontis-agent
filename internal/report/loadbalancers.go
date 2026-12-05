@@ -10,7 +10,7 @@ import (
 // (another controller or an unrecognised annotation: not priced).
 type LoadBalancer struct {
 	Name, Namespace, Kind string
-	// S88: the agent counts the Ready pods that the Service selector matches. Both are absent from older agents, so an old
+	// The agent counts the Ready pods that the Service selector matches. Both are absent from older agents, so an old
 	// sample never reads as idle (HasSelector false).
 	HasSelector bool `json:",omitempty"`
 	Ready       int  `json:",omitempty"`
@@ -67,7 +67,7 @@ type IdleLB struct {
 	Samples         int `json:",omitempty"` // samples of the window that listed it; absent in a live snapshot
 }
 
-// IdleLBs lists the idle load balancers (S88). They stay inside LoadBalancers' totals: they still bill.
+// IdleLBs lists the idle load balancers. They stay inside LoadBalancers' totals: they still bill.
 type IdleLBs struct {
 	Items    []IdleLB
 	Monthly  float64

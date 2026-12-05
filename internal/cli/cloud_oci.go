@@ -21,7 +21,7 @@ import (
 	"github.com/cursopic/phrontis/internal/perms"
 )
 
-// Spec 048: the agent reads Oracle Cloud with the identity the customer gave its Kubernetes service account (OKE Workload Identity, enhanced clusters only:
+// The agent reads Oracle Cloud with the identity the customer gave its Kubernetes service account (OKE Workload Identity, enhanced clusters only:
 // https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contenggrantingworkloadaccesstoresources.htm). Like the other clouds it sends only the result
 // of a daily test: which read groups work and, for a failed one, a short error code. What to call comes from this file, never from the server.
 // One cloud per agent: AWS, then Azure, then Google, then Oracle.

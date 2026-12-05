@@ -2,7 +2,7 @@ package perms
 
 import "encoding/json"
 
-// OCIRead is one group of Oracle Cloud reads the agent may make (spec 048). Verb and Resource are the two words of an IAM policy statement.
+// OCIRead is one group of Oracle Cloud reads the agent may make. Verb and Resource are the two words of an IAM policy statement.
 // Names checked on docs.oracle.com on 2026-11-28: the resource type optimizer-api-family and the Cloud Advisor operations
 // (https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Reference/cloudadvisorpolicyreference.htm,
 // https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/Concepts/additional_required_permissions.htm).

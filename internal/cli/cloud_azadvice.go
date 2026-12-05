@@ -17,7 +17,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 )
 
-// Spec 048: Azure Advisor's own cost advice, once a day. One read: the cost recommendations of the agent's subscription
+// Azure Advisor's own cost advice, once a day. One read: the cost recommendations of the agent's subscription
 // (https://learn.microsoft.com/en-us/rest/api/advisor/recommendations/list, api-version 2025-01-01, $filter Category eq 'Cost').
 // The agent sends an action, a type word, the resource id, Advisor's monthly estimate in USD and two short SKU names. Never a name, a
 // description, a tag or any free text: Advisor's own text (label, shortDescription, impactedValue) is not read. Nothing is bought or changed.
@@ -82,7 +82,7 @@ func azFloat(s string) (float64, bool) {
 	return v, err == nil && !math.IsNaN(v) && !math.IsInf(v, 0) && v >= 0 && v <= 1e9
 }
 
-// azConvert applies the rules of spec 048. Only plain, known values go out. A recommendation is dropped when its id is not an id of this
+// azConvert applies these rules. Only plain, known values go out. A recommendation is dropped when its id is not an id of this
 // subscription, or (outside the reservation advice) when Advisor gives no USD estimate. Nodes and PV disks of this cluster are marked Own.
 func azConvert(recs []azRec, sub string, own clusterIDs) (items []adviceItem) {
 	seen := map[string]bool{}

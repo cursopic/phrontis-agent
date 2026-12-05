@@ -65,7 +65,7 @@ type Client struct {
 	gcp                gcpCache
 	gcpErr             error // last failed fetch, kept for gcpRetry
 	gcpErrAt           time.Time
-	AWSFeedBase        string     // S100 region comparison feed; empty: the vendor's host
+	AWSFeedBase        string     // region comparison feed; empty: the vendor's host
 	regMu              sync.Mutex // held across a download, like mu
 	reg                map[string]regionCache
 	az                 map[Key]azureRegionCache
@@ -77,7 +77,7 @@ type Client struct {
 	aws                map[string]awsCache // region -> prices, so one run downloads a region once
 	elb                map[string]map[string]float64
 	dto                map[string]float64 // region -> USD per GB out to the internet
-	eip                map[string]float64 // region -> USD per hour of an idle public IPv4 address (S91)
+	eip                map[string]float64 // region -> USD per hour of an idle public IPv4 address
 	Spot               SpotAPI            // nil: spot nodes are priced as on-demand (the CLI has no AWS key)
 	spotMu             sync.Mutex
 	spot               map[string]spotCache // region/type -> last lookup

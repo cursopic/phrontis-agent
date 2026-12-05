@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-// Spec 048: the agent's own Azure idle checks, once a day, where Advisor is silent or late: managed disks that nothing uses and public IP
+// The agent's own Azure idle checks, once a day, where Advisor is silent or late: managed disks that nothing uses and public IP
 // addresses that nothing uses. The agent sends the kind, the resource id, the size or age, the region and the type (to price it).
 // Never a tag, a name beyond the resource id, or any other property. Only list calls; nothing is deleted.
 

@@ -143,7 +143,7 @@ func TestKarpenterSection(t *testing.T) {
 	}
 }
 
-// Spec 035: the text report names each way the nodes are managed and the groups add up to the cluster line.
+// The text report names each way the nodes are managed and the groups add up to the cluster line.
 func TestRenderNodeModes(t *testing.T) {
 	m := report.Resources{MilliCPU: 2000, MemBytes: 8 << 30}
 	nodes := []report.Node{

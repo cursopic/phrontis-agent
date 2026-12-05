@@ -60,7 +60,7 @@ func TestBuild(t *testing.T) {
 	}
 }
 
-// S51: each node's idle goes to its pods by cost; an empty node's idle and an unlisted node's pods stay out.
+// Each node's idle goes to its pods by cost; an empty node's idle and an unlisted node's pods stay out.
 func TestShareIdle(t *testing.T) {
 	p := Prices{CPUHour: 0.03, GiBHour: 0.004}
 	nodes := []Node{
@@ -92,7 +92,7 @@ func TestShareIdle(t *testing.T) {
 	}
 }
 
-// S50: usage in percent of the request, per resource, over the containers that have both.
+// Usage in percent of the request, per resource, over the containers that have both.
 func TestUsePct(t *testing.T) {
 	pod := func(wl string, cs ...Container) Pod {
 		return Pod{Namespace: "ns", Workload: wl, Node: "n1", Containers: cs}
@@ -120,7 +120,7 @@ func TestUsePct(t *testing.T) {
 	}
 }
 
-// Spec 001: namespaces + idle = cluster cost, also when usage above requests overcommits a node.
+// Namespaces + idle = cluster cost, also when usage above requests overcommits a node.
 // Requests are paid in full; the capacity they leave is shared by bursts pro rata; requests over capacity are scaled down.
 func TestOvercommittedNodeKeepsTotal(t *testing.T) {
 	p := Prices{CPUHour: 0.03, GiBHour: 0.004}
@@ -288,7 +288,7 @@ func TestMemCap(t *testing.T) {
 		{2 * gi, 500e6, 954 * mi, true}, // "500M": 2x is 1e9 bytes, rounded up to Mi like every value
 		{954 * mi, 500e6, 954 * mi, false},
 		{math.MaxInt64, math.MaxInt64, math.MaxInt64, false}, // no overflow
-		{64 * mi, 10 * mi, 32 * mi, true},                    // under 16Mi: never below the 32Mi minimum (#147)
+		{64 * mi, 10 * mi, 32 * mi, true},                    // under 16Mi: never below the 32Mi minimum
 		{32 * mi, 10 * mi, 32 * mi, false},
 	} {
 		if got, capped := MemCap(c.mem, c.lim); got != c.want || capped != c.capped {
@@ -385,7 +385,7 @@ func TestBuildLoadBalancers(t *testing.T) {
 }
 
 func TestFloorNeverRaisesTinyRequest(t *testing.T) {
-	// 5m / 30Mi request, 1m / 10Mi usage: the 10m / 32Mi floor is above the request, so it must not become a rec (S36).
+	// 5m / 30Mi request, 1m / 10Mi usage: the 10m / 32Mi floor is above the request, so it must not become a rec.
 	pods := []Pod{{"a", "p", "Pod/p", "n", []Container{ct("c", Resources{5, 30 * mi}, Resources{1, 10 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""}}
 	r := Build(nil, pods, Prices{1, 1})
 	if len(r.Recs) != 0 {

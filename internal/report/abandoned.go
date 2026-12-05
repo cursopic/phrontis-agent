@@ -11,7 +11,7 @@ import (
 const (
 	idleAvgMilli  = 5  // a workload is abandoned when every container averages under this many millicores...
 	idlePeakMilli = 10 // ...and never reaches this many
-	// AbandonedDays is the history the story asks for; a shorter window is used as is and shown (S27).
+	// AbandonedDays is the history the report asks for; a shorter window is used as is and shown.
 	AbandonedDays = 14
 	// A workload needs this much history of its own before it can be called abandoned: a young one with a few zero samples is not.
 	abandonedMinSamples = 12

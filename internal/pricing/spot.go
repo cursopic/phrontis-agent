@@ -17,7 +17,7 @@ import (
 // ec2:DescribeSpotPriceHistory.
 type SpotAPI = ec2.DescribeSpotPriceHistoryAPIClient
 
-// SpotTTL is how long a looked-up spot price is reused (spec 011).
+// SpotTTL is how long a looked-up spot price is reused.
 const SpotTTL = time.Hour
 
 // spotFailTTL is how long a failed lookup is reused, so an AWS outage costs one call per type, not one per report.

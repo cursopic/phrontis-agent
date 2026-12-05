@@ -19,7 +19,7 @@ import (
 	"github.com/cursopic/phrontis/internal/perms"
 )
 
-// Spec 048: the agent reads Google Cloud with the identity the customer gave its Kubernetes service account (Workload Identity Federation for GKE,
+// The agent reads Google Cloud with the identity the customer gave its Kubernetes service account (Workload Identity Federation for GKE,
 // direct principal binding: no annotation, no key; https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity). The Google client
 // libraries take the token from the GKE metadata server by themselves. Like AWS and Azure it sends only the result of a daily test: which read groups
 // work and, for a failed one, a short error code. What to call comes from this file, never from the server. One cloud per agent: AWS, then Azure, then Google.
@@ -31,7 +31,7 @@ func gcpEnabled(get func(string) string) bool {
 	return gcpProjectRe.MatchString(get("PHRONTIS_GCP_PROJECT_ID"))
 }
 
-// gcpGroups is every read group, and the optional Cloud NAT one only when the chart turned the check on (spec 052).
+// gcpGroups is every read group, and the optional Cloud NAT one only when the chart turned the check on.
 func gcpGroups(natCheck bool) (out []string) {
 	for _, r := range perms.GCPReads {
 		if !r.Optional || natCheck {
@@ -111,7 +111,7 @@ type gcpClients struct {
 	project             string
 	hc                  *http.Client
 	computeURL, recoURL string
-	monURL              string // Cloud Monitoring (spec 052), asked only when the NAT check is on
+	monURL              string // Cloud Monitoring, asked only when the NAT check is on
 }
 
 const (

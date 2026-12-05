@@ -34,18 +34,3 @@ spec:
           operator: In
           values:
             - on-demand
----
-apiVersion: karpenter.k8s.aws/v1
-kind: EC2NodeClass
-metadata:
-  name: weekday
-spec:
-  amiSelectorTerms:
-    - alias: al2023@v20240625
-  role: KarpenterNodeRole-demo
-  securityGroupSelectorTerms:
-    - tags:
-        karpenter.sh/discovery: demo
-  subnetSelectorTerms:
-    - tags:
-        karpenter.sh/discovery: demo

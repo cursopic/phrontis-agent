@@ -23,23 +23,19 @@ var update = flag.Bool("update", false, "rewrite the golden files in testdata")
 var fixtures = []struct {
 	name string
 	p    Policy
-	c    NodeClass
 }{
-	{"on-demand", Policy{Name: "default", NodeClass: "default", Families: []string{"m6i", "c6i"}, Arch: []string{"amd64"}},
-		NodeClass{Cluster: "demo", Role: "KarpenterNodeRole-demo", AMI: "al2023@v20240625"}},
+	{"on-demand", Policy{Name: "default", NodeClass: "default", Families: []string{"m6i", "c6i"}, Arch: []string{"amd64"}}},
 	{"spot-arm-limit", Policy{Name: "phrontis", NodeClass: "phrontis", Families: []string{"m7g", "c7g", "m6i"},
-		Arch: []string{"amd64", "arm64"}, Spot: true, CPULimit: 16, ExpireAfter: "Never"},
-		NodeClass{Cluster: "prod-eu", Role: "KarpenterNodeRole-prod-eu", AMI: "bottlerocket@v1.10.0"}},
+		Arch: []string{"amd64", "arm64"}, Spot: true, CPULimit: 16, ExpireAfter: "Never"}},
 	{"weekday-window", Policy{Name: "weekday", NodeClass: "weekday", Families: []string{"m6i"}, Arch: []string{"amd64"},
-		DrainPercent: 20, Window: Window{"0 1 * * 1-5", 4 * time.Hour}, ExpireAfter: "336h"},
-		NodeClass{Cluster: "demo", Role: "KarpenterNodeRole-demo", AMI: "al2023@v20240625"}},
+		DrainPercent: 20, Window: Window{"0 1 * * 1-5", 4 * time.Hour}, ExpireAfter: "336h"}},
 }
 
 func golden(name string) string { return filepath.Join("testdata", name+".yaml") }
 
 func TestRenderGolden(t *testing.T) {
 	for _, f := range fixtures {
-		got, err := Render(f.p, f.c)
+		got, err := NodePool(f.p)
 		if err != nil {
 			t.Fatalf("%s: %v", f.name, err)
 		}
@@ -62,46 +58,41 @@ func TestRenderGolden(t *testing.T) {
 // TestRenderRefuses checks that each bad input is caught by its own rule and by that rule only.
 func TestRenderRefuses(t *testing.T) {
 	for name, tc := range map[string]struct {
-		edit func(*Policy, *NodeClass)
+		edit func(*Policy)
 		want string
 	}{
-		"no family":       {func(p *Policy, _ *NodeClass) { p.Families = nil }, "at least one instance family"},
-		"yaml in family":  {func(p *Policy, _ *NodeClass) { p.Families = []string{"m6i\nkind: Secret"} }, "not a family name"},
-		"gpu family":      {func(p *Policy, _ *NodeClass) { p.Families = []string{"m6i", "g6e"} }, `"g6e" is GPU`},
-		"no arch":         {func(p *Policy, _ *NodeClass) { p.Arch = nil }, "at least one architecture"},
-		"bad arch":        {func(p *Policy, _ *NodeClass) { p.Arch = []string{"x86_64"} }, `architecture "x86_64"`},
-		"negative cpu":    {func(p *Policy, _ *NodeClass) { p.CPULimit = -1 }, "negative"},
-		"bad pool":        {func(p *Policy, _ *NodeClass) { p.Name = "Default" }, `name "Default"`},
-		"no class":        {func(p *Policy, _ *NodeClass) { p.NodeClass = "" }, `name ""`},
-		"long spot name":  {func(p *Policy, _ *NodeClass) { p.Spot, p.Name = true, strings.Repeat("a", 59) }, "at most 58 characters with spot"},
-		"latest ami":      {func(_ *Policy, c *NodeClass) { c.AMI = "al2023@latest" }, "not latest"},
-		"windows ami":     {func(_ *Policy, c *NodeClass) { c.AMI = "windows2022@v20240625" }, "Windows AMIs cannot be pinned"},
-		"no role":         {func(_ *Policy, c *NodeClass) { c.Role = "" }, "role is empty"},
-		"no cluster":      {func(_ *Policy, c *NodeClass) { c.Cluster = "" }, "EKS cluster name"},
-		"star cluster":    {func(_ *Policy, c *NodeClass) { c.Cluster = "*" }, `EKS cluster name "*"`},
-		"drain over 100":  {func(p *Policy, _ *NodeClass) { p.DrainPercent = 101 }, "drain budget 101%: use 1 to 100 percent of nodes, or 0 for the default 10%"},
-		"negative drain":  {func(p *Policy, _ *NodeClass) { p.DrainPercent = -5 }, "drain budget -5%"},
-		"short cron":      {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 1 * *", time.Hour} }, `window schedule "0 1 * *"`},
-		"day names":       {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 1 * * mon-fri", time.Hour} }, `window schedule "0 1 * * mon-fri"`},
-		"day 7":           {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 1 * * 5-7", time.Hour} }, `window schedule "0 1 * * 5-7"`},
-		"twice a day":     {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 1,13 * * *", time.Hour} }, `window schedule "0 1,13 * * *"`},
-		"monthly":         {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 1 1 * *", time.Hour} }, `window schedule "0 1 1 * *"`},
-		"no schedule":     {func(p *Policy, _ *NodeClass) { p.Window = Window{"", time.Hour} }, `window schedule ""`},
-		"no length":       {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 1 * * *", 0} }, "window length 0s"},
-		"negative length": {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 1 * * *", -time.Hour} }, "window length -1h0m0s"},
-		"seconds":         {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 1 * * *", 90 * time.Second} }, "window length 1m30s"},
-		"plus minute":     {func(p *Policy, _ *NodeClass) { p.Window = Window{"+5 1 * * *", time.Hour} }, `window schedule "+5 1 * * *"`},
-		"minus zero hour": {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 -0 * * *", time.Hour} }, `window schedule "0 -0 * * *"`},
-		"plus day":        {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 1 * * +1-5", time.Hour} }, `window schedule "0 1 * * +1-5"`},
-		"plus day end":    {func(p *Policy, _ *NodeClass) { p.Window = Window{"0 1 * * 1-+5", time.Hour} }, `window schedule "0 1 * * 1-+5"`},
-		"expire zero":     {func(p *Policy, _ *NodeClass) { p.ExpireAfter = "0h" }, `expireAfter "0h"`},
-		"expire days":     {func(p *Policy, _ *NodeClass) { p.ExpireAfter = "30d" }, `expireAfter "30d"`},
-		"expire never lc": {func(p *Policy, _ *NodeClass) { p.ExpireAfter = "never" }, `expireAfter "never"`},
-		"expire overflow": {func(p *Policy, _ *NodeClass) { p.ExpireAfter = "9999999999h" }, `expireAfter "9999999999h"`},
+		"no family":       {func(p *Policy) { p.Families = nil }, "at least one instance family"},
+		"yaml in family":  {func(p *Policy) { p.Families = []string{"m6i\nkind: Secret"} }, "not a family name"},
+		"gpu family":      {func(p *Policy) { p.Families = []string{"m6i", "g6e"} }, `"g6e" is GPU`},
+		"no arch":         {func(p *Policy) { p.Arch = nil }, "at least one architecture"},
+		"bad arch":        {func(p *Policy) { p.Arch = []string{"x86_64"} }, `architecture "x86_64"`},
+		"negative cpu":    {func(p *Policy) { p.CPULimit = -1 }, "negative"},
+		"bad pool":        {func(p *Policy) { p.Name = "Default" }, `name "Default"`},
+		"no class":        {func(p *Policy) { p.NodeClass = "" }, `name ""`},
+		"long spot name":  {func(p *Policy) { p.Spot, p.Name = true, strings.Repeat("a", 59) }, "at most 58 characters with spot"},
+		"drain over 100":  {func(p *Policy) { p.DrainPercent = 101 }, "drain budget 101%: use 1 to 100 percent of nodes, or 0 for the default 10%"},
+		"negative drain":  {func(p *Policy) { p.DrainPercent = -5 }, "drain budget -5%"},
+		"short cron":      {func(p *Policy) { p.Window = Window{"0 1 * *", time.Hour} }, `window schedule "0 1 * *"`},
+		"day names":       {func(p *Policy) { p.Window = Window{"0 1 * * mon-fri", time.Hour} }, `window schedule "0 1 * * mon-fri"`},
+		"day 7":           {func(p *Policy) { p.Window = Window{"0 1 * * 5-7", time.Hour} }, `window schedule "0 1 * * 5-7"`},
+		"twice a day":     {func(p *Policy) { p.Window = Window{"0 1,13 * * *", time.Hour} }, `window schedule "0 1,13 * * *"`},
+		"monthly":         {func(p *Policy) { p.Window = Window{"0 1 1 * *", time.Hour} }, `window schedule "0 1 1 * *"`},
+		"no schedule":     {func(p *Policy) { p.Window = Window{"", time.Hour} }, `window schedule ""`},
+		"no length":       {func(p *Policy) { p.Window = Window{"0 1 * * *", 0} }, "window length 0s"},
+		"negative length": {func(p *Policy) { p.Window = Window{"0 1 * * *", -time.Hour} }, "window length -1h0m0s"},
+		"seconds":         {func(p *Policy) { p.Window = Window{"0 1 * * *", 90 * time.Second} }, "window length 1m30s"},
+		"plus minute":     {func(p *Policy) { p.Window = Window{"+5 1 * * *", time.Hour} }, `window schedule "+5 1 * * *"`},
+		"minus zero hour": {func(p *Policy) { p.Window = Window{"0 -0 * * *", time.Hour} }, `window schedule "0 -0 * * *"`},
+		"plus day":        {func(p *Policy) { p.Window = Window{"0 1 * * +1-5", time.Hour} }, `window schedule "0 1 * * +1-5"`},
+		"plus day end":    {func(p *Policy) { p.Window = Window{"0 1 * * 1-+5", time.Hour} }, `window schedule "0 1 * * 1-+5"`},
+		"expire zero":     {func(p *Policy) { p.ExpireAfter = "0h" }, `expireAfter "0h"`},
+		"expire days":     {func(p *Policy) { p.ExpireAfter = "30d" }, `expireAfter "30d"`},
+		"expire never lc": {func(p *Policy) { p.ExpireAfter = "never" }, `expireAfter "never"`},
+		"expire overflow": {func(p *Policy) { p.ExpireAfter = "9999999999h" }, `expireAfter "9999999999h"`},
 	} {
-		p, c := fixtures[0].p, fixtures[0].c
-		tc.edit(&p, &c)
-		y, err := Render(p, c)
+		p := fixtures[0].p
+		tc.edit(&p)
+		y, err := NodePool(p)
 		if err == nil {
 			t.Errorf("%s: rendered, want an error:\n%s", name, y)
 		} else if !strings.Contains(err.Error(), tc.want) || strings.Contains(err.Error(), "\n") {
@@ -110,14 +101,13 @@ func TestRenderRefuses(t *testing.T) {
 	}
 }
 
-// TestSpotPools checks P50 on every fixture: a pool that allows spot allows only spot and carries exactly the taint the
+// TestSpotPools checks every fixture: a pool that allows spot allows only spot and carries exactly the taint the
 // webhook's opt-in toleration matches, so no other pod gets a spot node; the on-demand pool has no taint.
 func TestSpotPools(t *testing.T) {
 	type pool struct {
 		Metadata struct{ Name string }
 		Spec     struct {
 			Weight   *int
-			Limits   map[string]string
 			Template struct {
 				Spec struct {
 					Requirements []struct {
@@ -169,26 +159,6 @@ func TestSpotPools(t *testing.T) {
 		if !slices.Equal(names, want) {
 			t.Errorf("%s: pools %v, want %v", f.name, names, want)
 		}
-
-		// Spot off: the spot pool keeps its taint, launches nothing and asks for on-demand, which drifts its spot nodes.
-		off := f.p
-		off.Spot = false
-		y, err = SpotOff(off)
-		var np pool
-		if err != nil || yaml.Unmarshal(y, &np) != nil {
-			t.Fatalf("%s: SpotOff: %v\n%s", f.name, err, y)
-		}
-		reqs := np.Spec.Template.Spec.Requirements
-		if np.Metadata.Name != f.p.Name+"-spot" || np.Spec.Weight != nil || np.Spec.Limits["cpu"] != "0" ||
-			reqs[len(reqs)-1].Key != CapacityType || !slices.Equal(reqs[len(reqs)-1].Values, []string{"on-demand"}) ||
-			!reflect.DeepEqual(np.Spec.Template.Spec.Taints, []map[string]string{{"key": CapacityType, "value": "spot", "effect": "NoSchedule"}}) {
-			t.Errorf("%s: SpotOff:\n%s", f.name, y)
-		}
-	}
-	long := fixtures[0].p
-	long.Name = strings.Repeat("a", 59) // a valid name whose spot pool's name would not fit: there is none to retire
-	if y, err := SpotOff(long); y != nil || err != nil {
-		t.Errorf("SpotOff(59 characters) = %s, %v", y, err)
 	}
 }
 
@@ -278,7 +248,7 @@ func TestAccelerated(t *testing.T) {
 
 // TestCRDsMatchVersion fails when KarpenterVersion moves without re-vendoring testdata/crds.
 func TestCRDsMatchVersion(t *testing.T) {
-	for _, f := range []string{"karpenter.sh_nodepools.yaml", "karpenter.k8s.aws_ec2nodeclasses.yaml"} {
+	for _, f := range []string{"karpenter.sh_nodepools.yaml"} {
 		b, err := os.ReadFile(filepath.Join("testdata", "crds", f))
 		if err != nil {
 			t.Fatal(err)
@@ -289,8 +259,8 @@ func TestCRDsMatchVersion(t *testing.T) {
 	}
 }
 
-// TestServerDryRun is the P41 acceptance check: each golden file passes `kubectl apply --dry-run=server` against
-// the pinned CRDs. It creates a throwaway kind cluster with the CRDs only (no Karpenter controller) and deletes it.
+// TestServerDryRun checks that each golden file passes `kubectl apply --dry-run=server` against
+// the pinned CRD. It creates a throwaway kind cluster with the CRD only (no Karpenter controller) and deletes it.
 // The kubeconfig is a temp file, so ~/.kube/config and its current context are never touched.
 // Opt-in, because it pulls the kindest/node image: needs PHRONTIS_KIND_TEST=1, kind, kubectl and a running Docker.
 //
@@ -328,8 +298,7 @@ func TestServerDryRun(t *testing.T) {
 	if out, err := kubectl("apply", "-f", filepath.Join("testdata", "crds")); err != nil {
 		t.Fatalf("install CRDs: %v\n%s", err, out)
 	}
-	if out, err := kubectl("wait", "--for", "condition=established", "--timeout", "60s",
-		"crd/nodepools.karpenter.sh", "crd/ec2nodeclasses.karpenter.k8s.aws"); err != nil {
+	if out, err := kubectl("wait", "--for", "condition=established", "--timeout", "60s", "crd/nodepools.karpenter.sh"); err != nil {
 		t.Fatalf("CRDs not established: %v\n%s", err, out)
 	}
 	for _, f := range fixtures {

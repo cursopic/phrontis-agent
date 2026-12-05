@@ -26,7 +26,7 @@ func serve(t *testing.T, files map[string]string) *Client {
 	return &Client{AWSBase: srv.URL}
 }
 
-// Each S91 kind is priced from its fixture row; Outposts, archive, regional-NAT, in-use and trust-store rows are not taken.
+// Each idle kind is priced from its fixture row; Outposts, archive, regional-NAT, in-use and trust-store rows are not taken.
 func TestAWSIdle(t *testing.T) {
 	c := serve(t, map[string]string{
 		"/offers/v1.0/aws/AmazonEC2/current/eu-central-1/index.csv": "aws-eu-central-1.csv",

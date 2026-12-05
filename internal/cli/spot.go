@@ -16,7 +16,7 @@ type spotPricer interface {
 	SpotHourly(ctx context.Context, k pricing.Key) pricing.SpotPrice
 }
 
-// spotReport is the free-plan spot section (spec 011 scenario 1): which workloads can run on spot, and what that saves.
+// spotReport is the free-plan spot section: which workloads can run on spot, and what that saves.
 type spotReport struct {
 	Priced    bool    // false: no spot prices, so no money is shown; Note says why
 	Note      string  // Priced: the price label ("spot (highest zone), price at ..."); otherwise the reason

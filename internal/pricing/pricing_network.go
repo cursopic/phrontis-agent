@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-// ELBHourly returns the on-demand USD per load-balancer-hour in a region, by kind: "classic", "nlb" and "alb" (S91).
+// ELBHourly returns the on-demand USD per load-balancer-hour in a region, by kind: "classic", "nlb" and "alb".
 // A kind with no usable row is absent. Source: the AWSELB price list, whose Unit "Hrs" rows are the hourly charge.
 // shortcut: only the hourly charge; LCU, data-processed and NLB capacity-unit charges are usage-based, invisible to a read-only agent.
 // The file is ~6 KB, so it is kept in memory for the run and has no disk cache.

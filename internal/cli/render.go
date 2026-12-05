@@ -13,7 +13,7 @@ import (
 	"github.com/cursopic/phrontis/internal/report"
 )
 
-// nodeModeNames are the group names the text report and the dashboard share (spec 035).
+// nodeModeNames are the group names the text report and the dashboard share.
 var nodeModeNames = map[report.Mode]string{
 	report.ModeKarpenter: "Karpenter", report.ModeAutoMode: "EKS Auto Mode",
 	report.ModeNodeGroup: "Managed node group", report.ModeUnknown: "Not determined",
@@ -115,7 +115,7 @@ func render(out io.Writer, r report.Report, p report.Prices, np []NodePrice, sam
 	fmt.Fprintf(out, "\nnet saving %.2f/month; it reaches the bill only once nodes scale down to fit\n", total)
 }
 
-// renderGPU prints what GPUs cost per workload and the idle ones; nothing when no node has a GPU (spec 044).
+// renderGPU prints what GPUs cost per workload and the idle ones; nothing when no node has a GPU.
 func renderGPU(out io.Writer, r report.Report) {
 	var ls []report.Line
 	for _, l := range r.Workloads {

@@ -36,7 +36,7 @@ func TestParseAWS(t *testing.T) {
 		t.Fatalf("got %v", got)
 	}
 	// gp2 and gp3 in GB-Mo, io2 in GB-month (gp2 0.119 as in the public file of 2026-11-28); the Local Zone, Reserved and IOPS-Mo rows are ignored.
-	// The S91 snapshot and NAT-hour rows ride along (Outposts, archive, regional NAT and per-GB NAT rows do not).
+	// The idle snapshot and NAT-hour rows ride along (Outposts, archive, regional NAT and per-GB NAT rows do not).
 	if len(ebs) != 5 || ebs[ebsSnapshotKey] != 0.054 || ebs[ebsNATKey] != 0.052 || ebs["gp2"] != 0.119 || ebs["gp3"] != 0.0952 || ebs["io2"] != 0.149 {
 		t.Fatalf("ebs = %v", ebs)
 	}
@@ -251,7 +251,7 @@ func TestParseELB(t *testing.T) {
 	}
 	defer f.Close()
 	got, err := parseELB(f)
-	// Gateway, Outposts, trust-store and LCU-Hrs rows are ignored; the plain Application row is the ALB hour (S91).
+	// Gateway, Outposts, trust-store and LCU-Hrs rows are ignored; the plain Application row is the ALB hour.
 	if err != nil || len(got) != 3 || got["classic"] != 0.03 || got["nlb"] != 0.027 || got["alb"] != 0.027 {
 		t.Fatalf("got %v %v", got, err)
 	}

@@ -13,7 +13,7 @@ type UnevictablePod struct {
 	Monthly              float64 // the node it pins, per month; an estimate
 }
 
-// Unevictable is the Overview block (S26). Nil when no pod blocks.
+// Unevictable is the Overview block. Nil when no pod blocks.
 type Unevictable struct {
 	Pods    []UnevictablePod // dearest node first
 	Nodes   int              // distinct nodes pinned

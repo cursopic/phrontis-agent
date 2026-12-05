@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// Thresholds of the leak rule (spec 039). Conservative on purpose: a false "leak" costs more than a miss.
+// Thresholds of the leak rule. Conservative on purpose: a false "leak" costs more than a miss.
 const (
 	leakMinSpan   = 72 * time.Hour
 	leakMinDays   = 3
@@ -52,7 +52,7 @@ func (m *memSeries) samples() []MemSample {
 	return out
 }
 
-// Leaked is a workload container whose memory keeps growing (spec 039).
+// Leaked is a workload container whose memory keeps growing.
 type Leaked struct {
 	Namespace, Workload, Container string
 	Days                           int     // days in a row the daily peak rose

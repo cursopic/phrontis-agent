@@ -2,7 +2,7 @@ package perms
 
 import "encoding/json"
 
-// AWSRead is one group of AWS reads the agent may make, and the IAM actions that group needs (spec 046).
+// AWSRead is one group of AWS reads the agent may make, and the IAM actions that group needs.
 // Group ids are the ones the agent reports in its daily test, so the server and the web know them too.
 type AWSRead struct {
 	Group    string   `json:"group"`

@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// Spec 031: a sidecar is costed and sized, but Sizes (what the webhook applies) does not have it.
+// A sidecar is costed and sized, but Sizes (what the webhook applies) does not have it.
 func TestBuildSidecar(t *testing.T) {
 	p := Prices{CPUHour: 0.03, GiBHour: 0.004}
 	app := ct("app", Resources{1000, 2 * gi}, Resources{100, 200 * mi}, true)

@@ -9,7 +9,7 @@ import (
 	"github.com/cursopic/phrontis/internal/report"
 )
 
-// A gp2 volume pulls in the gp3 price from the same file, even when no volume is gp3 (S105).
+// A gp2 volume pulls in the gp3 price from the same file, even when no volume is gp3.
 func TestEBSPricesLoadsGp3ForGp2(t *testing.T) {
 	fp := &fakePricer{calls: map[pricing.Key]int{}}
 	keys := map[string]pricing.Key{"a": {Provider: "aws", Region: "r1"}}

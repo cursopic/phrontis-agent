@@ -57,7 +57,7 @@ func controllerPod(ns string, ready corev1.ConditionStatus, labels map[string]st
 
 var autoscalerLabels = map[string]string{"app.kubernetes.io/name": "phrontis-autoscaler", "app.kubernetes.io/instance": "x"}
 
-// The meter bills workload Apply hours only with this sign (#129): a ready controller pod in Apply mode, in any
+// The meter bills workload Apply hours only with this sign: a ready controller pod in Apply mode, in any
 // namespace. A controller in dry-run or kill-switch bills 0 even if its mode row never arrived.
 func TestControllerRunning(t *testing.T) {
 	ready, notReady := corev1.ConditionTrue, corev1.ConditionFalse
@@ -107,7 +107,7 @@ func TestAgentShips(t *testing.T) {
 			len(s.Pending) != 1 || s.Pending[0].Name != "stuck-0" || s.Pending[0].Since.Minute() != 1 {
 			t.Errorf("call %d: sample = %+v", n, s)
 		}
-		if l := s.Nodes[0].Labels; len(l) != 1 || l["karpenter.sh/nodepool"] != "default" { // spec 035: only the labels that tell the mode leave the cluster
+		if l := s.Nodes[0].Labels; len(l) != 1 || l["karpenter.sh/nodepool"] != "default" { // only the labels that tell the mode leave the cluster
 			t.Errorf("call %d: node labels = %v", n, l)
 		}
 		if n == 1 {
@@ -139,7 +139,7 @@ func TestAgentStopsOnBadKey(t *testing.T) {
 	}
 }
 
-// #148: a sample without the cluster UID is logged, so the reason nodes apply and off refuse shows in the agent's log.
+// a sample without the cluster UID is logged, so the reason nodes apply and off refuse shows in the agent's log.
 func TestAgentLogsNoClusterUID(t *testing.T) {
 	cs, mc := agentFakes()
 	if err := cs.CoreV1().Namespaces().Delete(context.Background(), "kube-system", metav1.DeleteOptions{}); err != nil {

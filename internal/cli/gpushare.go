@@ -15,7 +15,7 @@ import (
 	"github.com/cursopic/phrontis/internal/report"
 )
 
-// Spec 049 thresholds: a GPU is a candidate when its p95 is under gpuP95Max percent and its average under gpuAvgMax over --history.
+// Thresholds: a GPU is a candidate when its p95 is under gpuP95Max percent and its average under gpuAvgMax over --history.
 const (
 	gpuP95Max    = 30.0
 	gpuAvgMax    = 20.0
