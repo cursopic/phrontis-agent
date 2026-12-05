@@ -22,7 +22,7 @@ type HPA struct {
 type HPARef struct {
 	Name      string
 	Resources []string       // "cpu" and/or "memory"; empty when the HPA scales on other metrics only
-	Advice    []TargetAdvice `json:",omitempty"` // raising the target saves more than shrinking the request (spec 020)
+	Advice    []TargetAdvice `json:",omitempty"` // raising the target saves more than shrinking the request
 }
 
 // TargetAdvice says to raise one utilization target of the HPA to HPATarget; the request stays as it is.

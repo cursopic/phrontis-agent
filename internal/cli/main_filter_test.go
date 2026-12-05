@@ -158,9 +158,9 @@ func TestNamespaceFilter(t *testing.T) {
 		!strings.Contains(table, "without namespaces "+one+";") {
 		t.Errorf("tables without %s, err %v:\n%s", one, err, table)
 	}
-	// Spec 033: the list and its counter follow the filter; payments/Deployment/worker is OOM-killed and at its CPU limit.
+	// The list and its counter follow the filter; payments/Deployment/worker is OOM-killed and at its CPU limit.
 	// The HPA shows the snapshot's HPAs reach the list.
-	s.leaks = nil // the demo snapshot carries one (spec 050); this test counts only the other risks
+	s.leaks = nil // the demo snapshot carries one; this test counts only the other risks
 	s.hpas = []report.HPA{{Namespace: "checkout", Name: "web-hpa", Target: "Deployment/web", MinReplicas: 1, Replicas: 4, MaxReplicas: 4}}
 	for _, c := range []struct {
 		f       func(bool, ...string) (string, error)

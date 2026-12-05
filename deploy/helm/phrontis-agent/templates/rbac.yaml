@@ -36,7 +36,7 @@ rules:
   - apiGroups: [policy]
     resources: [poddisruptionbudgets]
     verbs: [get, list, watch]
-  # HPAs mark the recommendations whose workload they scale (#229).
+  # HPAs mark the recommendations whose workload they scale.
   - apiGroups: [autoscaling]
     resources: [horizontalpodautoscalers]
     verbs: [get, list, watch]

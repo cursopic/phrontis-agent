@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-// MinRegionSavingPct is the smallest saving (percent of the current on-demand price) that gets a "cheaper region" row (S100).
+// MinRegionSavingPct is the smallest saving (percent of the current on-demand price) that gets a "cheaper region" row.
 const MinRegionSavingPct = 15.0
 
 // regionGroups is the jurisdiction of each region a cloud sells, from the vendor's own region lists (checked 2026-11-28):

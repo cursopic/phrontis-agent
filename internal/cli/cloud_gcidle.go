@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// Spec 052 (S109): the agent's own idle Cloud NAT check on Google Cloud, once a day, only when the customer turned it on (NAT_CHECK in setup.sh,
+// The agent's own idle Cloud NAT check on Google Cloud, once a day, only when the customer turned it on (NAT_CHECK,
 // cloud.gcp.natCheck in the chart). Google has no Recommender for Cloud NAT. A public NAT gateway older than 14 days whose sent and received bytes
 // summed to 0 over those 14 days is idle. The agent asks Monitoring only for router.googleapis.com/nat/sent_bytes_count and received_bytes_count.
 // It sends the router, region and NAT name inside the resource id, the router's age and the number of external IPs. Never an address. Nothing is changed.

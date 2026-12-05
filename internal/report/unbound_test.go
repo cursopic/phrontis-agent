@@ -27,7 +27,7 @@ func TestUnboundVolumes(t *testing.T) {
 	}
 }
 
-// An export or agent sample from before S86 has no Unbound list, Class or Created: it still parses and the totals stay.
+// An export or agent sample from an older agent has no Unbound list, Class or Created: it still parses and the totals stay.
 func TestStorageOldPayload(t *testing.T) {
 	var s Storage
 	if err := json.Unmarshal([]byte(`{"Namespaces":null,"Unclaimed":{"Volumes":2,"GiB":21,"Monthly":2},"Total":{"Volumes":2}}`), &s); err != nil {

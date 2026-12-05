@@ -1,4 +1,4 @@
-// Package recs is a local copy of a cluster's recommendations (spec 009). Callers read it
+// Package recs is a local copy of a cluster's recommendations. Callers read it
 // with Get on the request path, which never calls out; Run refreshes it from the API every 5 minutes.
 package recs
 
@@ -14,7 +14,7 @@ import (
 	"github.com/cursopic/phrontis/internal/report"
 )
 
-// Every is how often Run refreshes the cache (spec 009).
+// Every is how often Run refreshes the cache.
 const Every = 5 * time.Minute
 
 type key struct{ namespace, workload, container string }

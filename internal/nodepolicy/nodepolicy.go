@@ -1,5 +1,5 @@
-// Package nodepolicy renders a Phrontis node policy (spec 010) as the Karpenter NodePool and EC2NodeClass that
-// would carry it out. It only renders: nothing here talks to a cluster. Fields follow the CRDs of KarpenterVersion,
+// Package nodepolicy renders a node policy as the Karpenter NodePools that would carry it out.
+// It only renders: nothing here talks to a cluster. Fields follow the CRD of KarpenterVersion,
 // vendored unchanged in testdata/crds with their source, and the docs at https://karpenter.sh/v1.14/concepts/.
 package nodepolicy
 
@@ -22,7 +22,7 @@ import (
 // July 2027. Bumping it means re-vendoring testdata/crds from the new tag and re-running TestServerDryRun.
 const KarpenterVersion = "1.14.3"
 
-// Policy is the node policy the owner sets (spec 010 scenario 2, screen na-policy). The yaml names are the policy
+// Policy is the node policy. The yaml names are the policy
 // file.
 type Policy struct {
 	Name      string   `yaml:"name"`      // NodePool name
@@ -35,7 +35,7 @@ type Policy struct {
 	CPULimit int  `yaml:"cpuLimit"` // vCPU cap of each NodePool, so with Spot the policy may reach twice it; 0: no cap
 	// DrainPercent is the most of the pool's nodes Karpenter may drain at once, in %; 0: DefaultDrainPercent.
 	DrainPercent int    `yaml:"drainPercent"`
-	Window       Window `yaml:"window"` // when drains are allowed (spec 010 scenario 3); zero: at any time
+	Window       Window `yaml:"window"` // when drains are allowed; zero: at any time
 	// ExpireAfter is the most a node lives, e.g. 720h, or Never; "": DefaultExpireAfter. Expiry is forceful: it
 	// ignores the drain budget and the window (https://karpenter.sh/v1.14/concepts/disruption/#expiration).
 	ExpireAfter string `yaml:"expireAfter"`
@@ -47,13 +47,13 @@ const CapacityType = "karpenter.sh/capacity-type"
 
 const SpotSuffix = "-spot" // name suffix of the spot-only NodePool
 
-// DefaultDrainPercent is the disruption budget of spec 010; Karpenter's own default is the same 10%.
+// DefaultDrainPercent is the default disruption budget; Karpenter's own default is the same 10%.
 const DefaultDrainPercent = 10
 
 // DefaultExpireAfter is Karpenter's own default (CRD spec.template.spec.expireAfter), so writing it changes nothing.
 const DefaultExpireAfter = "720h"
 
-// Window is the owner's maintenance window: Karpenter drains nodes only while it is open (screen na-budget).
+// Window is the maintenance window: Karpenter drains nodes only while it is open.
 type Window struct {
 	Schedule string        `yaml:"schedule"` // when it opens, cron "minute hour * * day-of-week" in UTC (Karpenter has no timezones), e.g. "0 1 * * 1-5"
 	Duration time.Duration `yaml:"duration"` // how long it stays open, in whole minutes
@@ -158,26 +158,13 @@ func (w Window) shut() ([]m, error) {
 	return budgets, nil
 }
 
-// NodeClass is the AWS side of the EC2NodeClass. It holds names only, never cloud keys: the role lives in the
-// customer's account.
-type NodeClass struct {
-	Cluster string `yaml:"cluster"` // EKS cluster name; subnets and security groups are found by their karpenter.sh/discovery tag
-	Role    string `yaml:"role"`    // IAM role name the nodes use
-	AMI     string `yaml:"ami"`     // EKS AMI alias pinned to a release, e.g. al2023@v20240625
-}
-
 type m = map[string]any // yaml.v3 sorts map keys, so the output is stable
 
 var (
 	family = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
-	// Accelerated computing families (GPU, Inferentia, Trainium, FPGA, video), which spec 010 leaves out, per
+	// Accelerated computing families (GPU, Inferentia, Trainium, FPGA, video), which node policies leave out, per
 	// https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html, checked 2026-11-15.
 	accelerated = regexp.MustCompile(`^(dl|f|gr?|inf|p|trn|vt)[0-9]`)
-	// Tag value characters allowed across AWS services (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html,
-	// checked 2026-11-15). They exclude '*', which a Karpenter selector reads as "any value".
-	tagValue = regexp.MustCompile(`^[a-zA-Z0-9 +=._:/@-]{1,256}$`)
-	// "latest" is refused because each new AMI release would replace every node (drift).
-	pinnedAMI = regexp.MustCompile(`^v[0-9][0-9.]*$`)
 	// The pattern of spec.template.spec.expireAfter in the pinned NodePool CRD.
 	expireAfter = regexp.MustCompile(`^(([0-9]+(s|m|h))+|Never)$`)
 )
@@ -227,23 +214,6 @@ func (p Policy) validate() error {
 	return errors.Join(errs...)
 }
 
-func (c NodeClass) validate() error {
-	var errs []error
-	if !tagValue.MatchString(c.Cluster) {
-		errs = append(errs, fmt.Errorf("EKS cluster name %q: use letters, digits, spaces and + - = . _ : / @ (no '*', which would match every cluster's subnets)", c.Cluster))
-	}
-	if c.Role == "" {
-		errs = append(errs, errors.New("node IAM role is empty"))
-	}
-	// Linux families from the CRD: its Windows aliases accept only latest, so they cannot be pinned.
-	if fam, ver, _ := strings.Cut(c.AMI, "@"); !slices.Contains([]string{"al2", "al2023", "bottlerocket"}, fam) {
-		errs = append(errs, fmt.Errorf("AMI family %q: use al2, al2023 or bottlerocket; Windows AMIs cannot be pinned", fam))
-	} else if !pinnedAMI.MatchString(ver) {
-		errs = append(errs, fmt.Errorf("AMI %q: pin a release like al2023@v20240625, not latest", c.AMI))
-	}
-	return errors.Join(errs...)
-}
-
 // nodePools renders the on-demand NodePool and, with Spot, the spot-only one. A spot-only pool never falls back on its
 // own, hence two pools: Karpenter tries pools by weight (https://karpenter.sh/v1.14/concepts/nodepools/#specweight) and
 // relaxes a pod's preferred spot affinity when no pool can meet it (/v1.14/concepts/scheduling/#preferences, /v1.14/faq/).
@@ -288,48 +258,12 @@ func (p Policy) nodePool(name, capacity string) m {
 	return m{"apiVersion": "karpenter.sh/v1", "kind": "NodePool", "metadata": m{"name": name}, "spec": spec}
 }
 
-// SpotOff renders <name>-spot for a policy that turned spot off, in the form that empties it within the pool's drain
-// budget and window. limits.cpu 0 launches no new node, and the capacity type on-demand, which its spot nodes lack,
-// drifts them: Karpenter checks spec.template.spec.requirements against each NodeClaim
-// (https://karpenter.sh/v1.14/concepts/disruption/#drift) and replaces a drifted node first, on the on-demand pool.
-// Deleting the pool instead would drain every node at once: budgets "only block" drift, emptiness and consolidation
-// (/v1.14/concepts/disruption/#nodepool-disruption-budgets). A name too long for a spot pool renders nothing.
-func SpotOff(p Policy) ([]byte, error) {
-	if err := p.validate(); err != nil || len(p.Name+SpotSuffix) > validation.DNS1123LabelMaxLength {
-		return nil, err
-	}
-	np := p.nodePool(p.Name+SpotSuffix, "spot")
-	spec := np["spec"].(m)
-	spec["limits"] = m{"cpu": "0"}
-	reqs := spec["template"].(m)["spec"].(m)["requirements"].([]m)
-	reqs[len(reqs)-1]["values"] = []string{"on-demand"} // the capacity type, last
-	return encode(np)
-}
-
-func (c NodeClass) ec2NodeClass(name string) m {
-	discovery := []m{{"tags": m{"karpenter.sh/discovery": c.Cluster}}}
-	return m{"apiVersion": "karpenter.k8s.aws/v1", "kind": "EC2NodeClass", "metadata": m{"name": name}, "spec": m{
-		"role":                       c.Role,
-		"amiSelectorTerms":           []m{{"alias": c.AMI}},
-		"subnetSelectorTerms":        discovery,
-		"securityGroupSelectorTerms": discovery,
-	}}
-}
-
 // NodePool renders only the policy's NodePools, for a cluster that already has its EC2NodeClass.
 func NodePool(p Policy) ([]byte, error) {
 	if err := p.validate(); err != nil {
 		return nil, err
 	}
 	return encode(p.nodePools()...)
-}
-
-// Render returns the policy's NodePools and the EC2NodeClass they launch from (named p.NodeClass) as one YAML stream.
-func Render(p Policy, c NodeClass) ([]byte, error) {
-	if err := errors.Join(p.validate(), c.validate()); err != nil {
-		return nil, err
-	}
-	return encode(append(p.nodePools(), c.ec2NodeClass(p.NodeClass))...)
 }
 
 func encode(docs ...m) ([]byte, error) {

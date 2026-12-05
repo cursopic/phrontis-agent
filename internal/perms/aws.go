@@ -2,18 +2,18 @@ package perms
 
 import "encoding/json"
 
-// AWSRead is one group of AWS reads the agent may make, and the IAM actions that group needs (spec 046).
+// AWSRead is one group of AWS reads the agent may make, and the IAM actions that group needs.
 // Group ids are the ones the agent reports in its daily test, so the server and the web know them too.
 type AWSRead struct {
 	Group    string   `json:"group"`
 	Label    string   `json:"label"`
 	Actions  []string `json:"actions"`
-	Optional bool     `json:"optional,omitempty"` // off unless the customer turns it on in the template
+	Optional bool     `json:"optional,omitempty"` // off unless the customer turns it on
 	Reason   string   `json:"reason"`
 }
 
-// AWSReads is the one list the CloudFormation template (deploy/aws), the agent's test and the Settings page agree on.
-// A test in deploy/aws keeps the template equal to it. No action is a wildcard.
+// AWSReads is the one list the access template, the agent's test and the Settings page agree on.
+// No action is a wildcard.
 var AWSReads = []AWSRead{
 	{"ec2-instances", "EC2 instances", []string{"ec2:DescribeInstances"}, false, "Find instances that sit idle."},
 	{"ec2-volumes", "EBS volumes", []string{"ec2:DescribeVolumes"}, false, "Find volumes that nothing uses."},

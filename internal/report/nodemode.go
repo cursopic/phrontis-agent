@@ -1,6 +1,6 @@
 package report
 
-// Node mode (spec 035, S63): who manages a node, read only from the node's labels. Labels are checked against the
+// Node mode: who manages a node, read only from the node's labels. Labels are checked against the
 // vendors' docs on 2026-11-30:
 //   - karpenter.sh/nodepool: "The name of the nodepool used to provision the node" (well-known labels table),
 //     https://karpenter.sh/docs/concepts/scheduling/

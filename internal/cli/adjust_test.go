@@ -12,7 +12,7 @@ import (
 	"github.com/cursopic/phrontis/internal/report"
 )
 
-// S23: a family discount beats a cloud discount, other nodes keep list price, the labels name what applied.
+// A family discount beats a cloud discount, other nodes keep list price, the labels name what applied.
 func TestAdjustedPricer(t *testing.T) {
 	c := report.Resources{MilliCPU: 2000, MemBytes: 8 << 30}
 	nodes := []report.Node{{Name: "a", Capacity: c}, {Name: "b", Capacity: c}, {Name: "c", Capacity: c}}
@@ -45,7 +45,7 @@ func TestAdjustedPricerOff(t *testing.T) {
 	}
 }
 
-// S23: an override keeps the spot section, and the spot saving equals the unadjusted one.
+// An override keeps the spot section, and the spot saving equals the unadjusted one.
 func TestAdjustedSpot(t *testing.T) {
 	s := snapshot{
 		pods: []report.Pod{{Namespace: "a", Workload: "Deployment/web", Node: "n1"}, {Namespace: "a", Workload: "Deployment/web", Node: "n1"}},

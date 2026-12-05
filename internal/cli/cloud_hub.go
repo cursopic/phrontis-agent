@@ -21,7 +21,7 @@ import (
 	"k8s.io/client-go/kubernetes"
 )
 
-// S90 (spec 046): AWS's own savings advice from Cost Optimization Hub, once a day in the agent's pass. One read,
+// AWS's own savings advice from Cost Optimization Hub, once a day in the agent's pass. One read,
 // ListRecommendations for the agent's own account (https://docs.aws.amazon.com/cost-management/latest/userguide/coh-getting-started.html).
 // The agent sends action, resource type, resource id, region, AWS's monthly estimate, two short type names, effort and restart.
 // Never a tag, a name or free text beyond what matches the patterns below. It never buys or changes anything.
@@ -117,7 +117,7 @@ type hubChecks struct {
 	log io.Writer
 }
 
-// convert applies the rules of S90: only plain, known values go out; nodes and PV volumes of this cluster are marked Own (the server hides them).
+// convert applies these rules: only plain, known values go out; nodes and PV volumes of this cluster are marked Own (the server hides them).
 func convert(recs []hubtypes.Recommendation, own clusterIDs) (items []adviceItem) {
 	for _, r := range recs {
 		act, typ := aws.ToString(r.ActionType), aws.ToString(r.CurrentResourceType)
@@ -214,13 +214,13 @@ func listClusterIDs(ctx context.Context, cs kubernetes.Interface) (clusterIDs, e
 			if id := instanceID.FindString(n.Spec.ProviderID); id != "" {
 				out.Instances[id] = true
 			}
-		} else if strings.HasPrefix(n.Spec.ProviderID, "gce://") { // spec 048: the virtual machine
+		} else if strings.HasPrefix(n.Spec.ProviderID, "gce://") { // the virtual machine
 			if id := gcNodeID(n.Spec.ProviderID); id != "" {
 				out.Instances[id] = true
 			}
-		} else if id := ociNodeID(n.Spec.ProviderID); id != "" { // spec 048: the instance OCID
+		} else if id := ociNodeID(n.Spec.ProviderID); id != "" { // the instance OCID
 			out.Instances[id] = true
-		} else if strings.HasPrefix(n.Spec.ProviderID, "azure://") { // spec 048: the machine, or its scale set
+		} else if strings.HasPrefix(n.Spec.ProviderID, "azure://") { // the machine, or its scale set
 			if id := azNodeID(n.Spec.ProviderID); id != "" {
 				out.Instances[id] = true
 			}

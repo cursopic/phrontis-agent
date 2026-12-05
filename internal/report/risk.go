@@ -6,7 +6,7 @@ import (
 	"slices"
 )
 
-// Risk is one reason a workload can fail or run slowly, whether or not its size must change (spec 033).
+// Risk is one reason a workload can fail or run slowly, whether or not its size must change.
 type Risk struct {
 	Namespace, Workload string
 	Container           string // empty for "hpa"

@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// Finding is one configuration check that failed (spec 023). Container is empty for pod-level checks.
+// Finding is one configuration check that failed. Container is empty for pod-level checks.
 type Finding struct {
 	Namespace, Workload, Container string
 	Check, Level                   string // Level: high, medium, low

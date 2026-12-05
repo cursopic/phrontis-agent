@@ -2,7 +2,7 @@ package pricing
 
 import "github.com/cursopic/phrontis/internal/report"
 
-// Cloud NAT public prices, from https://cloud.google.com/nat/pricing, as given for the build on 2026-11-29 (spec 052). Micro-dollars per hour,
+// Cloud NAT public prices, from https://cloud.google.com/nat/pricing, as given for the build on 2026-11-29. Micro-dollars per hour,
 // so the math stays in integers. Processing ($0.045 per GiB) is not used: an idle gateway carries no data.
 const (
 	GCPNATVMHourMicro      = 1400  // $0.0014 per VM per hour, up to 32 VMs

@@ -8,7 +8,7 @@ import (
 	"github.com/cursopic/phrontis/internal/pricing"
 )
 
-// adjusted is a Pricer that takes the org's discounts (S23) off compute prices: node hourly prices and the instance
+// adjusted is a Pricer that takes the org's discounts off compute prices: node hourly prices and the instance
 // types the Karpenter simulation offers. Storage and load balancer prices stay at list. It records which discounts hit.
 type adjusted struct {
 	pricer

@@ -34,17 +34,17 @@ type sample struct {
 	Volumes       []report.Volume
 	LoadBalancers []report.LoadBalancer
 	PDBs          []report.PDB
-	Pending       []report.PendingPod `json:",omitempty"` // S87: omitted when none; an API without the field refuses a sample that has them
-	HPAs          []report.HPA        `json:",omitempty"` // omitted when none, so an API older than #229 still takes the sample
-	Quotas        []report.Quota      `json:",omitempty"` // spec 056: same, so an API older than #609 still takes the sample
+	Pending       []report.PendingPod `json:",omitempty"` // omitted when none; an API without the field refuses a sample that has them
+	HPAs          []report.HPA        `json:",omitempty"` // omitted when none, so an older API still takes the sample
+	Quotas        []report.Quota      `json:",omitempty"` // same, so an older API still takes the sample
 
 	WorkloadController bool   `json:",omitempty"`
 	ClusterUID         string `json:",omitempty"`
 
-	Advice    *adviceReport  `json:",omitempty"` // S90: AWS Cost Optimization Hub advice, same conditions
-	Anomalies *anomalyReport `json:",omitempty"` // S108: AWS cost anomalies, once a day and only when the customer turned the read on
-	Idle      *idleReport    `json:",omitempty"` // S91: the daily idle checks of the AWS account, same conditions; an API without the field refuses it
-	Cloud     *cloudStatus   `json:",omitempty"` // S89: the daily AWS test, only when the pod has an AWS role; an API without the field refuses it
+	Advice    *adviceReport  `json:",omitempty"` // AWS Cost Optimization Hub advice, same conditions
+	Anomalies *anomalyReport `json:",omitempty"` // AWS cost anomalies, once a day and only when the customer turned the read on
+	Idle      *idleReport    `json:",omitempty"` // the daily idle checks of the AWS account, same conditions; an API without the field refuses it
+	Cloud     *cloudStatus   `json:",omitempty"` // the daily AWS test, only when the pod has an AWS role; an API without the field refuses it
 }
 
 var ErrBadKey = errors.New("the API rejected the key (401): check PHRONTIS_API_KEY")
@@ -125,7 +125,7 @@ func shipOnce(ctx context.Context, cs kubernetes.Interface, mc metrics.Interface
 	}
 	s := sample{Nodes: nodes, Pods: pods, Keys: keys, Volumes: vols, LoadBalancers: lbs, PDBs: pdbs, WorkloadController: ctl,
 		HPAs: listHPAs(ctx, cs, hpaWarn), Quotas: listQuotas(ctx, cs, quotaWarn), Pending: listPending(ctx, cs, log)}
-	// The kube-system UID names the cluster (#134). Without it (say, the RBAC of an older chart) the sample still feeds
+	// The kube-system UID names the cluster. Without it (say, the RBAC of an older chart) the sample still feeds
 	// the report.
 	if ns, err := cs.CoreV1().Namespaces().Get(ctx, "kube-system", metav1.GetOptions{}); err == nil {
 		s.ClusterUID = string(ns.UID)
@@ -180,8 +180,8 @@ func listPending(ctx context.Context, cs kubernetes.Interface, log io.Writer) []
 	return out[:min(len(out), maxPending)]
 }
 
-// controllerRunning reports whether a ready pod labelled phrontis-autoscaler runs with --mode=apply, in any namespace
-// (#129). It reads pods only, which the agent already lists.
+// controllerRunning reports whether a ready pod labelled phrontis-autoscaler runs with --mode=apply, in any namespace.
+// It reads pods only, which the agent already lists.
 func controllerRunning(ctx context.Context, cs kubernetes.Interface) (bool, error) {
 	list, err := cs.CoreV1().Pods("").List(ctx, metav1.ListOptions{LabelSelector: "app.kubernetes.io/name=phrontis-autoscaler"})
 	if err != nil {

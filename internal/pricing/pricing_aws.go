@@ -171,7 +171,7 @@ func parseAWS(r io.Reader) (map[string]float64, map[string]float64, map[string]s
 			}
 			return ""
 		}
-		if idle := idleKey(f); f("Product Family") == "Storage" || idle != "" { // idle: S91 snapshot and NAT rows, kept beside the volume prices
+		if idle := idleKey(f); f("Product Family") == "Storage" || idle != "" { // idle: snapshot and NAT rows, kept beside the volume prices
 			// "Location Type" excludes Local Zones and Wavelength; io2 says "GB-month", the rest "GB-Mo".
 			v := f("Volume API Name")
 			if idle != "" {

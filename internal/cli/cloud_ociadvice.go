@@ -14,7 +14,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 )
 
-// Spec 048: Oracle Cloud Advisor's own cost advice, once a day. Two list calls (categories, then resource actions of the cost category), see cloud_oci.go.
+// Oracle Cloud Advisor's own cost advice, once a day. Two list calls (categories, then resource actions of the cost category), see cloud_oci.go.
 // Cloud Advisor needs about 7 days of data before it advises; an empty answer in the first week is normal.
 // The agent sends the action "Review", a type word taken from the resource's own OCID, the OCID, the region word of the OCID and Oracle's estimate.
 // Never a resource name, a tag, a description or any other free text. The action word is always Review: Oracle does not document a fixed list of
@@ -46,7 +46,7 @@ type ociAdviceChecks struct {
 	log  io.Writer
 }
 
-// ociConvert applies the rules of spec 048: only a valid OCID goes out; a resource with several actions keeps the largest saving (they overlap);
+// ociConvert applies these rules: only a valid OCID goes out; a resource with several actions keeps the largest saving (they overlap);
 // no amount, no item. Nodes and PV volumes of this cluster are marked Own.
 // shortcut: boot volumes of our nodes are NOT marked Own. A boot volume OCID holds no instance OCID, and the Cloud Advisor resource action has no documented
 // parent field (the SDK's metadata is free-form, per recommendation). Linking needs inspect on instances or boot-volume-attachments, outside the

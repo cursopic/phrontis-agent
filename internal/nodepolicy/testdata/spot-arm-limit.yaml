@@ -74,18 +74,3 @@ spec:
         - effect: NoSchedule
           key: karpenter.sh/capacity-type
           value: spot
----
-apiVersion: karpenter.k8s.aws/v1
-kind: EC2NodeClass
-metadata:
-  name: phrontis
-spec:
-  amiSelectorTerms:
-    - alias: bottlerocket@v1.10.0
-  role: KarpenterNodeRole-prod-eu
-  securityGroupSelectorTerms:
-    - tags:
-        karpenter.sh/discovery: prod-eu
-  subnetSelectorTerms:
-    - tags:
-        karpenter.sh/discovery: prod-eu

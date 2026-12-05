@@ -17,7 +17,7 @@ import (
 	"github.com/cursopic/phrontis/internal/report"
 )
 
-// S96: read-only Prometheus gauges from the agent's own latest sample. Off unless --metrics-port is set.
+// read-only Prometheus gauges from the agent's own latest sample. Off unless --metrics-port is set.
 // The agent holds no prices (the API prices samples), so these are resource figures, not money: cores and bytes.
 // Text exposition format 0.0.4, written by hand: https://prometheus.io/docs/instrumenting/exposition_formats/
 

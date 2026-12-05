@@ -19,7 +19,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/sts"
 )
 
-// S108 (spec 051): the cost anomalies that AWS Cost Anomaly Detection already found, once a day in the agent's pass. One read,
+// The cost anomalies that AWS Cost Anomaly Detection already found, once a day in the agent's pass. One read,
 // GetAnomalies for the last 14 days with TotalImpact >= 1 USD, at most 5 pages (https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetAnomalies.html).
 // The agent sends dates, the service, up to 3 causes (service, region, usage type), the amounts in USD cents, the percent, the score and the feedback.
 // Never LinkedAccount or LinkedAccountName. Any text is untrusted. Money is an estimate. It never creates or changes a monitor.
@@ -92,7 +92,7 @@ func awsDay(s string) string {
 	return d
 }
 
-// convertAnomalies applies the rules of S108: only plain, known values go out; an anomaly without a valid id, dates or amounts is dropped.
+// convertAnomalies applies these rules: only plain, known values go out; an anomaly without a valid id, dates or amounts is dropped.
 func convertAnomalies(in []cetypes.Anomaly) (items []anomalyItem) {
 	for _, a := range in {
 		id, start, end := aws.ToString(a.AnomalyId), awsDay(aws.ToString(a.AnomalyStartDate)), awsDay(aws.ToString(a.AnomalyEndDate))

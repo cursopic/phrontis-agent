@@ -20,7 +20,7 @@ import (
 	k8stesting "k8s.io/client-go/testing"
 )
 
-// S95: the owner index marks a ReplicaSet owned by Flux and a StatefulSet owned by Argo CD, and leaves a Helm-labeled one alone.
+// The owner index marks a ReplicaSet owned by Flux and a StatefulSet owned by Argo CD, and leaves a Helm-labeled one alone.
 func TestOwnerIndexManagedInGit(t *testing.T) {
 	rs := &appsv1.ReplicaSet{ObjectMeta: metav1.ObjectMeta{Namespace: "shop", Name: "web-1", Labels: map[string]string{
 		"kustomize.toolkit.fluxcd.io/name": "apps", "kustomize.toolkit.fluxcd.io/namespace": "flux-system"}}}
@@ -36,7 +36,7 @@ func TestOwnerIndexManagedInGit(t *testing.T) {
 	}
 }
 
-// S106: the owner index reads GitOps from the Deployment that owns a ReplicaSet.
+// The owner index reads GitOps from the Deployment that owns a ReplicaSet.
 func TestOwnerIndexDeploymentGitOps(t *testing.T) {
 	dep := func(name string, l, a map[string]string) *appsv1.Deployment {
 		return &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Namespace: "shop", Name: name, UID: types.UID("uid-" + name), Labels: l, Annotations: a}}
@@ -63,7 +63,7 @@ func TestOwnerIndexDeploymentGitOps(t *testing.T) {
 	}
 }
 
-// S106: no right to list Deployments (an older chart) warns, does not fail, and other sources still work.
+// No right to list Deployments (an older chart) warns, does not fail, and other sources still work.
 func TestOwnerIndexDeploymentsForbidden(t *testing.T) {
 	rs := &appsv1.ReplicaSet{ObjectMeta: metav1.ObjectMeta{Namespace: "shop", Name: "web-1", Annotations: map[string]string{"argocd.argoproj.io/tracking-id": "x"}}}
 	cs := fake.NewClientset(rs)

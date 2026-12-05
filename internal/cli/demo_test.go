@@ -28,14 +28,14 @@ var update = flag.Bool("update", false, "rewrite web/public/report.json from the
 const demoPath = "../../web/public/report.json"
 
 // demoSnapshot is a made-up, scheduler-valid cluster: six m5.large nodes in eu-central-1, requests within every node.
-// Usage above requests overcommits node-a's CPU (nightly-etl bursts), so the demo shows the fitted charges of spec 001.
+// Usage above requests overcommits node-a's CPU (nightly-etl bursts), so the demo shows the fitted charges.
 func demoSnapshot() snapshot {
 	const mi, gi = 1 << 20, 1 << 30
 	m5 := report.Resources{MilliCPU: 2000, MemBytes: 8 * gi}
 	names := []string{"node-a", "node-b", "node-c", "node-d", "node-e", "node-f"}
 	var nodes []report.Node
 	keys := map[string]pricing.Key{}
-	modes := map[string]map[string]string{ // spec 035: a mixed cluster; gpu-a has no mode label and reads "not determined"
+	modes := map[string]map[string]string{ // a mixed cluster; gpu-a has no mode label and reads "not determined"
 		"node-a": {"karpenter.sh/nodepool": "default"}, "node-b": {"karpenter.sh/nodepool": "default"}, "node-c": {"karpenter.sh/nodepool": "default"},
 		"node-d": {"eks.amazonaws.com/nodegroup": "system"}, "node-e": {"eks.amazonaws.com/nodegroup": "system"},
 		"node-f": {"eks.amazonaws.com/compute-type": "auto", "karpenter.sh/nodepool": "general-purpose"}}
@@ -43,7 +43,7 @@ func demoSnapshot() snapshot {
 		nodes = append(nodes, report.Node{Name: n, Capacity: m5, Labels: modes[n]})
 		keys[n] = pricing.Key{Provider: "aws", Region: "eu-central-1", Type: "m5.large"}
 	}
-	// spec 044: a made-up GPU node with no cloud key, so it is priced flat and its GPU price is marked estimate.
+	// a made-up GPU node with no cloud key, so it is priced flat and its GPU price is marked estimate.
 	nodes = append(nodes, report.Node{Name: "gpu-a", Capacity: report.Resources{MilliCPU: 8000, MemBytes: 32 * gi}, GPU: 4})
 	res := func(milli, mem int64) report.Resources { return report.Resources{MilliCPU: milli, MemBytes: mem} }
 	type c = report.Container
@@ -78,12 +78,12 @@ func demoSnapshot() snapshot {
 	for _, n := range names {
 		pods = append(pods, pod("kube-system", "kube-proxy-"+n, "DaemonSet/kube-proxy", n, c{Name: "kube-proxy", Request: res(100, 64*mi), Usage: res(5, 30*mi), HasUsage: true}))
 	}
-	for i := range pods { // S26: the reasons the Unevictable block shows
+	for i := range pods { // the reasons the Unevictable block shows
 		switch pods[i].Name {
 		case "nightly-etl-29170":
 			pods[i].EmptyDir = true
 		case "kafka-connect-0":
-			pods[i].GitOps = "flux" // S95
+			pods[i].GitOps = "flux"
 		case "grafana-84b7":
 			pods[i].NoEvict = true
 		}
@@ -125,9 +125,9 @@ func demoSnapshot() snapshot {
 	pdbs := []report.PDB{{Namespace: "checkout", Name: "api", Workloads: []string{"Deployment/api"}}, {Namespace: "checkout", Name: "web", Workloads: []string{"Deployment/web"}},
 		{Namespace: "kube-system", Name: "coredns", Workloads: []string{"Deployment/coredns"}, Strict: true}} // worker has two pods but no PDB: it stays on-demand
 	return snapshot{kctx: "sample", nodes: nodes, pods: pods, keys: keys, volumes: vols, lbs: lbs, samples: 1, pdbs: pdbs,
-		hpas:  []report.HPA{{Namespace: "checkout", Name: "web", Target: "Deployment/web", Resources: []string{"cpu"}, MinReplicas: 1, Replicas: 2, MaxReplicas: 2}}, // spec 050: an HPA at its maximum
+		hpas:  []report.HPA{{Namespace: "checkout", Name: "web", Target: "Deployment/web", Resources: []string{"cpu"}, MinReplicas: 1, Replicas: 2, MaxReplicas: 2}}, // an HPA at its maximum
 		leaks: []report.Leaked{{Namespace: "monitoring", Workload: "StatefulSet/prometheus", Container: "prometheus", Days: 4, Pct: 45}},                             // and a suspected leak
-		quotas: []report.Quota{ // spec 056: payments is used up (worker is blocked), data has 512Mi of memory left (nightly-etl is capped)
+		quotas: []report.Quota{ // payments is used up (worker is blocked), data has 512Mi of memory left (nightly-etl is capped)
 			{Namespace: "payments", Name: "compute", Hard: demoQty("requests.cpu", "8", "requests.memory", "16Gi"), Used: demoQty("requests.cpu", "8", "requests.memory", "16Gi")},
 			{Namespace: "data", Name: "mem-quota", Hard: demoQty("requests.memory", "16Gi"), Used: demoQty("requests.memory", "15872Mi")}}}
 }
@@ -154,7 +154,7 @@ func TestDemoReport(t *testing.T) {
 		"/offers/v1.0/aws/AmazonEC2/current/eu-central-1/index.csv": "../../internal/pricing/testdata/aws-eu-central-1.csv",
 		"/offers/v1.0/aws/AWSELB/current/eu-central-1/index.csv":    "../../internal/pricing/testdata/aws-elb-eu-central-1.csv",
 	}
-	// m5.large per EU region for the cheaper-region row (S100): Frankfurt is the fixture's list price; the others are made up,
+	// m5.large per EU region for the cheaper-region row: Frankfurt is the fixture's list price; the others are made up,
 	// Stockholm 31% below it, so the demo shows one row. They are not AWS quotes.
 	demoRegionPrice := map[string]string{"EU (Frankfurt)": "0.1150000000", "EU (Stockholm)": "0.0790000000", "EU (Ireland)": "0.1070000000", "EU (Paris)": "0.1120000000", "EU (Milan)": "0.1140000000", "EU (Spain)": "0.1080000000"}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

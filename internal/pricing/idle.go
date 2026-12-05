@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-// S91: list prices of the idle-resource kinds, from the public AWS price files, checked 2026-11-28:
+// list prices of the idle-resource kinds, from the public AWS price files, checked 2026-11-28:
 //   - AmazonEC2 (the file Hourly already loads): standard EBS snapshot storage (Product Family "Storage Snapshot", usageType ...EBS:SnapshotUsage,
 //     GB-Mo) and NAT gateway hours (Product Family "NAT Gateway", usageType ...NatGateway-Hours, Hrs);
 //   - AmazonVPC: a public IPv4 address that is idle (usageType ...PublicIPv4:IdleAddress, Hrs; the Elastic IP price);
@@ -48,7 +48,7 @@ func idleKey(f func(string) string) string {
 
 func usageIs(u, name string) bool { return u == name || strings.HasSuffix(u, "-"+name) }
 
-// AWSIdle returns the USD prices of the S91 kinds in a region (see the Idle* keys). Sources that fail leave their keys
+// AWSIdle returns the USD prices of the idle kinds in a region (see the Idle* keys). Sources that fail leave their keys
 // out; the error says which, for the caller's log, and the map is never nil.
 func (c *Client) AWSIdle(ctx context.Context, region string) (map[string]float64, error) {
 	out := map[string]float64{}

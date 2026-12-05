@@ -25,7 +25,7 @@ type room struct {
 }
 
 // MarkQuotas caps every increase in recs to the free room of its namespace's ResourceQuotas and sets Rec.QuotaNote and
-// Rec.QuotaBlocked (spec 056). Recommended itself is capped, so Apply and Open PR send the capped size. An increase
+// Rec.QuotaBlocked. Recommended itself is capped, so Apply and Open PR send the capped size. An increase
 // costs (new - old) x Pods; Pods stands for the replicas, and counts as 1 when it is 0. Recs of a namespace share its room:
 // OOM-killed first, then throttled, then the rest, each group by the size of the increase, largest first. Decreases are
 // never touched. MonthlySaving and CPUSaving follow the capped request (the saving is linear in it) and recs are re-sorted as Build does. Call it after MarkLimitRanges.

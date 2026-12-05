@@ -19,7 +19,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/sts"
 )
 
-// S91 (spec 046): the agent's own idle checks, once a day, in its own region. It sends the kind, the resource id, a size
+// The agent's own idle checks, once a day, in its own region. It sends the kind, the resource id, a size
 // or an age and the region. Never a description, a tag or a name (a load balancer's ARN is its id and holds its name).
 // The reads are only the ones in perms.AWSReads, and CloudWatch is asked only for AWS/NATGateway. Nothing is deleted.
 
@@ -154,7 +154,7 @@ func (c idleChecks) snapshots(ctx context.Context, now time.Time) ([]idleFinding
 }
 
 // k8sLB is a name that a cluster's own controller gives: the AWS Load Balancer Controller ("k8s-...") or the in-tree one ("a" and 31 hex).
-// Those belong to a Kubernetes Service and S88 already reports them when idle, so they are left out here and nothing counts twice.
+// Those belong to a Kubernetes Service and the load balancer check already reports them when idle, so they are left out here and nothing counts twice.
 var k8sLB = regexp.MustCompile(`^(k8s-|a[0-9a-f]{31}$)`)
 
 // lbs: an active Application or Network load balancer, older than a week, with no healthy target in any target group (or no target group).

@@ -19,7 +19,7 @@ const maxRegionLookups = 40
 // regionAgree is how far the region feed may differ from the price the report already uses (the documented bulk file or the Azure API).
 const regionAgree = 0.01
 
-// regionPricer is what pricing.Client adds for S100; other pricers (tests, none) give no cheaper-region rows.
+// regionPricer is what pricing.Client adds for the region comparison; other pricers (tests, none) give no cheaper-region rows.
 type regionPricer interface {
 	RegionHourly(ctx context.Context, k pricing.Key) (float64, error)
 }

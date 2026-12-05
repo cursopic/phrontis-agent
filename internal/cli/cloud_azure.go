@@ -19,7 +19,7 @@ import (
 	"github.com/cursopic/phrontis/internal/perms"
 )
 
-// Spec 048: the agent reads Azure with the managed identity the customer gave its service account (AKS Microsoft Entra Workload ID,
+// The agent reads Azure with the managed identity the customer gave its service account (AKS Microsoft Entra Workload ID,
 // https://learn.microsoft.com/en-us/azure/aks/workload-identity-deploy-cluster). Like AWS (cloud_aws.go) it sends only the result of a daily
 // test: which read groups work and, for a failed one, the error code. What to call comes from this file, never from the server.
 // One cloud per agent: if the pod has an AWS identity, AWS wins.

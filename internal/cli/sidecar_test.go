@@ -28,7 +28,7 @@ func initContainer(name, cpu string, sidecar bool) corev1.Container {
 	return c
 }
 
-// Spec 031: a native sidecar is a container of the pod; a normal init container is not.
+// A native sidecar is a container of the pod; a normal init container is not.
 func TestCollectSidecars(t *testing.T) {
 	mesh, logs, setup := initContainer("mesh", "100m", true), initContainer("logs", "50m", true), initContainer("setup", "900m", false)
 	with := func(p *corev1.Pod) *corev1.Pod {

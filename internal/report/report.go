@@ -72,10 +72,10 @@ type Node struct {
 
 	Unschedulable bool // cordoned: takes no new pods
 
-	// The node's labels that tell who manages it (NodeModeLabels, spec 035); absent from older agents and on nodes without them.
+	// The node's labels that tell who manages it (NodeModeLabels); absent from older agents and on nodes without them.
 	Labels map[string]string `json:",omitempty"`
 
-	// GPU units the node declares (nvidia.com/gpu, amd.com/gpu, nvidia.com/mig-* summed; no fractions guessed); absent from older agents (spec 044).
+	// GPU units the node declares (nvidia.com/gpu, amd.com/gpu, nvidia.com/mig-* summed; no fractions guessed); absent from older agents.
 	GPU int64 `json:",omitempty"`
 	// Family: per-unit CPU and memory rates for a GPU node, set at report time (cli.deriveFamily: the median of the cluster's
 	// priced non-GPU nodes of the same cloud and region). nil: none known, the whole price is on the GPUs. Not part of a sample.
@@ -91,7 +91,7 @@ type Container struct {
 	Usage             Resources // highest sample seen (Window: p95 CPU, peak memory)
 	HasUsage          bool      // false when metrics-server had no sample for it
 	OOMKilled         bool      // its last restart was an OOM kill
-	CPUAvg, CPUPeak   int64     `json:"-"` // Window: mean and highest CPU of the workload's container over CPUN samples (S27)
+	CPUAvg, CPUPeak   int64     `json:"-"` // Window: mean and highest CPU of the workload's container over CPUN samples
 	CPUN              int       `json:"-"` // 0 outside a Window
 	CPUFirst, CPULast time.Time `json:"-"` // Window: times of the first and last sample that had usage for it
 	OOMFloor          int64     `json:"-"` // Window: OOMFloor of the request and limit it was killed with; 0: of Request and Limit
@@ -99,9 +99,9 @@ type Container struct {
 	// may have raised Limit, but caps memory by this one (MemCap). 0: none, or not read (another owner kind, an older
 	// agent), and Limit stands in.
 	ManifestMemLimit int64 `json:",omitempty"`
-	Sidecar          bool  `json:",omitempty"` // a native sidecar: an init container with restartPolicy Always (spec 031)
+	Sidecar          bool  `json:",omitempty"` // a native sidecar: an init container with restartPolicy Always
 	Injected         bool  `json:",omitempty"` // a sidecar its owner's pod template, which was read, does not have
-	// Security posture (spec 023); absent from older agents, which is why Image == "" means "not read".
+	// Security posture; absent from older agents, which is why Image == "" means "not read".
 	Image        string   `json:",omitempty"`
 	Privileged   bool     `json:",omitempty"`
 	AllowPrivEsc bool     `json:",omitempty"` // allowPrivilegeEscalation is not false
@@ -116,12 +116,12 @@ type Pod struct {
 	PVCs                            []string          // PersistentVolumeClaims it mounts; absent in samples from older agents
 	HostNetwork, HostPID, HostIPC   bool              `json:",omitempty"`
 	HostPath                        bool              `json:",omitempty"` // mounts a hostPath volume
-	NoEvict                         bool              `json:",omitempty"` // annotated cluster-autoscaler.kubernetes.io/safe-to-evict: "false" (spec 019)
+	NoEvict                         bool              `json:",omitempty"` // annotated cluster-autoscaler.kubernetes.io/safe-to-evict: "false"
 	EvictRead                       bool              `json:",omitempty"` // the agent read that annotation; false from an older agent
-	Labels                          map[string]string `json:",omitempty"` // pod labels without per-revision ones (KeepLabels), for cost by label (S30)
-	EmptyDir                        bool              `json:",omitempty"` // mounts an emptyDir volume (S26)
-	SafeEvict                       bool              `json:",omitempty"` // annotated safe-to-evict: "true", which lifts the local-storage block (S26)
-	GitOps                          string            `json:",omitempty"` // "argocd" or "flux" when that tool owns the workload (GitOpsOf, S95); absent from older agents
+	Labels                          map[string]string `json:",omitempty"` // pod labels without per-revision ones (KeepLabels), for cost by label
+	EmptyDir                        bool              `json:",omitempty"` // mounts an emptyDir volume
+	SafeEvict                       bool              `json:",omitempty"` // annotated safe-to-evict: "true", which lifts the local-storage block
+	GitOps                          string            `json:",omitempty"` // "argocd" or "flux" when that tool owns the workload (GitOpsOf); absent from older agents
 }
 
 // Line is one row of cost; Workload is empty on namespace rows.
@@ -129,13 +129,13 @@ type Line struct {
 	Namespace, Workload string
 	Pods                int
 	Monthly             float64
-	// Usage in percent of the request (S50), over the containers with both; nil when there is none.
+	// Usage in percent of the request, over the containers with both; nil when there is none.
 	CPUPct, MemPct *float64 `json:",omitempty"`
 	req, used      Resources
-	// Its part of the nodes' idle cost (S51); set only by ShareIdle.
+	// Its part of the nodes' idle cost; set only by ShareIdle.
 	IdleShare float64 `json:",omitempty"`
 	idle      float64
-	// GPUs requested by its pods and what they cost per month (already in Monthly); GPUEstimate: a node's GPU price is an estimate (spec 044).
+	// GPUs requested by its pods and what they cost per month (already in Monthly); GPUEstimate: a node's GPU price is an estimate.
 	GPUs        int64   `json:",omitempty"`
 	GPUMonthly  float64 `json:",omitempty"`
 	GPUEstimate bool    `json:",omitempty"`
@@ -155,20 +155,20 @@ type Rec struct {
 	Throttled                      bool    // CPU usage reaches the limit: raise the limit, the request alone will not help
 	HPA                            *HPARef `json:",omitempty"` // an HPA scales this workload: changing a request can change its replica count
 	Explanation                    string  `json:",omitempty"` // one sentence: how the values came out (see Explain)
-	// What MarkHPA needs to turn a request change into a target advice (spec 020); not part of the report.
+	// What MarkHPA needs to turn a request change into a target advice; not part of the report.
 	CPUCost, MemCost, CPUSaving float64 `json:"-"`
 	// For the CSV (S20b): an example pod (the first seen), the peak usage over the pods, and what the container costs now per month.
 	Pod         string  `json:",omitempty"`
 	CPUUsage    int64   `json:",omitempty"`
 	MemUsage    int64   `json:",omitempty"`
 	MonthlyCost float64 `json:",omitempty"`
-	Sidecar     bool    `json:",omitempty"` // a native sidecar: the webhook does not apply its size, the patch does (spec 031)
+	Sidecar     bool    `json:",omitempty"` // a native sidecar: the webhook does not apply its size, the patch does
 	Injected    bool    `json:",omitempty"` // a sidecar that is not in the owner's pod template: no patch and no PR
 	// LimitRange: the namespace's LimitRange rejects the recommended size (see MarkLimitRanges).
 	LimitRange bool   `json:",omitempty"`
-	MemGrowing bool   `json:",omitempty"` // memory is leaking (spec 039); only the explanation changes
-	GitOps     string `json:",omitempty"` // "argocd" or "flux": the workload is managed in Git, a kubectl patch would be reverted (S95)
-	// ResourceQuota (spec 056): QuotaNote says the namespace's quota capped Recommended (or could not be checked);
+	MemGrowing bool   `json:",omitempty"` // memory is leaking; only the explanation changes
+	GitOps     string `json:",omitempty"` // "argocd" or "flux": the workload is managed in Git, a kubectl patch would be reverted
+	// ResourceQuota: QuotaNote says the namespace's quota capped Recommended (or could not be checked);
 	// QuotaBlocked: no room, the increase is taken off (see MarkQuotas).
 	QuotaNote    string `json:",omitempty"`
 	QuotaBlocked bool   `json:",omitempty"`
@@ -178,34 +178,34 @@ type Report struct {
 	Nodes                int
 	Capacity             Resources
 	Monthly, IdleMonthly float64
-	// NodeModes: nodes and node cost per way of managing the nodes (spec 035). The lines sum to Monthly. Not part of the
+	// NodeModes: nodes and node cost per way of managing the nodes. The lines sum to Monthly. Not part of the
 	// cost math; absent when there are no nodes.
 	NodeModes             []NodeModeLine `json:",omitempty"`
 	Namespaces, Workloads []Line
 	Recs                  []Rec
-	// Labels: per label key, what the pods with each value cost, and the pods without the key last (S30). Same total as Namespaces.
+	// Labels: per label key, what the pods with each value cost, and the pods without the key last. Same total as Namespaces.
 	Labels map[string][]LabelLine `json:",omitempty"`
-	// IdleUnshared: the idle of nodes whose pods cost nothing, which no line gets (S51); set only by ShareIdle.
+	// IdleUnshared: the idle of nodes whose pods cost nothing, which no line gets; set only by ShareIdle.
 	IdleUnshared float64 `json:",omitempty"`
 	idleUnshared float64
-	// GPUs no pod requested, and what they cost per month (already in IdleMonthly); GPUEstimate: some GPU price is an estimate (spec 044).
+	// GPUs no pod requested, and what they cost per month (already in IdleMonthly); GPUEstimate: some GPU price is an estimate.
 	IdleGPUs       int64   `json:",omitempty"`
 	IdleGPUMonthly float64 `json:",omitempty"`
 	GPUEstimate    bool    `json:",omitempty"`
 	GPUNoRate      bool    `json:",omitempty"` // some GPU node had no CPU and memory rate, so its whole price is on the GPUs
-	Risks          []Risk  `json:",omitempty"` // workloads at risk (spec 033); set by the caller from Risks
+	Risks          []Risk  `json:",omitempty"` // workloads at risk; set by the caller from Risks
 	Sizes          []Size  `json:"-"`          // served to the workload autoscaler (GET /v1/clusters/{id}/recommendations), not in the report
 }
 
 // Size is one container's recommended requests before the 20% filter that makes Recs: once the autoscaler has applied a
-// rec, the running request equals it and Recs drops it, but the next rollout must still get it (spec 009).
+// rec, the running request equals it and Recs drops it, but the next rollout must still get it.
 type Size struct {
 	Namespace, Workload, Container string
 	Requests                       Resources
 }
 
 // Build charges each container its request plus its usage above the request (burst), fitted into its node (see share),
-// so on every listed node charges + idle = node cost (spec 001). A pod on a node not in nodes is charged fallback, unfitted.
+// so on every listed node charges + idle = node cost. A pod on a node not in nodes is charged fallback, unfitted.
 // It recommends requests for containers whose peak usage is far from what they ask for.
 // shortcut: init containers that are not sidecars, and pod overhead, are ignored; add them when the numbers prove to matter on a real cluster.
 // Each node is priced at its own Prices, or at fallback when those are zero.
@@ -351,7 +351,7 @@ func Build(nodes []Node, pods []Pod, fallback Prices) Report {
 
 	for k, g := range conts {
 		rec := Floor(Resources{int64(math.Ceil(float64(g.peak.MilliCPU) * cpuHeadroom)), ceilMi(float64(g.peak.MemBytes) * memHeadroom)})
-		// A request below the minimum is never raised to it: only real usage may raise a request (S36).
+		// A request below the minimum is never raised to it: only real usage may raise a request.
 		if g.req.MilliCPU > 0 {
 			rec.MilliCPU = min(rec.MilliCPU, max(g.req.MilliCPU, int64(math.Ceil(float64(g.peak.MilliCPU)*cpuHeadroom))))
 		}
@@ -400,7 +400,7 @@ type gpuNode struct {
 
 // gpuPrices prices the GPUs of every node that declares some: one unit = (node price - CPU and memory at the family's rates) / GPU
 // units. Without family rates the whole price is on the GPUs; a remainder below 0 is clamped to 0; both are marked estimate.
-// It scales prices[node] down to the CPU and memory part, so CPU and memory cost what they cost and the GPUs the rest (spec 044).
+// It scales prices[node] down to the CPU and memory part, so CPU and memory cost what they cost and the GPUs the rest.
 func gpuPrices(nodes []Node, prices map[string]Prices) map[string]gpuNode {
 	out := map[string]gpuNode{}
 	for _, n := range nodes {
@@ -425,7 +425,7 @@ func gpuPrices(nodes []Node, prices map[string]Prices) map[string]gpuNode {
 	return out
 }
 
-// GPUUnitMonthly is the monthly price of one GPU unit on every node that declares GPUs, as Build prices it (spec 044).
+// GPUUnitMonthly is the monthly price of one GPU unit on every node that declares GPUs, as Build prices it.
 func GPUUnitMonthly(nodes []Node, fallback Prices) map[string]float64 {
 	byNode := map[string]Prices{}
 	for _, n := range nodes {
@@ -438,7 +438,7 @@ func GPUUnitMonthly(nodes []Node, fallback Prices) map[string]float64 {
 	return out
 }
 
-// ShareIdle gives every line its part of the idle cost, per node in proportion to what its pods cost there (S51).
+// ShareIdle gives every line its part of the idle cost, per node in proportion to what its pods cost there.
 // On listed nodes, lines with their shares + IdleUnshared = node cost.
 func (r *Report) ShareIdle() {
 	for _, ls := range [][]Line{r.Namespaces, r.Workloads} {
@@ -452,7 +452,7 @@ func (r *Report) ShareIdle() {
 // ceilMi rounds bytes up to whole Mi, so the printed value is the real one.
 func ceilMi(b float64) int64 { return int64(math.Ceil(b/(1<<20))) << 20 }
 
-// Floor applies spec 002's minimums to a recommended request: CPU at least 10m, memory rounded up to Mi and at least 32Mi.
+// Floor applies the minimums to a recommended request: CPU at least 10m, memory rounded up to Mi and at least 32Mi.
 func Floor(r Resources) Resources {
 	return Resources{max(r.MilliCPU, minMilliCPU), max(ceilMi(float64(r.MemBytes)), minMemBytes)}
 }

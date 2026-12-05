@@ -23,7 +23,7 @@ type NodePool struct {
 	SpotShare float64  // share of Monthly on nodes that only run spot-safe pods
 	OnDemand  []string // "ns/Kind/name" workloads to pin to on-demand
 	Unplaced  int      // pods no offer can fit
-	GPUPods   int      `json:",omitempty"` // pods that request GPUs: left out, offers have no GPU capacity (spec 044)
+	GPUPods   int      `json:",omitempty"` // pods that request GPUs: left out, offers have no GPU capacity
 }
 
 const (

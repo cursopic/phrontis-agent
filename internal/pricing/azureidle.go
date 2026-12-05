@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-// Spec 048: retail prices of the Azure idle kinds, from the Azure Retail Prices API (the one that already prices nodes),
+// retail prices of the Azure idle kinds, from the Azure Retail Prices API (the one that already prices nodes),
 // https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices, checked 2026-11-28:
 //   - managed disks: serviceName 'Storage', productName 'Premium SSD Managed Disks', 'Standard SSD Managed Disks' or 'Standard HDD Managed Disks';
 //     the monthly price of a tier is the meter "<tier> <LRS|ZRS> Disk", unit "1/Month" (for example "P10 LRS Disk", "E10 LRS Disk", "S10 LRS Disk");

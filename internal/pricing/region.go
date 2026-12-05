@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-// Region comparison (S100) needs the price of one node type in several regions of a cloud.
+// Region comparison needs the price of one node type in several regions of a cloud.
 // AWS: the bulk EC2 file is 180-280 MB per region, too heavy to load for every region of a jurisdiction. The page
 // aws.amazon.com/ec2/pricing/on-demand reads a per-region Linux on-demand JSON of 0.3-0.4 MB (about 30 KB compressed) from
 // b0.p.awsstatic.com; it is the vendor's own public price data, with no key. Checked 2026-11-28: same price as the bulk file
