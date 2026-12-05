@@ -30,7 +30,8 @@ jobs:
       packages: write
       id-token: write # keyless cosign signing
     env:
-      IMAGE: ghcr.io/cursopic/phrontis-agent
+      # not "phrontis-agent": that name is the private package with the full build
+      IMAGE: ghcr.io/cursopic/phrontis-agent-public
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
