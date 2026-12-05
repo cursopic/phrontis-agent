@@ -403,7 +403,7 @@ func TestFloorNeverRaisesTinyRequest(t *testing.T) {
 
 func TestFloorSavingNeverNegativePerReplica(t *testing.T) {
 	// Replica a requests 500m / 256Mi, replica b 5m / 30Mi; both use 1m / 10Mi. The rec is 10m / 32Mi (the floor).
-	// b must not show a cost for the floor: its saving is 0, a's is the full cut (S36b).
+	// b must not show a cost for the floor: its saving is 0, a's is the full cut.
 	mk := func(name string, req Resources) Pod {
 		return Pod{"ns", name, "Deployment/w", "n", []Container{ct("c", req, Resources{1, 10 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""}
 	}
