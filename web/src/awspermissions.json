@@ -1,0 +1,115 @@
+[
+  {
+    "group": "ec2-instances",
+    "label": "EC2 instances",
+    "actions": [
+      "ec2:DescribeInstances"
+    ],
+    "reason": "Find instances that sit idle."
+  },
+  {
+    "group": "ec2-volumes",
+    "label": "EBS volumes",
+    "actions": [
+      "ec2:DescribeVolumes"
+    ],
+    "reason": "Find volumes that nothing uses."
+  },
+  {
+    "group": "ec2-snapshots",
+    "label": "EBS snapshots",
+    "actions": [
+      "ec2:DescribeSnapshots"
+    ],
+    "reason": "Find old snapshots. Only your own are asked for."
+  },
+  {
+    "group": "ec2-addresses",
+    "label": "Elastic IPs",
+    "actions": [
+      "ec2:DescribeAddresses"
+    ],
+    "reason": "Find addresses that nothing uses."
+  },
+  {
+    "group": "ec2-nat-gateways",
+    "label": "NAT gateways",
+    "actions": [
+      "ec2:DescribeNatGateways"
+    ],
+    "reason": "Find gateways that carry no traffic."
+  },
+  {
+    "group": "ec2-images",
+    "label": "Machine images",
+    "actions": [
+      "ec2:DescribeImages"
+    ],
+    "reason": "Find images that nothing launches. Only your own are asked for."
+  },
+  {
+    "group": "rds",
+    "label": "RDS databases",
+    "actions": [
+      "rds:DescribeDBInstances"
+    ],
+    "reason": "Find databases that nothing connects to."
+  },
+  {
+    "group": "elbv2",
+    "label": "Load balancers",
+    "actions": [
+      "elasticloadbalancing:DescribeLoadBalancers",
+      "elasticloadbalancing:DescribeTargetGroups",
+      "elasticloadbalancing:DescribeTargetHealth"
+    ],
+    "reason": "Find load balancers with no healthy target."
+  },
+  {
+    "group": "cloudwatch",
+    "label": "CloudWatch metrics",
+    "actions": [
+      "cloudwatch:GetMetricData"
+    ],
+    "reason": "Measure use. IAM cannot limit this right to one resource: the agent asks only for AWS/EC2, AWS/EBS, AWS/RDS, AWS/NATGateway, AWS/ApplicationELB and AWS/NetworkELB, but the right itself is wider than that."
+  },
+  {
+    "group": "cost-optimization-hub",
+    "label": "Cost Optimization Hub",
+    "actions": [
+      "cost-optimization-hub:ListRecommendations",
+      "cost-optimization-hub:GetRecommendation"
+    ],
+    "reason": "Read the savings that AWS already found. You must turn the Hub on in your account."
+  },
+  {
+    "group": "compute-optimizer",
+    "label": "Compute Optimizer",
+    "actions": [
+      "compute-optimizer:GetEC2InstanceRecommendations",
+      "compute-optimizer:GetEBSVolumeRecommendations",
+      "compute-optimizer:GetRDSDatabaseRecommendations",
+      "compute-optimizer:GetRecommendationSummaries"
+    ],
+    "reason": "Read the right-sizing advice that AWS already made."
+  },
+  {
+    "group": "cost-explorer",
+    "label": "Cost Explorer",
+    "actions": [
+      "ce:GetCostAndUsage",
+      "ce:GetSavingsPlansPurchaseRecommendation"
+    ],
+    "optional": true,
+    "reason": "This is the bill of the whole account. AWS charges $0.01 per call, and the agent calls at most once a day. It sends only totals."
+  },
+  {
+    "group": "cost-anomalies",
+    "label": "Cost anomalies",
+    "actions": [
+      "ce:GetAnomalies"
+    ],
+    "optional": true,
+    "reason": "Read the cost anomalies that AWS already found. The agent calls at most 5 times a day, and AWS may charge up to $0.01 per call. You need an anomaly monitor in AWS Cost Anomaly Detection."
+  }
+]

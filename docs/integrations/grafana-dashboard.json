@@ -1,0 +1,70 @@
+{
+  "title": "Phrontis",
+  "uid": "phrontis-agent",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "1m",
+  "time": { "from": "now-24h", "to": "now" },
+  "templating": {
+    "list": [
+      { "name": "ds", "label": "Data source", "type": "datasource", "query": "prometheus" },
+      {
+        "name": "cluster", "label": "Cluster", "type": "query",
+        "datasource": { "type": "prometheus", "uid": "${ds}" },
+        "query": "label_values(phrontis_cluster_capacity_cores, cluster)",
+        "refresh": 2
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Capacity (cores)", "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "${ds}" },
+      "targets": [{ "expr": "phrontis_cluster_capacity_cores{cluster=\"$cluster\"}", "refId": "A" }]
+    },
+    {
+      "id": 2, "type": "stat", "title": "Requested (cores)", "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "${ds}" },
+      "targets": [{ "expr": "phrontis_cluster_requested_cores{cluster=\"$cluster\"}", "refId": "A" }]
+    },
+    {
+      "id": 3, "type": "stat", "title": "Idle (cores)", "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "${ds}" },
+      "targets": [{ "expr": "phrontis_cluster_idle_cores{cluster=\"$cluster\"}", "refId": "A" }]
+    },
+    {
+      "id": 4, "type": "stat", "title": "Recommended saving (cores)", "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "${ds}" },
+      "targets": [{ "expr": "sum(phrontis_recommendation_saving_cores{cluster=\"$cluster\"})", "refId": "A" }]
+    },
+    {
+      "id": 5, "type": "bargauge", "title": "Top namespaces by requested CPU (cores)", "gridPos": { "h": 9, "w": 12, "x": 0, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "${ds}" },
+      "options": { "orientation": "horizontal", "displayMode": "gradient" },
+      "targets": [{ "expr": "topk(10, phrontis_namespace_requested_cores{cluster=\"$cluster\"})", "legendFormat": "{{namespace}}", "instant": true, "refId": "A" }]
+    },
+    {
+      "id": 6, "type": "bargauge", "title": "Top namespaces by recommended saving (cores)", "gridPos": { "h": 9, "w": 12, "x": 12, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "${ds}" },
+      "options": { "orientation": "horizontal", "displayMode": "gradient" },
+      "targets": [{ "expr": "topk(10, phrontis_recommendation_saving_cores{cluster=\"$cluster\"})", "legendFormat": "{{namespace}}", "instant": true, "refId": "A" }]
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "Cluster cores: requested, idle, capacity", "gridPos": { "h": 8, "w": 12, "x": 0, "y": 13 },
+      "datasource": { "type": "prometheus", "uid": "${ds}" },
+      "targets": [
+        { "expr": "phrontis_cluster_requested_cores{cluster=\"$cluster\"}", "legendFormat": "requested", "refId": "A" },
+        { "expr": "phrontis_cluster_idle_cores{cluster=\"$cluster\"}", "legendFormat": "idle", "refId": "B" },
+        { "expr": "phrontis_cluster_capacity_cores{cluster=\"$cluster\"}", "legendFormat": "capacity", "refId": "C" }
+      ]
+    },
+    {
+      "id": 8, "type": "timeseries", "title": "Requested vs used CPU, top 5 namespaces", "gridPos": { "h": 8, "w": 12, "x": 12, "y": 13 },
+      "datasource": { "type": "prometheus", "uid": "${ds}" },
+      "targets": [
+        { "expr": "topk(5, phrontis_namespace_requested_cores{cluster=\"$cluster\"})", "legendFormat": "{{namespace}} requested", "refId": "A" },
+        { "expr": "phrontis_namespace_used_cores{cluster=\"$cluster\"} and on(namespace) topk(5, phrontis_namespace_requested_cores{cluster=\"$cluster\"})", "legendFormat": "{{namespace}} used", "refId": "B" }
+      ]
+    }
+  ]
+}

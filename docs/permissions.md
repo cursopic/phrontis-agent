@@ -7,9 +7,9 @@ This page is generated from the Helm chart by `phrontis permissions --md`. A tes
 
 | API group | Resources | Why |
 |---|---|---|
-| core | nodes, pods, persistentvolumes, services, limitranges | Node size and price, what each pod requests, volumes and load balancers, and the defaults a namespace sets. |
+| core | nodes, pods, persistentvolumes, services, limitranges, resourcequotas | Node size and price, what each pod requests, volumes and load balancers, the defaults a namespace sets, and the quotas that cap how much it may request. |
 | core | namespaces (only kube-system) | Only kube-system. Its UID names the cluster, so the API key can be checked against it. |
-| apps | replicasets, statefulsets, daemonsets | Find the workload that owns each pod, so cost is shown per workload. |
+| apps | deployments, replicasets, statefulsets, daemonsets | Find the workload that owns each pod, so cost is shown per workload. Of a Deployment only its labels and annotations are read, to tell whether Git manages it. |
 | policy | poddisruptionbudgets | Flag pods that cannot be evicted safely. |
 | autoscaling | horizontalpodautoscalers | Mark recommendations for workloads that an autoscaler already scales. |
 | batch | jobs | Find the workload that owns each job pod. |

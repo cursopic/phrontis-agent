@@ -1,0 +1,42 @@
+[
+  {
+    "group": "advisor",
+    "label": "Azure Advisor",
+    "actions": [
+      "Microsoft.Advisor/recommendations/read"
+    ],
+    "reason": "Read the cost advice that Azure already made. Advisor works out its savings at retail prices."
+  },
+  {
+    "group": "disks",
+    "label": "Managed disks",
+    "actions": [
+      "Microsoft.Compute/disks/read"
+    ],
+    "reason": "Find disks that no machine uses. Only the id, size, type and state are used."
+  },
+  {
+    "group": "public-ips",
+    "label": "Public IP addresses",
+    "actions": [
+      "Microsoft.Network/publicIPAddresses/read"
+    ],
+    "reason": "Find addresses that nothing uses. Only the id, type and state are used."
+  },
+  {
+    "group": "network-interfaces",
+    "label": "Network interfaces",
+    "actions": [
+      "Microsoft.Network/networkInterfaces/read"
+    ],
+    "reason": "Check that the agent can see network resources. Nothing from them is sent."
+  },
+  {
+    "group": "virtual-machines",
+    "label": "Virtual machines",
+    "actions": [
+      "Microsoft.Compute/virtualMachines/read"
+    ],
+    "reason": "Check that the agent can see machines. Nothing from them is sent: not tags, not names, not settings."
+  }
+]

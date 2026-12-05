@@ -33,6 +33,9 @@ type Tool struct {
 type Server struct {
 	Name, Version, Instructions string
 	Tools                       []Tool
+	// Footer, when set, is asked after every successful tools/call; a non-empty answer goes out as a second text block,
+	// always after the tool's own answer, never on an error.
+	Footer func(tool string) string
 }
 
 type request struct {
@@ -164,11 +167,22 @@ func (s *Server) dispatch(req request) (any, *rpcError) {
 			} else {
 				text = string(b)
 			}
-			return map[string]any{"resultType": "complete", "content": []map[string]any{{"type": "text", "text": text}}, "isError": isErr}, nil
+			content := []map[string]any{{"type": "text", "text": text}}
+			if f := s.footer(t.Name, isErr); f != "" {
+				content = append(content, map[string]any{"type": "text", "text": f})
+			}
+			return map[string]any{"resultType": "complete", "content": content, "isError": isErr}, nil
 		}
 		return nil, &rpcError{-32602, fmt.Sprintf("unknown tool: %q", p.Name), nil}
 	}
 	return nil, &rpcError{-32601, "method not found: " + req.Method, nil}
+}
+
+func (s *Server) footer(tool string, isErr bool) string {
+	if isErr || s.Footer == nil {
+		return ""
+	}
+	return s.Footer(tool)
 }
 
 func isSupported(v string) bool {

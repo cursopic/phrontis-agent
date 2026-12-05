@@ -1,0 +1,7365 @@
+{
+ "_source": "cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus, currencyCode=USD, fetched 2026-11-29; filtered to Compute CPU/RAM/GPU OnDemand+Preemptible SKUs of 4 regions",
+ "skus": [
+  {
+   "name": "services/6F81-5844-456A/skus/00D4-D26B-0176",
+   "skuId": "00D4-D26B-0176",
+   "description": "Spot Preemptible Micro Instance with burstable CPU running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "F1Micro",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 774000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/012A-5DBB-1352",
+   "skuId": "012A-5DBB-1352",
+   "description": "E2 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 24013380
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/0154-E73E-C160",
+   "skuId": "0154-E73E-C160",
+   "description": "C3 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 36382500
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/0214-F180-B535",
+   "skuId": "0214-F180-B535",
+   "description": "N4 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 32749500
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/0434-AD25-7163",
+   "skuId": "0434-AD25-7163",
+   "description": "Spot Preemptible N2D AMD Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 15290000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/0450-45CE-C078",
+   "skuId": "0450-45CE-C078",
+   "description": "N2D AMD Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 30278000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/04D9-CEFB-F0AA",
+   "skuId": "04D9-CEFB-F0AA",
+   "description": "Spot Preemptible N1 Predefined Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 19580000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/071C-145A-16E0",
+   "skuId": "071C-145A-16E0",
+   "description": "C3 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3938000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/0A3A-4D14-E11B",
+   "skuId": "0A3A-4D14-E11B",
+   "description": "N2D AMD Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4055000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/0DA7-1812-F2F5",
+   "skuId": "0DA7-1812-F2F5",
+   "description": "Small Instance with 1 VCPU running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "G1Small",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 28500000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/0FAA-E6E0-A064",
+   "skuId": "0FAA-E6E0-A064",
+   "description": "T2D AMD Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4055000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/10A0-7F67-697B",
+   "skuId": "10A0-7F67-697B",
+   "description": "Spot Preemptible N1 Predefined Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2625000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/10AA-7064-F09F",
+   "skuId": "10AA-7064-F09F",
+   "description": "G2 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3450105
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/116F-A071-C2FA",
+   "skuId": "116F-A071-C2FA",
+   "description": "A2 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 5458000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/15CC-4937-BA0A",
+   "skuId": "15CC-4937-BA0A",
+   "description": "Spot Preemptible N2D AMD Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2707000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/18D3-E0E1-C1A1",
+   "skuId": "18D3-E0E1-C1A1",
+   "description": "N2D AMD Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 35435000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/1A25-07A3-AB6D",
+   "skuId": "1A25-07A3-AB6D",
+   "description": "Nvidia Tesla T4 GPU attached to Spot Preemptible VMs running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 210000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/1B35-7EB3-EEE9",
+   "skuId": "1B35-7EB3-EEE9",
+   "description": "Spot Preemptible E2 Custom Instance Core running in Iowa",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 13740000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/1B70-14AC-8649",
+   "skuId": "1B70-14AC-8649",
+   "description": "Spot Preemptible A2 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 491000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/1C3C-9EBD-240F",
+   "skuId": "1C3C-9EBD-240F",
+   "description": "N4 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 31190000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/1C8B-EF6A-1FF4",
+   "skuId": "1C8B-EF6A-1FF4",
+   "description": "Nvidia Tesla T4 GPU attached to Spot Preemptible VMs running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 217100000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/1D5D-C070-F429",
+   "skuId": "1D5D-C070-F429",
+   "description": "Spot Preemptible Small Instance with 1 VCPU running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "G1Small",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2565000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/1E4E-3F25-DB1E",
+   "skuId": "1E4E-3F25-DB1E",
+   "description": "Spot Preemptible N4 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2488000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/1F58-9664-EE67",
+   "skuId": "1F58-9664-EE67",
+   "description": "Spot Preemptible N2D AMD Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 18150000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/2005-9A6D-1822",
+   "skuId": "2005-9A6D-1822",
+   "description": "Spot Preemptible N4 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 21920000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/201B-3CA3-8702",
+   "skuId": "201B-3CA3-8702",
+   "description": "Spot Preemptible G2 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 17670000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/21F8-F4C5-F869",
+   "skuId": "21F8-F4C5-F869",
+   "description": "Nvidia Tesla T4 GPU attached to Spot Preemptible VMs running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 144500000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/2390-DCAF-DA38",
+   "skuId": "2390-DCAF-DA38",
+   "description": "A2 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4237000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/25F2-B923-526C",
+   "skuId": "25F2-B923-526C",
+   "description": "Spot Preemptible C3 Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 16570000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/2856-91B1-406A",
+   "skuId": "2856-91B1-406A",
+   "description": "Spot Preemptible N2 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 18960000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/28A2-9207-5A67",
+   "skuId": "28A2-9207-5A67",
+   "description": "Spot Preemptible G2 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 15760000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/2922-40C5-B19F",
+   "skuId": "2922-40C5-B19F",
+   "description": "A2 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 31611000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/2E27-4F75-95CD",
+   "skuId": "2E27-4F75-95CD",
+   "description": "N1 Predefined Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 31611000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/2ECA-B17F-09E9",
+   "skuId": "2ECA-B17F-09E9",
+   "description": "Spot Preemptible Small Instance with 1 VCPU running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "G1Small",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2916000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/30F0-45DF-F789",
+   "skuId": "30F0-45DF-F789",
+   "description": "N4 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4177200
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/3178-715E-CFB6",
+   "skuId": "3178-715E-CFB6",
+   "description": "Spot Preemptible A2 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 18970000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/330A-BDFD-96A1",
+   "skuId": "330A-BDFD-96A1",
+   "description": "Spot Preemptible Micro Instance with burstable CPU running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "F1Micro",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2421000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/36D5-78B0-A4D9",
+   "skuId": "36D5-78B0-A4D9",
+   "description": "N4 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3540000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/3823-927A-E80E",
+   "skuId": "3823-927A-E80E",
+   "description": "Nvidia Tesla T4 GPU attached to Spot Preemptible VMs running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 210000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/3944-5A1E-3A80",
+   "skuId": "3944-5A1E-3A80",
+   "description": "C3 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4134900
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/39F4-0112-6F39",
+   "skuId": "39F4-0112-6F39",
+   "description": "N1 Predefined Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4661000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/3A30-24A2-2E3A",
+   "skuId": "3A30-24A2-2E3A",
+   "description": "Spot Preemptible E2 Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1724000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/41D8-1BCA-04D7",
+   "skuId": "41D8-1BCA-04D7",
+   "description": "E2 Custom Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 25193040
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/457C-B609-B4AA",
+   "skuId": "457C-B609-B4AA",
+   "description": "Spot Preemptible E2 Custom Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 13490000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/4732-3E02-8E2D",
+   "skuId": "4732-3E02-8E2D",
+   "description": "Spot Preemptible T2D AMD Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2122000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/4894-4C80-B7F3",
+   "skuId": "4894-4C80-B7F3",
+   "description": "Spot Preemptible A2 Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 802000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/48AB-89F5-9112",
+   "skuId": "48AB-89F5-9112",
+   "description": "Spot Preemptible T2D AMD Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2212000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/4A7F-C13E-5293",
+   "skuId": "4A7F-C13E-5293",
+   "description": "Spot Preemptible G2 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1846000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/4BCC-93EF-0358",
+   "skuId": "4BCC-93EF-0358",
+   "description": "Spot Preemptible E2 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2260000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/4C2C-FD67-AF5F",
+   "skuId": "4C2C-FD67-AF5F",
+   "description": "Spot Preemptible G2 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2070000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/4F6C-A177-846C",
+   "skuId": "4F6C-A177-846C",
+   "description": "Spot Preemptible C3 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 12280000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5038-EF2D-3652",
+   "skuId": "5038-EF2D-3652",
+   "description": "Nvidia L4 GPU attached to Spot Preemptible VMs running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 353100000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5204-BF31-7C76",
+   "skuId": "5204-BF31-7C76",
+   "description": "N4 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3717000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/53BB-FF1B-0C91",
+   "skuId": "53BB-FF1B-0C91",
+   "description": "N2 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 40730000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5451-0A15-0123",
+   "skuId": "5451-0A15-0123",
+   "description": "Spot Preemptible N1 Predefined Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2275000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5535-6D2D-4B50",
+   "skuId": "5535-6D2D-4B50",
+   "description": "N2D AMD Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3686000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5619-DD14-5F41",
+   "skuId": "5619-DD14-5F41",
+   "description": "Micro Instance with burstable CPU running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "F1Micro",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 8600000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/59A6-9C49-BDDB",
+   "skuId": "59A6-9C49-BDDB",
+   "description": "Spot Preemptible G2 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 14950000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5B01-D157-A097",
+   "skuId": "5B01-D157-A097",
+   "description": "N2 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4237000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5BD9-71BC-76F5",
+   "skuId": "5BD9-71BC-76F5",
+   "description": "T2D AMD Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4058000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5C8C-3C2D-B331",
+   "skuId": "5C8C-3C2D-B331",
+   "description": "N1 Predefined Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 5458000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5CE5-087B-6C3C",
+   "skuId": "5CE5-087B-6C3C",
+   "description": "Micro Instance with burstable CPU running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "F1Micro",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 7600000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5FAA-2D1B-B96D",
+   "skuId": "5FAA-2D1B-B96D",
+   "description": "Spot Preemptible E2 Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 12840000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/5FC8-B122-E95E",
+   "skuId": "5FC8-B122-E95E",
+   "description": "T2D AMD Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 30278000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/610C-22A1-AC4F",
+   "skuId": "610C-22A1-AC4F",
+   "description": "Spot Preemptible N1 Predefined Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2631000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/61C6-6F89-DCF4",
+   "skuId": "61C6-6F89-DCF4",
+   "description": "E2 Custom Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 22902170
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/6276-ABCE-E764",
+   "skuId": "6276-ABCE-E764",
+   "description": "Spot Preemptible N2 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2542000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/62A6-21EE-5C6A",
+   "skuId": "62A6-21EE-5C6A",
+   "description": "N1 Predefined Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 34802000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/6366-A06C-112A",
+   "skuId": "6366-A06C-112A",
+   "description": "C3 Instance Ram running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4336130
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/6462-90BF-DCBB",
+   "skuId": "6462-90BF-DCBB",
+   "description": "Spot Preemptible N2 Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 7810000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/65A3-16DB-D57A",
+   "skuId": "65A3-16DB-D57A",
+   "description": "Spot Preemptible A2 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2542000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/672F-A750-21FA",
+   "skuId": "672F-A750-21FA",
+   "description": "G2 Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 27514520
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/67E8-B538-5DA1",
+   "skuId": "67E8-B538-5DA1",
+   "description": "Nvidia L4 GPU attached to Spot Preemptible VMs running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 396000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/6828-A0F1-21CC",
+   "skuId": "6828-A0F1-21CC",
+   "description": "N4 Instance Ram running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3897894
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/6C71-E844-38BC",
+   "skuId": "6C71-E844-38BC",
+   "description": "N1 Predefined Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4237000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/6FAF-ADE7-FB07",
+   "skuId": "6FAF-ADE7-FB07",
+   "description": "Nvidia Tesla T4 GPU running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 350000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/7111-B06C-1D2F",
+   "skuId": "7111-B06C-1D2F",
+   "description": "Spot Preemptible N4 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 17770000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/7133-941A-A06A",
+   "skuId": "7133-941A-A06A",
+   "description": "A2 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 40730000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/718B-71AE-95DE",
+   "skuId": "718B-71AE-95DE",
+   "description": "Spot Preemptible N2 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 12260000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/7919-4540-EDB2",
+   "skuId": "7919-4540-EDB2",
+   "description": "N1 Predefined Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4664000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/79CA-B6A3-8BA7",
+   "skuId": "79CA-B6A3-8BA7",
+   "description": "N4 Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 34343310
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/7A8F-09E3-523C",
+   "skuId": "7A8F-09E3-523C",
+   "description": "Spot Preemptible E2 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1931000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/7BDC-D342-257A",
+   "skuId": "7BDC-D342-257A",
+   "description": "Small Instance with 1 VCPU running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "G1Small",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 32400000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/7D80-F9E4-6A44",
+   "skuId": "7D80-F9E4-6A44",
+   "description": "E2 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3766020
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/7E97-7A2F-35EB",
+   "skuId": "7E97-7A2F-35EB",
+   "description": "Spot Preemptible C3 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 21830000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/8054-75A6-85C3",
+   "skuId": "8054-75A6-85C3",
+   "description": "Small Instance with 1 VCPU running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "G1Small",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 28300000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/82AF-89FC-240D",
+   "skuId": "82AF-89FC-240D",
+   "description": "Small Instance with 1 VCPU running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "G1Small",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 25700000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/833D-F28B-BCD2",
+   "skuId": "833D-F28B-BCD2",
+   "description": "A2 Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 34773000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/8354-833D-68C6",
+   "skuId": "8354-833D-68C6",
+   "description": "C3 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 40887000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/848B-5B07-23B2",
+   "skuId": "848B-5B07-23B2",
+   "description": "Spot Preemptible Micro Instance with burstable CPU running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "F1Micro",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 756000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/8835-5C9D-BAEB",
+   "skuId": "8835-5C9D-BAEB",
+   "description": "Spot Preemptible G2 Instance Ram running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1929000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/88B8-C3ED-03F0",
+   "skuId": "88B8-C3ED-03F0",
+   "description": "Nvidia Tesla T4 GPU running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 350000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/896E-DB80-1131",
+   "skuId": "896E-DB80-1131",
+   "description": "A2 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 34802000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/8ABD-A492-8B5D",
+   "skuId": "8ABD-A492-8B5D",
+   "description": "Spot Preemptible N4 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 770000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/8BFF-12ED-8AD9",
+   "skuId": "8BFF-12ED-8AD9",
+   "description": "G2 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3076895
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/8C07-C10E-086F",
+   "skuId": "8C07-C10E-086F",
+   "description": "Nvidia L4 GPU attached to Spot Preemptible VMs running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 369100000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/8D7C-880F-D919",
+   "skuId": "8D7C-880F-D919",
+   "description": "Spot Preemptible C3 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2481000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/9188-48E6-B63D",
+   "skuId": "9188-48E6-B63D",
+   "description": "Spot Preemptible N1 Predefined Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 20830000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/91C1-5F17-3531",
+   "skuId": "91C1-5F17-3531",
+   "description": "Micro Instance with burstable CPU running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "F1Micro",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 9600000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/9201-F0D0-15DA",
+   "skuId": "9201-F0D0-15DA",
+   "description": "N2D AMD Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 30253000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/933C-9C81-5D7F",
+   "skuId": "933C-9C81-5D7F",
+   "description": "A2 Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4661000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/9431-52B1-2C4F",
+   "skuId": "9431-52B1-2C4F",
+   "description": "N1 Predefined Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 34773000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/9495-1F5E-995B",
+   "skuId": "9495-1F5E-995B",
+   "description": "E2 Custom Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 25214050
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/954C-E70D-82FA",
+   "skuId": "954C-E70D-82FA",
+   "description": "C3 Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 38153120
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/985B-2944-7653",
+   "skuId": "985B-2944-7653",
+   "description": "T2D AMD Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 30253000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/9932-86F9-C0C7",
+   "skuId": "9932-86F9-C0C7",
+   "description": "Spot Preemptible N1 Predefined Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 19640000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/9B1F-1E62-4061",
+   "skuId": "9B1F-1E62-4061",
+   "description": "Spot Preemptible E2 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1754000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/9BC7-1DE7-F789",
+   "skuId": "9BC7-1DE7-F789",
+   "description": "Spot Preemptible A2 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3670000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/9D8C-EC5C-9714",
+   "skuId": "9D8C-EC5C-9714",
+   "description": "Nvidia Tesla T4 GPU running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 410000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/9F61-45D7-D4FB",
+   "skuId": "9F61-45D7-D4FB",
+   "description": "N2 Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 34773000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/9FE0-8F60-A9F0",
+   "skuId": "9FE0-8F60-A9F0",
+   "description": "E2 Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 23993370
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A03E-E620-7389",
+   "skuId": "A03E-E620-7389",
+   "description": "N2D AMD Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 27502000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A109-54C1-7CB0",
+   "skuId": "A109-54C1-7CB0",
+   "description": "N2 Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4661000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A57E-8491-5C53",
+   "skuId": "A57E-8491-5C53",
+   "description": "N2D AMD Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4748000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A5A6-3EDC-7F3C",
+   "skuId": "A5A6-3EDC-7F3C",
+   "description": "N2 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 5458000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A5A6-F3B0-4706",
+   "skuId": "A5A6-F3B0-4706",
+   "description": "Spot Preemptible N2D AMD Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2433000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A78A-A063-7D5A",
+   "skuId": "A78A-A063-7D5A",
+   "description": "A2 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4664000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A88A-5A60-E821",
+   "skuId": "A88A-5A60-E821",
+   "description": "Nvidia L4 GPU running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 560040239
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/A9C0-BADB-1C34",
+   "skuId": "A9C0-BADB-1C34",
+   "description": "N1 Predefined Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 40730000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/AE7B-BBE9-38CB",
+   "skuId": "AE7B-BBE9-38CB",
+   "description": "Spot Preemptible T2D AMD Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 18150000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/AEC2-3D5C-61BF",
+   "skuId": "AEC2-3D5C-61BF",
+   "description": "Nvidia L4 GPU attached to Spot Preemptible VMs running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 335200000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/AF48-297E-CF43",
+   "skuId": "AF48-297E-CF43",
+   "description": "Nvidia L4 GPU running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 616660300
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/AFA5-CB36-99F6",
+   "skuId": "AFA5-CB36-99F6",
+   "description": "Spot Preemptible N2D AMD Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2048000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/AFF4-6DF9-A774",
+   "skuId": "AFF4-6DF9-A774",
+   "description": "G2 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 29449516
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/B168-A220-18EE",
+   "skuId": "B168-A220-18EE",
+   "description": "Spot Preemptible N2D AMD Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 13960000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/B260-618D-1521",
+   "skuId": "B260-618D-1521",
+   "description": "T2D AMD Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 35435000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/B3C3-FF6A-7D9F",
+   "skuId": "B3C3-FF6A-7D9F",
+   "description": "Spot Preemptible G2 Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 16460000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/B46B-6090-FA88",
+   "skuId": "B46B-6090-FA88",
+   "description": "N2 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 34802000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/B5CD-75E5-0CC1",
+   "skuId": "B5CD-75E5-0CC1",
+   "description": "Spot Preemptible N1 Predefined Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2791000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/B682-EE21-D0D1",
+   "skuId": "B682-EE21-D0D1",
+   "description": "Spot Preemptible T2D AMD Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2433000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/BB77-5FDA-69D9",
+   "skuId": "BB77-5FDA-69D9",
+   "description": "N2 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 31611000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/BB89-ECA3-75E8",
+   "skuId": "BB89-ECA3-75E8",
+   "description": "Spot Preemptible N2D AMD Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1870000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/BC52-7119-9A5B",
+   "skuId": "BC52-7119-9A5B",
+   "description": "Spot Preemptible E2 Custom Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 17700000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/BF80-650A-78E6",
+   "skuId": "BF80-650A-78E6",
+   "description": "Spot Preemptible G2 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1751000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/C028-9A09-3A71",
+   "skuId": "C028-9A09-3A71",
+   "description": "C3 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4646840
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/C074-F5DE-C6CD",
+   "skuId": "C074-F5DE-C6CD",
+   "description": "Spot Preemptible N4 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2018000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/C451-C9AA-50C4",
+   "skuId": "C451-C9AA-50C4",
+   "description": "Spot Preemptible Small Instance with 1 VCPU running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "G1Small",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2557000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/C702-28A4-2E92",
+   "skuId": "C702-28A4-2E92",
+   "description": "Spot Preemptible N2 Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1043000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/C8A2-2E6D-562E",
+   "skuId": "C8A2-2E6D-562E",
+   "description": "Spot Preemptible T2D AMD Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 15850000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/C921-088E-792A",
+   "skuId": "C921-088E-792A",
+   "description": "E2 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 28103700
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/CB1A-E671-2608",
+   "skuId": "CB1A-E671-2608",
+   "description": "G2 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 26263860
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/CC57-5EDD-C4D5",
+   "skuId": "CC57-5EDD-C4D5",
+   "description": "Spot Preemptible T2D AMD Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 18170000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/CCBA-18CB-8782",
+   "skuId": "CCBA-18CB-8782",
+   "description": "Spot Preemptible N4 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 6790000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/CD45-8525-5FD0",
+   "skuId": "CD45-8525-5FD0",
+   "description": "Spot Preemptible N4 Instance Core running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4460000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/CF4E-A0C7-E3BF",
+   "skuId": "CF4E-A0C7-E3BF",
+   "description": "E2 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 21811590
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/CFA2-8CBE-B7E7",
+   "skuId": "CFA2-8CBE-B7E7",
+   "description": "Spot Preemptible Small Instance with 1 VCPU running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "G1Small",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2313000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D04B-B3CA-49CB",
+   "skuId": "D04B-B3CA-49CB",
+   "description": "Spot Preemptible Micro Instance with burstable CPU running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "F1Micro",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 684000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D18E-3563-415F",
+   "skuId": "D18E-3563-415F",
+   "description": "G2 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 24988212
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D340-4B39-9388",
+   "skuId": "D340-4B39-9388",
+   "description": "Spot Preemptible N2 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2571000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D390-CCDD-2811",
+   "skuId": "D390-CCDD-2811",
+   "description": "Spot Preemptible N4 Instance Ram running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 505000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D484-E83B-5FD6",
+   "skuId": "D484-E83B-5FD6",
+   "description": "N2D AMD Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4058000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D498-1ECA-87C1",
+   "skuId": "D498-1ECA-87C1",
+   "description": "Spot Preemptible N1 Predefined Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "N1Standard",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 16980000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D4FD-4F7D-737D",
+   "skuId": "D4FD-4F7D-737D",
+   "description": "Spot Preemptible E2 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 16860000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D505-4AC1-C356",
+   "skuId": "D505-4AC1-C356",
+   "description": "Spot Preemptible A2 Instance Core running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 5970000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D55E-4C77-A49B",
+   "skuId": "D55E-4C77-A49B",
+   "description": "Spot Preemptible E2 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 14410000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D847-3FF3-B717",
+   "skuId": "D847-3FF3-B717",
+   "description": "Spot Preemptible A2 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2267000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D88C-A234-ED08",
+   "skuId": "D88C-A234-ED08",
+   "description": "Spot Preemptible C3 Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1695000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D8F8-12AA-CE07",
+   "skuId": "D8F8-12AA-CE07",
+   "description": "Nvidia L4 GPU running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 660027786
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/D9EA-4FF0-E394",
+   "skuId": "D9EA-4FF0-E394",
+   "description": "E2 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3218160
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E075-1B11-D9CC",
+   "skuId": "E075-1B11-D9CC",
+   "description": "E2 Custom Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 29508880
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E3F0-571B-0753",
+   "skuId": "E3F0-571B-0753",
+   "description": "Nvidia Tesla T4 GPU running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 350000000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E4AE-E326-889C",
+   "skuId": "E4AE-E326-889C",
+   "description": "C3 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 34650000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E540-EA28-2318",
+   "skuId": "E540-EA28-2318",
+   "description": "Spot Preemptible A2 Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 16930000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E58E-BBDF-1B8A",
+   "skuId": "E58E-BBDF-1B8A",
+   "description": "Spot Preemptible N2D AMD Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 20190000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E639-283C-5F35",
+   "skuId": "E639-283C-5F35",
+   "description": "T2D AMD Instance Ram running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4748000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E7FF-A0FB-FA82",
+   "skuId": "E7FF-A0FB-FA82",
+   "description": "Spot Preemptible T2D AMD Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 16500000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E81A-5242-C907",
+   "skuId": "E81A-5242-C907",
+   "description": "Spot Preemptible C3 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 14920000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E823-4290-3A39",
+   "skuId": "E823-4290-3A39",
+   "description": "Spot Preemptible N2 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 19190000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E894-F9B8-3B41",
+   "skuId": "E894-F9B8-3B41",
+   "description": "N4 Instance Core running in Frankfurt",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west3"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 36804200
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/E975-984D-BEFA",
+   "skuId": "E975-984D-BEFA",
+   "description": "Nvidia L4 GPU running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "GPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 588630286
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/EBA2-EC70-D742",
+   "skuId": "EBA2-EC70-D742",
+   "description": "Spot Preemptible C3 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1394000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/EF63-3F97-6406",
+   "skuId": "EF63-3F97-6406",
+   "description": "Spot Preemptible E2 Custom Instance Core running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 15130000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/EFCB-2D7A-52B6",
+   "skuId": "EFCB-2D7A-52B6",
+   "description": "N2 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 4664000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/EFE6-E23C-19CB",
+   "skuId": "EFE6-E23C-19CB",
+   "description": "T2D AMD Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 27502000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/F0A4-E3D3-33BD",
+   "skuId": "F0A4-E3D3-33BD",
+   "description": "G2 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2927448
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/F179-E1EA-D97A",
+   "skuId": "F179-E1EA-D97A",
+   "description": "Spot Preemptible E2 Instance Core running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "CPU",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 13090000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/F1DF-3CB6-78E8",
+   "skuId": "F1DF-3CB6-78E8",
+   "description": "Spot Preemptible N2 Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1643000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/F268-6CE7-AC16",
+   "skuId": "F268-6CE7-AC16",
+   "description": "E2 Instance Ram running in EMEA",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3216090
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/F412-9959-3D98",
+   "skuId": "F412-9959-3D98",
+   "description": "Micro Instance with burstable CPU running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "F1Micro",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 8400000
+        }
+       }
+      ],
+      "usageUnitDescription": "hour",
+      "baseUnit": "s",
+      "baseUnitDescription": "second",
+      "baseUnitConversionFactor": 3600
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/F449-33EC-A5EF",
+   "skuId": "F449-33EC-A5EF",
+   "description": "E2 Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2923530
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/F584-C257-B7DC",
+   "skuId": "F584-C257-B7DC",
+   "description": "Spot Preemptible C3 Instance Ram running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 1885000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/FB05-036A-8982",
+   "skuId": "FB05-036A-8982",
+   "description": "T2D AMD Instance Ram running in Americas",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "us-central1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3686000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/FEC4-A81E-B154",
+   "skuId": "FEC4-A81E-B154",
+   "description": "Spot Preemptible T2D AMD Instance Ram running in Netherlands",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "Preemptible"
+   },
+   "serviceRegions": [
+    "europe-west4"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 2435000
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  },
+  {
+   "name": "services/6F81-5844-456A/skus/FFD6-3A1B-6DD8",
+   "skuId": "FFD6-3A1B-6DD8",
+   "description": "G2 Instance Ram running in Belgium",
+   "category": {
+    "serviceDisplayName": "Compute Engine",
+    "resourceFamily": "Compute",
+    "resourceGroup": "RAM",
+    "usageType": "OnDemand"
+   },
+   "serviceRegions": [
+    "europe-west1"
+   ],
+   "pricingInfo": [
+    {
+     "summary": "",
+     "pricingExpression": {
+      "usageUnit": "GiBy.h",
+      "displayQuantity": 1,
+      "tieredRates": [
+       {
+        "startUsageAmount": 0,
+        "unitPrice": {
+         "currencyCode": "USD",
+         "units": "0",
+         "nanos": 3223414
+        }
+       }
+      ],
+      "usageUnitDescription": "gibibyte hour",
+      "baseUnit": "By.s",
+      "baseUnitDescription": "byte second",
+      "baseUnitConversionFactor": 3865470566400
+     },
+     "currencyConversionRate": 1,
+     "effectiveTime": "2026-11-29T08:00:00Z"
+    }
+   ],
+   "serviceProviderName": "Google"
+  }
+ ]
+}

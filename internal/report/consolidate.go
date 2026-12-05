@@ -43,6 +43,14 @@ func BuildConsolidation(nodes []Node, pods []Pod, pdbs []PDB) *Consolidation {
 	return c
 }
 
+func podGPU(p Pod) int64 {
+	var g int64
+	for _, c := range p.Containers {
+		g += c.GPU
+	}
+	return g
+}
+
 func podRequest(p Pod) Resources {
 	var r Resources
 	for _, c := range p.Containers {
@@ -83,6 +91,7 @@ func Consolidate(nodes []Node, pods []Pod, _ []PDB) []NodeVerdict {
 	type state struct {
 		Node
 		used    Resources
+		gpu     int64 // GPU units requested by pods here
 		pods    []Pod
 		emptied bool
 		took    string // the first node whose pods came here
@@ -95,6 +104,7 @@ func Consolidate(nodes []Node, pods []Pod, _ []PDB) []NodeVerdict {
 		r := podRequest(p)
 		s.used.MilliCPU += r.MilliCPU
 		s.used.MemBytes += r.MemBytes
+		s.gpu += podGPU(p)
 		s.pods = append(s.pods, p)
 	}
 	for _, p := range pods {
@@ -141,21 +151,32 @@ func Consolidate(nodes []Node, pods []Pod, _ []PDB) []NodeVerdict {
 				return cmp.Or(cmp.Compare(br.MilliCPU, ar.MilliCPU), cmp.Compare(br.MemBytes, ar.MemBytes), cmp.Compare(a.Name, b.Name))
 			})
 			free := map[string]Resources{}
+			freeGPU := map[string]int64{}
 			for _, n := range nodes {
 				if o := st[n.Name]; o != s && !o.emptied && !o.Unschedulable && o.Capacity.MilliCPU > 0 && o.Capacity.MemBytes > 0 {
 					free[n.Name] = Resources{o.Capacity.MilliCPU - o.used.MilliCPU, o.Capacity.MemBytes - o.used.MemBytes}
+					freeGPU[n.Name] = o.GPU - o.gpu
 				}
 			}
 			placed := map[string][]Pod{}
 		pods:
 			for _, p := range move {
-				r := podRequest(p)
+				r, g := podRequest(p), podGPU(p)
+				gpuFree := false          // some target has the GPUs free, whatever its CPU and memory
 				for _, n := range nodes { // first fit, in node order
-					if f, ok := free[n.Name]; ok && f.MilliCPU >= r.MilliCPU && f.MemBytes >= r.MemBytes {
+					if f, ok := free[n.Name]; ok && f.MilliCPU >= r.MilliCPU && f.MemBytes >= r.MemBytes && (g == 0 || freeGPU[n.Name] >= g) {
 						free[n.Name] = Resources{f.MilliCPU - r.MilliCPU, f.MemBytes - r.MemBytes}
+						freeGPU[n.Name] -= g
 						placed[n.Name] = append(placed[n.Name], p)
 						continue pods
 					}
+				}
+				for _, fg := range freeGPU {
+					gpuFree = gpuFree || fg >= g
+				}
+				if g > 0 && !gpuFree {
+					v.Reason = fmt.Sprintf("pod %s needs a GPU no other node has free", p.Name)
+					break
 				}
 				v.Reason = fmt.Sprintf("pod %s does not fit on the other nodes", p.Name)
 				break

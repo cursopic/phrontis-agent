@@ -65,6 +65,18 @@ func TestGeneratedFilesAreCurrent(t *testing.T) {
 	if got, err := os.ReadFile("../../docs/permissions.md"); err != nil || string(got) != b.String() {
 		t.Error("docs/permissions.md is stale: run `go run ./cmd/phrontis permissions --md > docs/permissions.md`")
 	}
+	if got, err := os.ReadFile("../../web/src/awspermissions.json"); err != nil || string(got) != string(AWSJSON()) {
+		t.Error("web/src/awspermissions.json is stale: run `go run ./cmd/phrontis permissions --aws-json > web/src/awspermissions.json`")
+	}
+	if got, err := os.ReadFile("../../web/src/azurepermissions.json"); err != nil || string(got) != string(AzureJSON()) {
+		t.Error("web/src/azurepermissions.json is stale: run `go run ./cmd/phrontis permissions --azure-json > web/src/azurepermissions.json`")
+	}
+	if got, err := os.ReadFile("../../web/src/gcppermissions.json"); err != nil || string(got) != string(GCPJSON()) {
+		t.Error("web/src/gcppermissions.json is stale: run `go run ./cmd/phrontis permissions --gcp-json > web/src/gcppermissions.json`")
+	}
+	if got, err := os.ReadFile("../../web/src/ocipermissions.json"); err != nil || string(got) != string(OCIJSON()) {
+		t.Error("web/src/ocipermissions.json is stale: run `go run ./cmd/phrontis permissions --oci-json > web/src/ocipermissions.json`")
+	}
 	if got, err := os.ReadFile("../../web/src/permissions.json"); err != nil || string(got) != string(JSON()) {
 		t.Error("web/src/permissions.json is stale: run `go run ./cmd/phrontis permissions --json > web/src/permissions.json`")
 	}

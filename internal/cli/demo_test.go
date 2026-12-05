@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"flag"
+	"fmt"
 	"io"
 	"math"
 	"net/http"
@@ -19,6 +20,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	"github.com/cursopic/phrontis/internal/pricing"
 	"github.com/cursopic/phrontis/internal/report"
+	"k8s.io/apimachinery/pkg/api/resource"
 )
 
 var update = flag.Bool("update", false, "rewrite web/public/report.json from the demo snapshot")
@@ -33,10 +35,16 @@ func demoSnapshot() snapshot {
 	names := []string{"node-a", "node-b", "node-c", "node-d", "node-e", "node-f"}
 	var nodes []report.Node
 	keys := map[string]pricing.Key{}
+	modes := map[string]map[string]string{ // spec 035: a mixed cluster; gpu-a has no mode label and reads "not determined"
+		"node-a": {"karpenter.sh/nodepool": "default"}, "node-b": {"karpenter.sh/nodepool": "default"}, "node-c": {"karpenter.sh/nodepool": "default"},
+		"node-d": {"eks.amazonaws.com/nodegroup": "system"}, "node-e": {"eks.amazonaws.com/nodegroup": "system"},
+		"node-f": {"eks.amazonaws.com/compute-type": "auto", "karpenter.sh/nodepool": "general-purpose"}}
 	for _, n := range names {
-		nodes = append(nodes, report.Node{Name: n, Capacity: m5})
+		nodes = append(nodes, report.Node{Name: n, Capacity: m5, Labels: modes[n]})
 		keys[n] = pricing.Key{Provider: "aws", Region: "eu-central-1", Type: "m5.large"}
 	}
+	// spec 044: a made-up GPU node with no cloud key, so it is priced flat and its GPU price is marked estimate.
+	nodes = append(nodes, report.Node{Name: "gpu-a", Capacity: report.Resources{MilliCPU: 8000, MemBytes: 32 * gi}, GPU: 4})
 	res := func(milli, mem int64) report.Resources { return report.Resources{MilliCPU: milli, MemBytes: mem} }
 	type c = report.Container
 	pod := func(ns, name, wl, node string, cs ...c) report.Pod {
@@ -64,6 +72,9 @@ func demoSnapshot() snapshot {
 		{Namespace: "kube-system", Name: "etcd-node-a", Workload: "Pod/etcd-node-a", Node: "node-a", Static: true,
 			Containers: []c{{Name: "etcd", Request: res(100, 100*mi), Usage: res(30, 80*mi), HasUsage: true}}},
 	}
+	pods = append(pods,
+		pod("ml", "trainer-0", "StatefulSet/trainer", "gpu-a", c{Name: "train", Request: res(200, 512*mi), Usage: res(170, 420*mi), HasUsage: true, GPU: 2}),
+		pod("ml", "embed-7c5d", "Deployment/embed", "gpu-a", c{Name: "embed", Request: res(100, 256*mi), Usage: res(85, 210*mi), HasUsage: true, GPU: 1}))
 	for _, n := range names {
 		pods = append(pods, pod("kube-system", "kube-proxy-"+n, "DaemonSet/kube-proxy", n, c{Name: "kube-proxy", Request: res(100, 64*mi), Usage: res(5, 30*mi), HasUsage: true}))
 	}
@@ -71,6 +82,8 @@ func demoSnapshot() snapshot {
 		switch pods[i].Name {
 		case "nightly-etl-29170":
 			pods[i].EmptyDir = true
+		case "kafka-connect-0":
+			pods[i].GitOps = "flux" // S95
 		case "grafana-84b7":
 			pods[i].NoEvict = true
 		}
@@ -93,7 +106,7 @@ func demoSnapshot() snapshot {
 		}
 	}
 	vol := func(name, ns, claim string, gib int64, typ string) report.Volume {
-		return report.Volume{Name: name, Namespace: ns, Claim: claim, Bytes: gib * gi, Type: typ, Class: "gp3"}
+		return report.Volume{Name: name, Namespace: ns, Claim: claim, Bytes: gib * gi, Type: typ, Class: typ}
 	}
 	old := func(v report.Volume, y int, m time.Month, d int) report.Volume {
 		v.Created = time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
@@ -102,16 +115,29 @@ func demoSnapshot() snapshot {
 	vols := []report.Volume{
 		vol("pv-ledger", "payments", "data-ledger-db-0", 200, "gp3"),
 		vol("pv-kafka", "data", "kafka-connect-offsets", 400, "gp3"),
-		vol("pv-etl", "data", "etl-scratch", 200, "gp3"),
+		vol("pv-etl", "data", "etl-scratch", 200, "gp2"),
 		vol("pv-prom", "monitoring", "data-prometheus-0", 100, "gp3"),
-		vol("pv-uploads", "checkout", "uploads", 50, "gp3"),
+		vol("pv-uploads", "checkout", "uploads", 50, "gp2"),
 		old(vol("pv-old-1", "", "", 200, "gp3"), 2026, 9, 3), // Released: billed, used by nobody
 		old(vol("pv-old-2", "", "", 100, "gp3"), 2026, 10, 21),
 	}
-	lbs := []report.LoadBalancer{{Name: "web", Namespace: "checkout", Kind: "classic"}, {Name: "api", Namespace: "checkout", Kind: "nlb"}, {Name: "grafana", Namespace: "monitoring", Kind: "unknown"}}
+	lbs := []report.LoadBalancer{{Name: "web", Namespace: "checkout", Kind: "classic"}, {Name: "api", Namespace: "checkout", Kind: "nlb"}, {Name: "grafana", Namespace: "monitoring", Kind: "unknown"}, {Name: "legacy-api", Namespace: "checkout", Kind: "classic", HasSelector: true}, {Name: "beta-gateway", Namespace: "data", Kind: "nlb", HasSelector: true}}
 	pdbs := []report.PDB{{Namespace: "checkout", Name: "api", Workloads: []string{"Deployment/api"}}, {Namespace: "checkout", Name: "web", Workloads: []string{"Deployment/web"}},
 		{Namespace: "kube-system", Name: "coredns", Workloads: []string{"Deployment/coredns"}, Strict: true}} // worker has two pods but no PDB: it stays on-demand
-	return snapshot{kctx: "sample", nodes: nodes, pods: pods, keys: keys, volumes: vols, lbs: lbs, samples: 1, pdbs: pdbs}
+	return snapshot{kctx: "sample", nodes: nodes, pods: pods, keys: keys, volumes: vols, lbs: lbs, samples: 1, pdbs: pdbs,
+		hpas:  []report.HPA{{Namespace: "checkout", Name: "web", Target: "Deployment/web", Resources: []string{"cpu"}, MinReplicas: 1, Replicas: 2, MaxReplicas: 2}}, // spec 050: an HPA at its maximum
+		leaks: []report.Leaked{{Namespace: "monitoring", Workload: "StatefulSet/prometheus", Container: "prometheus", Days: 4, Pct: 45}},                             // and a suspected leak
+		quotas: []report.Quota{ // spec 056: payments is used up (worker is blocked), data has 512Mi of memory left (nightly-etl is capped)
+			{Namespace: "payments", Name: "compute", Hard: demoQty("requests.cpu", "8", "requests.memory", "16Gi"), Used: demoQty("requests.cpu", "8", "requests.memory", "16Gi")},
+			{Namespace: "data", Name: "mem-quota", Hard: demoQty("requests.memory", "16Gi"), Used: demoQty("requests.memory", "15872Mi")}}}
+}
+
+func demoQty(kv ...string) map[string]resource.Quantity {
+	m := map[string]resource.Quantity{}
+	for i := 0; i < len(kv); i += 2 {
+		m[kv[i]] = resource.MustParse(kv[i+1])
+	}
+	return m
 }
 
 // demoSpot is a made-up spot price for the made-up demo cluster: a flat 0.04 per hour for any type.
@@ -128,10 +154,20 @@ func TestDemoReport(t *testing.T) {
 		"/offers/v1.0/aws/AmazonEC2/current/eu-central-1/index.csv": "../../internal/pricing/testdata/aws-eu-central-1.csv",
 		"/offers/v1.0/aws/AWSELB/current/eu-central-1/index.csv":    "../../internal/pricing/testdata/aws-elb-eu-central-1.csv",
 	}
+	// m5.large per EU region for the cheaper-region row (S100): Frankfurt is the fixture's list price; the others are made up,
+	// Stockholm 31% below it, so the demo shows one row. They are not AWS quotes.
+	demoRegionPrice := map[string]string{"EU (Frankfurt)": "0.1150000000", "EU (Stockholm)": "0.0790000000", "EU (Ireland)": "0.1070000000", "EU (Paris)": "0.1120000000", "EU (Milan)": "0.1140000000", "EU (Spain)": "0.1080000000"}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if f, ok := files[r.URL.Path]; ok {
 			http.ServeFile(w, r, f)
 			return
+		}
+		if loc, ok := strings.CutPrefix(r.URL.Path, "/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/"); ok {
+			loc = strings.TrimSuffix(loc, "/Linux/index.json")
+			if p, ok := demoRegionPrice[loc]; ok {
+				fmt.Fprintf(w, `{"manifest":{"source":"ec2-ondemand-without-sec-sel","currencyCode":"USD"},"regions":{%q:{"x":{"price":%q,"Instance Type":"m5.large","Operating System":"Linux","Pre Installed S/W":"NA","License Model":"No License required"}}}}`, loc, p)
+				return
+			}
 		}
 		http.NotFound(w, r)
 	}))
@@ -140,9 +176,12 @@ func TestDemoReport(t *testing.T) {
 	var warn strings.Builder
 	flat := report.Prices{CPUHour: 0.03, GiBHour: 0.004}
 	at := time.Date(2026, 11, 14, 12, 0, 0, 0, time.UTC)
-	e := assemble(context.Background(), demoSnapshot(), flat, &pricing.Client{AWSBase: srv.URL, Spot: demoSpot{}, Now: func() time.Time { return at }}, &warn, at)
+	e := assemble(context.Background(), demoSnapshot(), flat, &pricing.Client{AWSBase: srv.URL, AWSFeedBase: srv.URL, Spot: demoSpot{}, Now: func() time.Time { return at }}, &warn, at)
 	if warn.Len() > 0 || e.NodePool == nil || e.NodePool.Unplaced > 0 || e.Storage.Total.Unpriced > 0 {
 		t.Fatalf("demo must be fully priced: warnings %q, node pool %v, unpriced volumes %d", warn.String(), e.NodePool, e.Storage.Total.Unpriced)
+	}
+	if len(e.CheaperRegion) != 1 || e.CheaperRegion[0].To != "eu-north-1" || e.CheaperRegion[0].Nodes != 6 {
+		t.Fatalf("demo must show one cheaper-region row: %+v", e.CheaperRegion)
 	}
 	if e.Spot != nil {
 		e.Spot.Note = "made-up demo spot price, not an AWS quote" // the demo must never read as a real AWS lookup

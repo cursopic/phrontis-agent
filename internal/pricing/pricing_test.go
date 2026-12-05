@@ -35,8 +35,9 @@ func TestParseAWS(t *testing.T) {
 	if len(got) != 2 || got["m5.large"] != 0.115 || got["t3.medium"] != 0.048 {
 		t.Fatalf("got %v", got)
 	}
-	// gp3 in GB-Mo, io2 in GB-month; the Local Zone, Reserved and IOPS-Mo rows are ignored.
-	if len(ebs) != 2 || ebs["gp3"] != 0.0952 || ebs["io2"] != 0.149 {
+	// gp2 and gp3 in GB-Mo, io2 in GB-month (gp2 0.119 as in the public file of 2026-11-28); the Local Zone, Reserved and IOPS-Mo rows are ignored.
+	// The S91 snapshot and NAT-hour rows ride along (Outposts, archive, regional NAT and per-GB NAT rows do not).
+	if len(ebs) != 5 || ebs[ebsSnapshotKey] != 0.054 || ebs[ebsNATKey] != 0.052 || ebs["gp2"] != 0.119 || ebs["gp3"] != 0.0952 || ebs["io2"] != 0.149 {
 		t.Fatalf("ebs = %v", ebs)
 	}
 	if specs["m5.large"] != (spec{2, 8, false}) || specs["t3.medium"] != (spec{2, 4, false}) || len(specs) != 2 {
@@ -182,9 +183,6 @@ func TestAzureClient(t *testing.T) {
 	if p, src, err := c.Hourly(ctx, k); err != nil || p != 0.021252 || src != "azure spot" {
 		t.Fatalf("spot = %v %q %v", p, src, err)
 	}
-	if _, _, err := c.Hourly(ctx, Key{"gcp", "europe-west1", "e2-medium", false}); err == nil || !strings.Contains(err.Error(), "API key") {
-		t.Errorf("gcp must say it is not built: %v", err)
-	}
 }
 
 func TestAzurePaging(t *testing.T) {
@@ -253,8 +251,8 @@ func TestParseELB(t *testing.T) {
 	}
 	defer f.Close()
 	got, err := parseELB(f)
-	// Application, Gateway, Outposts and LCU-Hrs rows are ignored.
-	if err != nil || len(got) != 2 || got["classic"] != 0.03 || got["nlb"] != 0.027 {
+	// Gateway, Outposts, trust-store and LCU-Hrs rows are ignored; the plain Application row is the ALB hour (S91).
+	if err != nil || len(got) != 3 || got["classic"] != 0.03 || got["nlb"] != 0.027 || got["alb"] != 0.027 {
 		t.Fatalf("got %v %v", got, err)
 	}
 	if _, err := parseELB(strings.NewReader("\"x\"\n")); err == nil {

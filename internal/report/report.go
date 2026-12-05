@@ -4,10 +4,8 @@ package report
 
 import (
 	"cmp"
-	"maps"
 	"math"
 	"slices"
-	"strings"
 	"time"
 )
 
@@ -73,11 +71,23 @@ type Node struct {
 	Prices   Prices // zero: use the fallback passed to Build
 
 	Unschedulable bool // cordoned: takes no new pods
+
+	// The node's labels that tell who manages it (NodeModeLabels, spec 035); absent from older agents and on nodes without them.
+	Labels map[string]string `json:",omitempty"`
+
+	// GPU units the node declares (nvidia.com/gpu, amd.com/gpu, nvidia.com/mig-* summed; no fractions guessed); absent from older agents (spec 044).
+	GPU int64 `json:",omitempty"`
+	// Family: per-unit CPU and memory rates for a GPU node, set at report time (cli.deriveFamily: the median of the cluster's
+	// priced non-GPU nodes of the same cloud and region). nil: none known, the whole price is on the GPUs. Not part of a sample.
+	Family *Prices `json:"-"`
+	// FamilyDerived: Family is borrowed from other nodes, not the node's own, so its GPU price is always an estimate.
+	FamilyDerived bool `json:"-"`
 }
 
 type Container struct {
 	Name              string
 	Request, Limit    Resources // a zero Limit field means no limit
+	GPU               int64     `json:",omitempty"` // GPU units requested (see Node.GPU); absent from older agents
 	Usage             Resources // highest sample seen (Window: p95 CPU, peak memory)
 	HasUsage          bool      // false when metrics-server had no sample for it
 	OOMKilled         bool      // its last restart was an OOM kill
@@ -111,6 +121,7 @@ type Pod struct {
 	Labels                          map[string]string `json:",omitempty"` // pod labels without per-revision ones (KeepLabels), for cost by label (S30)
 	EmptyDir                        bool              `json:",omitempty"` // mounts an emptyDir volume (S26)
 	SafeEvict                       bool              `json:",omitempty"` // annotated safe-to-evict: "true", which lifts the local-storage block (S26)
+	GitOps                          string            `json:",omitempty"` // "argocd" or "flux" when that tool owns the workload (GitOpsOf, S95); absent from older agents
 }
 
 // Line is one row of cost; Workload is empty on namespace rows.
@@ -124,6 +135,10 @@ type Line struct {
 	// Its part of the nodes' idle cost (S51); set only by ShareIdle.
 	IdleShare float64 `json:",omitempty"`
 	idle      float64
+	// GPUs requested by its pods and what they cost per month (already in Monthly); GPUEstimate: a node's GPU price is an estimate (spec 044).
+	GPUs        int64   `json:",omitempty"`
+	GPUMonthly  float64 `json:",omitempty"`
+	GPUEstimate bool    `json:",omitempty"`
 }
 
 type podUse struct {
@@ -150,13 +165,22 @@ type Rec struct {
 	Sidecar     bool    `json:",omitempty"` // a native sidecar: the webhook does not apply its size, the patch does (spec 031)
 	Injected    bool    `json:",omitempty"` // a sidecar that is not in the owner's pod template: no patch and no PR
 	// LimitRange: the namespace's LimitRange rejects the recommended size (see MarkLimitRanges).
-	LimitRange bool `json:",omitempty"`
+	LimitRange bool   `json:",omitempty"`
+	MemGrowing bool   `json:",omitempty"` // memory is leaking (spec 039); only the explanation changes
+	GitOps     string `json:",omitempty"` // "argocd" or "flux": the workload is managed in Git, a kubectl patch would be reverted (S95)
+	// ResourceQuota (spec 056): QuotaNote says the namespace's quota capped Recommended (or could not be checked);
+	// QuotaBlocked: no room, the increase is taken off (see MarkQuotas).
+	QuotaNote    string `json:",omitempty"`
+	QuotaBlocked bool   `json:",omitempty"`
 }
 
 type Report struct {
-	Nodes                 int
-	Capacity              Resources
-	Monthly, IdleMonthly  float64
+	Nodes                int
+	Capacity             Resources
+	Monthly, IdleMonthly float64
+	// NodeModes: nodes and node cost per way of managing the nodes (spec 035). The lines sum to Monthly. Not part of the
+	// cost math; absent when there are no nodes.
+	NodeModes             []NodeModeLine `json:",omitempty"`
 	Namespaces, Workloads []Line
 	Recs                  []Rec
 	// Labels: per label key, what the pods with each value cost, and the pods without the key last (S30). Same total as Namespaces.
@@ -164,8 +188,13 @@ type Report struct {
 	// IdleUnshared: the idle of nodes whose pods cost nothing, which no line gets (S51); set only by ShareIdle.
 	IdleUnshared float64 `json:",omitempty"`
 	idleUnshared float64
-	Risks        []Risk `json:",omitempty"` // workloads at risk (spec 033); set by the caller from Risks
-	Sizes        []Size `json:"-"`          // served to the workload autoscaler (GET /v1/clusters/{id}/recommendations), not in the report
+	// GPUs no pod requested, and what they cost per month (already in IdleMonthly); GPUEstimate: some GPU price is an estimate (spec 044).
+	IdleGPUs       int64   `json:",omitempty"`
+	IdleGPUMonthly float64 `json:",omitempty"`
+	GPUEstimate    bool    `json:",omitempty"`
+	GPUNoRate      bool    `json:",omitempty"` // some GPU node had no CPU and memory rate, so its whole price is on the GPUs
+	Risks          []Risk  `json:",omitempty"` // workloads at risk (spec 033); set by the caller from Risks
+	Sizes          []Size  `json:"-"`          // served to the workload autoscaler (GET /v1/clusters/{id}/recommendations), not in the report
 }
 
 // Size is one container's recommended requests before the 20% filter that makes Recs: once the autoscaler has applied a
@@ -191,7 +220,9 @@ func Build(nodes []Node, pods []Pod, fallback Prices) Report {
 		r.Capacity = add(r.Capacity, n.Capacity)
 		r.Monthly += byNode[n.Name].Monthly(n.Capacity)
 	}
+	r.NodeModes = BuildNodeModes(nodes, func(n Node) float64 { return byNode[n.Name].Monthly(n.Capacity) })
 
+	gpu := gpuPrices(nodes, byNode) // rewrites byNode to CPU and memory only on GPU nodes
 	type agg struct {
 		pods           int
 		req, lim, peak Resources
@@ -202,10 +233,12 @@ func Build(nodes []Node, pods []Pod, fallback Prices) Report {
 		manLim         int64    // the highest manifest memory limit, for MemCap
 		uses           []podUse // one per replica, for the per-pod saving
 		pod            string   // the first pod seen
+		gitops         string
 	}
-	reqs, bursts := map[string]Resources{}, map[string]Resources{}
+	reqs, bursts, gpuReq := map[string]Resources{}, map[string]Resources{}, map[string]int64{}
 	for _, pod := range pods {
 		for _, c := range pod.Containers {
+			gpuReq[pod.Node] += c.GPU
 			reqs[pod.Node] = add(reqs[pod.Node], c.Request)
 			bursts[pod.Node] = add(bursts[pod.Node], excess(c.Usage, c.Request))
 		}
@@ -218,6 +251,14 @@ func Build(nodes []Node, pods []Pod, fallback Prices) Report {
 		rm, bm := share(n.Capacity.MemBytes, rq.MemBytes, b.MemBytes)
 		fits[n.Name] = fit{Prices{p.CPUHour * rc, p.GiBHour * rm}, Prices{p.CPUHour * bc, p.GiBHour * bm}}
 		idle[n.Name] = p.Monthly(excess(n.Capacity, add(rq, b)))
+		if g, ok := gpu[n.Name]; ok {
+			free := max(g.units-gpuReq[n.Name], 0)
+			r.IdleGPUs += free
+			r.IdleGPUMonthly += float64(free) * g.unit
+			r.GPUEstimate = r.GPUEstimate || g.estimate
+			r.GPUNoRate = r.GPUNoRate || g.noRate
+			idle[n.Name] += float64(free) * g.unit
+		}
 		r.IdleMonthly += idle[n.Name]
 	}
 	nsLines := map[string]*Line{}
@@ -231,9 +272,18 @@ func Build(nodes []Node, pods []Pod, fallback Prices) Report {
 		if !ok {
 			p, f = fallback, fit{fallback, fallback}
 		}
-		var cost float64
+		var cost, gpuCost float64
+		var gpus int64
 		var req, used Resources
 		for _, c := range pod.Containers {
+			if g, ok := gpu[pod.Node]; ok && c.GPU > 0 {
+				k := 1.0 // requests above the node's GPUs: only a stale snapshot, scale to fit as share does
+				if need := gpuReq[pod.Node]; need > g.units {
+					k = float64(g.units) / float64(need)
+				}
+				gpus += c.GPU
+				gpuCost += float64(c.GPU) * g.unit * k
+			}
 			if c.HasUsage && c.Request.MilliCPU > 0 {
 				req.MilliCPU += c.Request.MilliCPU
 				used.MilliCPU += c.Usage.MilliCPU
@@ -256,6 +306,7 @@ func Build(nodes []Node, pods []Pod, fallback Prices) Report {
 			if g.pods == 0 {
 				g.pod = pod.Name
 			}
+			g.gitops = cmp.Or(g.gitops, pod.GitOps)
 			g.sidecar, g.injected = g.sidecar || c.Sidecar, g.injected || c.Injected
 			g.pods++
 			g.req = Max(g.req, c.Request)
@@ -267,9 +318,16 @@ func Build(nodes []Node, pods []Pod, fallback Prices) Report {
 			}
 			g.uses = append(g.uses, podUse{a, p}) // unfitted: the saving compares list prices of today's and the recommended size
 		}
+		cost += gpuCost
 		podCost = append(podCost, cost)
-		line(nsLines, pod.Namespace, Line{Namespace: pod.Namespace}).add(cost, req, used)
-		line(wlLines, [2]string{pod.Namespace, pod.Workload}, Line{Namespace: pod.Namespace, Workload: pod.Workload}).add(cost, req, used)
+		est := gpus > 0 && gpu[pod.Node].estimate
+		for _, l := range []*Line{
+			line(nsLines, pod.Namespace, Line{Namespace: pod.Namespace}),
+			line(wlLines, [2]string{pod.Namespace, pod.Workload}, Line{Namespace: pod.Namespace, Workload: pod.Workload}),
+		} {
+			l.add(cost, req, used)
+			l.GPUs, l.GPUMonthly, l.GPUEstimate = l.GPUs+gpus, l.GPUMonthly+gpuCost, l.GPUEstimate || est
+		}
 	}
 	charged := map[string]float64{} // per node, what its pods cost
 	for i, pod := range pods {
@@ -322,7 +380,7 @@ func Build(nodes []Node, pods []Pod, fallback Prices) Report {
 			saveCPU += c - ac
 		}
 		r.Recs = append(r.Recs, Rec{k.ns, k.wl, k.c, g.pods, g.req, rec, g.lim, save, g.oom, throttled, nil, "", nowCPU, nowMem, saveCPU,
-			g.pod, g.peak.MilliCPU, g.peak.MemBytes, nowCPU + nowMem, g.sidecar, g.injected, false})
+			g.pod, g.peak.MilliCPU, g.peak.MemBytes, nowCPU + nowMem, g.sidecar, g.injected, false, false, g.gitops, "", false})
 	}
 	slices.SortFunc(r.Recs, func(a, b Rec) int {
 		return cmp.Or(cmp.Compare(b.MonthlySaving, a.MonthlySaving), cmp.Compare(a.Namespace+a.Workload+a.Container, b.Namespace+b.Workload+b.Container))
@@ -331,6 +389,53 @@ func Build(nodes []Node, pods []Pod, fallback Prices) Report {
 		return cmp.Or(cmp.Compare(a.Namespace, b.Namespace), cmp.Compare(a.Workload, b.Workload), cmp.Compare(a.Container, b.Container))
 	})
 	return r
+}
+
+type gpuNode struct {
+	unit     float64 // monthly price of one GPU unit
+	estimate bool
+	noRate   bool
+	units    int64
+}
+
+// gpuPrices prices the GPUs of every node that declares some: one unit = (node price - CPU and memory at the family's rates) / GPU
+// units. Without family rates the whole price is on the GPUs; a remainder below 0 is clamped to 0; both are marked estimate.
+// It scales prices[node] down to the CPU and memory part, so CPU and memory cost what they cost and the GPUs the rest (spec 044).
+func gpuPrices(nodes []Node, prices map[string]Prices) map[string]gpuNode {
+	out := map[string]gpuNode{}
+	for _, n := range nodes {
+		if n.GPU <= 0 {
+			continue
+		}
+		p := prices[n.Name]
+		total := p.Monthly(n.Capacity)
+		est, rest := n.Family == nil || n.FamilyDerived, 0.0
+		if n.Family != nil {
+			rest = n.Family.Monthly(n.Capacity)
+		}
+		if rest > total {
+			rest, est = total, true
+		}
+		if total > 0 {
+			k := rest / total
+			prices[n.Name] = Prices{p.CPUHour * k, p.GiBHour * k}
+		}
+		out[n.Name] = gpuNode{(total - rest) / float64(n.GPU), est, n.Family == nil, n.GPU}
+	}
+	return out
+}
+
+// GPUUnitMonthly is the monthly price of one GPU unit on every node that declares GPUs, as Build prices it (spec 044).
+func GPUUnitMonthly(nodes []Node, fallback Prices) map[string]float64 {
+	byNode := map[string]Prices{}
+	for _, n := range nodes {
+		byNode[n.Name] = orElse(n.Prices, fallback)
+	}
+	out := map[string]float64{}
+	for name, g := range gpuPrices(nodes, byNode) {
+		out[name] = g.unit
+	}
+	return out
 }
 
 // ShareIdle gives every line its part of the idle cost, per node in proportion to what its pods cost there (S51).
@@ -366,249 +471,3 @@ func MemCap(mem, lim int64) (_ int64, capped bool) {
 // OOMFloor is the least memory request for a container OOM-killed with request req and limit lim (0: none):
 // it was killed at its limit (or, with none, somewhere above its request), so never size below that.
 func OOMFloor(req, lim int64) int64 { return max(req, ceilMi(float64(lim)*memHeadroom)) }
-
-type ckey struct{ ns, wl, c string }
-
-// Window folds samples taken over time into one snapshot: the latest sample's pods, with each container's usage
-// replaced by the p95 CPU and the peak memory of that workload's container across every sample and replica.
-// shortcut: keeps every CPU value in memory (8 bytes × samples × replicas); move to a bucketed histogram when a window outgrows RAM.
-type Window struct {
-	Samples int
-	cpu     map[ckey][]int64
-	cpuSum  map[ckey]int64
-	span    map[ckey][2]time.Time // times of the first and last sample with usage
-	mem     map[ckey]int64
-	oom     map[ckey]int64 // OOM-killed in the window: the highest OOMFloor seen at a kill
-	last    []Pod
-	seen    map[[2]string]Pod // each Deployment's and StatefulSet's latest pod, for Seen
-}
-
-// Add takes one sample and the time it was taken; call it oldest first.
-func (w *Window) Add(at time.Time, pods []Pod) {
-	if w.cpu == nil {
-		w.cpu, w.cpuSum, w.span, w.mem, w.oom, w.seen = map[ckey][]int64{}, map[ckey]int64{}, map[ckey][2]time.Time{}, map[ckey]int64{}, map[ckey]int64{}, map[[2]string]Pod{}
-	}
-	w.Samples++
-	w.last = pods
-	for _, p := range pods {
-		if kind, _, _ := strings.Cut(p.Workload, "/"); kind == "Deployment" || kind == "StatefulSet" {
-			w.seen[[2]string{p.Namespace, p.Workload}] = p
-		}
-		for _, c := range p.Containers {
-			k := ckey{p.Namespace, p.Workload, c.Name}
-			if c.OOMKilled {
-				w.oom[k] = max(w.oom[k], OOMFloor(c.Request.MemBytes, c.Limit.MemBytes))
-			}
-			if c.HasUsage {
-				w.cpu[k] = append(w.cpu[k], c.Usage.MilliCPU)
-				w.cpuSum[k] += c.Usage.MilliCPU
-				sp := w.span[k]
-				if sp[0].IsZero() {
-					sp[0] = at
-				}
-				sp[1] = at
-				w.span[k] = sp
-				w.mem[k] = max(w.mem[k], c.Usage.MemBytes)
-			}
-		}
-	}
-}
-
-// Pods returns the latest sample's pods with the folded usage.
-func (w *Window) Pods() []Pod { return w.fold(w.last) }
-
-// Seen is Pods plus the latest pod of each Deployment and StatefulSet in the window, so one scaled to 0 since keeps its
-// size (and its OOM floor) for the workload autoscaler. Read only Sizes from it: a running workload is counted twice.
-func (w *Window) Seen() []Pod {
-	return w.fold(slices.AppendSeq(slices.Clone(w.last), maps.Values(w.seen)))
-}
-
-func (w *Window) fold(pods []Pod) []Pod {
-	out := make([]Pod, len(pods))
-	for i, p := range pods {
-		p.Containers = slices.Clone(p.Containers)
-		for j := range p.Containers {
-			c := &p.Containers[j]
-			k := ckey{p.Namespace, p.Workload, c.Name}
-			c.OOMFloor, c.OOMKilled = w.oom[k]
-			if v := w.cpu[k]; len(v) > 0 {
-				slices.Sort(v)
-				c.Usage, c.HasUsage = Resources{v[(len(v)*95+99)/100-1], w.mem[k]}, true // ceil(0.95n)-th smallest
-				c.CPUAvg, c.CPUPeak, c.CPUN = w.cpuSum[k]/int64(len(v)), v[len(v)-1], len(v)
-				c.CPUFirst, c.CPULast = w.span[k][0], w.span[k][1]
-			}
-		}
-		out[i] = p
-	}
-	return out
-}
-
-func orElse(p, fallback Prices) Prices {
-	if p == (Prices{}) {
-		return fallback
-	}
-	return p
-}
-
-// Changed reports whether rec is worth applying over the current request cur: cur is unset or rec is at least 20% away.
-func Changed(cur, rec int64) bool {
-	return cur == 0 || math.Abs(float64(rec-cur)) >= material*float64(cur)
-}
-
-func (l *Line) add(cost float64, req, used Resources) {
-	l.Pods++
-	l.Monthly += cost
-	l.req, l.used = add(l.req, req), add(l.used, used)
-}
-
-// pct is used in percent of req; nil when nothing is requested.
-func pct(used, req int64) *float64 {
-	if req == 0 {
-		return nil
-	}
-	p := 100 * float64(used) / float64(req)
-	return &p
-}
-
-func line[K comparable](m map[K]*Line, k K, zero Line) *Line {
-	if m[k] == nil {
-		m[k] = &zero
-	}
-	return m[k]
-}
-
-func sorted[K comparable](m map[K]*Line) []Line {
-	out := make([]Line, 0, len(m))
-	for _, l := range m {
-		l.CPUPct, l.MemPct = pct(l.used.MilliCPU, l.req.MilliCPU), pct(l.used.MemBytes, l.req.MemBytes)
-		out = append(out, *l)
-	}
-	slices.SortFunc(out, func(a, b Line) int {
-		return cmp.Or(cmp.Compare(b.Monthly, a.Monthly), cmp.Compare(a.Namespace+a.Workload, b.Namespace+b.Workload))
-	})
-	return out
-}
-
-// Volume is one PersistentVolume. Namespace and Claim are set only while it is Bound to a claim.
-// Type is the EBS volume type, or "" when it is not an EBS CSI volume or its StorageClass is gone.
-type Volume struct {
-	Name, Namespace, Claim string
-	Bytes                  int64
-	Type                   string
-	Class                  string    // StorageClass name; "" for older agents
-	Created                time.Time // when the PV was created; zero for older agents (Kubernetes keeps no "unbound since")
-}
-
-// UnboundVolume is one unclaimed PV for the steps panel. Monthly is 0 when the type has no price (the line's Unpriced counts it).
-type UnboundVolume struct {
-	Name, Class string
-	GiB         float64
-	Created     time.Time
-	Monthly     float64
-}
-
-// StorageLine is one row of storage: a namespace's claimed volumes, or the unclaimed ones (Namespace "").
-// Unpriced counts the volumes whose type has no price; their GiB are counted but add nothing to Monthly.
-type StorageLine struct {
-	Namespace string
-	Volumes   int
-	GiB       float64
-	Monthly   float64
-	Unpriced  int
-}
-
-// Storage is billed per provisioned GiB, separate from compute (it never enters Report.Monthly or IdleMonthly).
-// Unclaimed holds PVs with no claim (Available, Released): provisioned and billed, used by nobody.
-type Storage struct {
-	Namespaces []StorageLine
-	Unclaimed  StorageLine
-	Unbound    []UnboundVolume `json:",omitempty"` // each unclaimed PV, dearest first; absent in older exports
-	Total      StorageLine
-}
-
-// BuildStorage prices volumes at perGiBMonth[type]; a missing type leaves the volume unpriced.
-func BuildStorage(vols []Volume, perGiBMonth map[string]float64) Storage {
-	var s Storage
-	by := map[string]*StorageLine{}
-	for _, v := range vols {
-		l := &s.Unclaimed
-		if v.Namespace != "" {
-			if by[v.Namespace] == nil {
-				by[v.Namespace] = &StorageLine{Namespace: v.Namespace}
-			}
-			l = by[v.Namespace]
-		}
-		gib := float64(v.Bytes) / (1 << 30)
-		price, ok := perGiBMonth[v.Type]
-		if v.Namespace == "" {
-			s.Unbound = append(s.Unbound, UnboundVolume{v.Name, v.Class, gib, v.Created, gib * price})
-		}
-		for _, x := range []*StorageLine{l, &s.Total} {
-			x.Volumes++
-			x.GiB += gib
-			if ok {
-				x.Monthly += gib * price
-			} else {
-				x.Unpriced++
-			}
-		}
-	}
-	slices.SortFunc(s.Unbound, func(a, b UnboundVolume) int {
-		return cmp.Or(cmp.Compare(b.Monthly, a.Monthly), cmp.Compare(b.GiB, a.GiB), cmp.Compare(a.Name, b.Name))
-	})
-	for _, l := range by {
-		s.Namespaces = append(s.Namespaces, *l)
-	}
-	slices.SortFunc(s.Namespaces, func(a, b StorageLine) int {
-		return cmp.Or(cmp.Compare(b.Monthly, a.Monthly), cmp.Compare(b.GiB, a.GiB), cmp.Compare(a.Namespace, b.Namespace))
-	})
-	return s
-}
-
-// LoadBalancer is one Service of type LoadBalancer with an assigned ingress. Kind is "classic", "nlb" or "unknown"
-// (another controller or an unrecognised annotation: not priced).
-type LoadBalancer struct {
-	Name, Namespace, Kind string
-}
-
-// LBLine is one namespace's load balancers; Unpriced counts those whose kind has no hourly price.
-type LBLine struct {
-	Namespace string
-	Count     int
-	Monthly   float64
-	Unpriced  int
-}
-
-// LoadBalancers is the hourly charge of load balancers, separate from compute (it never enters Report.Monthly).
-// shortcut: LCU and data-processed charges are usage-based and not visible to a read-only agent, so they are not included.
-type LoadBalancers struct {
-	Namespaces []LBLine
-	Total      LBLine
-}
-
-// BuildLoadBalancers prices each load balancer at hourly[kind] x HoursPerMonth; a missing kind leaves it unpriced.
-func BuildLoadBalancers(lbs []LoadBalancer, hourly map[string]float64) LoadBalancers {
-	var s LoadBalancers
-	by := map[string]*LBLine{}
-	for _, lb := range lbs {
-		if by[lb.Namespace] == nil {
-			by[lb.Namespace] = &LBLine{Namespace: lb.Namespace}
-		}
-		price, ok := hourly[lb.Kind]
-		for _, x := range []*LBLine{by[lb.Namespace], &s.Total} {
-			x.Count++
-			if ok {
-				x.Monthly += price * HoursPerMonth
-			} else {
-				x.Unpriced++
-			}
-		}
-	}
-	for _, l := range by {
-		s.Namespaces = append(s.Namespaces, *l)
-	}
-	slices.SortFunc(s.Namespaces, func(a, b LBLine) int {
-		return cmp.Or(cmp.Compare(b.Monthly, a.Monthly), cmp.Compare(b.Count, a.Count), cmp.Compare(a.Namespace, b.Namespace))
-	})
-	return s
-}

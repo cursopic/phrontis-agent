@@ -1,0 +1,58 @@
+[
+  {
+    "group": "recommender",
+    "label": "Recommender",
+    "role": "roles/recommender.viewer",
+    "reason": "Read the cost advice that Google already made: idle VMs, disks, addresses and images, machine types, Cloud SQL and commitments. The free quota is 100 reads a day for the whole Google organization, so the agent reads once a day."
+  },
+  {
+    "group": "disks",
+    "label": "Persistent disks",
+    "permissions": [
+      "compute.disks.list"
+    ],
+    "reason": "Find the zones that hold disks, to know where to ask Recommender. Only the zone names are used."
+  },
+  {
+    "group": "addresses",
+    "label": "IP addresses",
+    "permissions": [
+      "compute.addresses.list"
+    ],
+    "reason": "Find the regions that hold reserved addresses, to know where to ask Recommender. Only the region names are used."
+  },
+  {
+    "group": "routers",
+    "label": "Cloud Routers",
+    "permissions": [
+      "compute.routers.list",
+      "compute.routers.get"
+    ],
+    "reason": "Check that the agent can see Cloud NAT routers. Nothing from them is sent."
+  },
+  {
+    "group": "regions",
+    "label": "Regions",
+    "permissions": [
+      "compute.regions.list"
+    ],
+    "reason": "Check that the agent can see the region list. Nothing is sent."
+  },
+  {
+    "group": "zones",
+    "label": "Zones",
+    "permissions": [
+      "compute.zones.list"
+    ],
+    "reason": "Check that the agent can see the zone list. Nothing is sent."
+  },
+  {
+    "group": "monitoring",
+    "label": "Cloud NAT traffic",
+    "permissions": [
+      "monitoring.timeSeries.list"
+    ],
+    "optional": true,
+    "reason": "Find Cloud NAT gateways that carried no traffic for 14 days. This right reads all metrics of the project and IAM cannot narrow it: the agent asks only for router.googleapis.com/nat/sent_bytes_count and received_bytes_count, but the right itself is wider than that. Off by default."
+  }
+]

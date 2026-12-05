@@ -15,6 +15,9 @@ spec:
   template:
     metadata:
       labels: {{- include "phrontis-agent.labels" . | nindent 8 }}
+        {{- if .Values.cloud.azure.clientId }}
+        azure.workload.identity/use: "true"
+        {{- end }}
     spec:
       # No checksum annotation for the key: a rotated key gets a 401, the agent exits, and the restart reads the new Secret.
       serviceAccountName: {{ .Release.Name }}
@@ -22,6 +25,10 @@ spec:
         runAsNonRoot: true
         runAsUser: 65532
         runAsGroup: 65532
+        {{- if .Values.cloud.aws.projectedToken }}
+        {{- if .Values.cloud.aws.podIdentity }}{{ fail "cloud.aws.projectedToken is for IRSA outside EKS; do not combine it with cloud.aws.podIdentity" }}{{ end }}
+        fsGroup: 65532 # the projected token file is readable by the agent's group, not only by root
+        {{- end }}
         seccompProfile:
           type: RuntimeDefault
       containers:
@@ -31,18 +38,90 @@ spec:
           args:
             - --api={{ required "set api.url" .Values.api.url }}
             - --every={{ .Values.every }}
+            {{- if .Values.metrics.enabled }}
+            - --metrics-host=$(POD_IP)
+            - --metrics-port={{ .Values.metrics.port }}
+            - --metrics-cluster={{ .Values.metrics.cluster | default .Release.Name }}
+            {{- end }}
+          {{- if .Values.metrics.enabled }}
+          ports:
+            - name: metrics
+              containerPort: {{ .Values.metrics.port }}
+          {{- end }}
           env:
+            {{- if .Values.metrics.enabled }}
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            {{- end }}
             - name: PHRONTIS_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: {{ include "phrontis-agent.secret" . }}
                   key: {{ .Values.api.existingSecretKey }}
+            {{- if or .Values.cloud.aws.roleArn .Values.cloud.aws.podIdentity }}
+            - name: AWS_REGION
+              value: {{ required "set cloud.aws.region (for example eu-west-1) when cloud.aws.roleArn or cloud.aws.podIdentity is set" .Values.cloud.aws.region | quote }}
+            {{- end }}
+            {{- if .Values.cloud.aws.projectedToken }}
+            - name: AWS_ROLE_ARN
+              value: {{ required "cloud.aws.projectedToken needs cloud.aws.roleArn" .Values.cloud.aws.roleArn | quote }}
+            - name: AWS_WEB_IDENTITY_TOKEN_FILE
+              value: /var/run/secrets/eks.amazonaws.com/serviceaccount/token
+            {{- end }}
+            {{- if .Values.cloud.azure.clientId }}
+            - name: PHRONTIS_AZURE_SUBSCRIPTION_ID
+              value: {{ required "set cloud.azure.subscriptionId when cloud.azure.clientId is set" .Values.cloud.azure.subscriptionId | quote }}
+            {{- end }}
+            {{- with .Values.cloud.gcp.projectId }}
+            - name: PHRONTIS_GCP_PROJECT_ID
+              value: {{ if regexMatch "^[a-z][a-z0-9-]{4,28}[a-z0-9]$" . }}{{ . | quote }}{{ else }}{{ fail "cloud.gcp.projectId must be a project id (for example my-project-123), not the project number or name" }}{{ end }}
+            {{- end }}
+            {{- if .Values.cloud.oci.compartmentId }}
+            - name: PHRONTIS_OCI_COMPARTMENT_ID
+              value: {{ if regexMatch "^ocid1[.](compartment|tenancy)[.]oc[0-9]{1,2}[.][a-z0-9-]{0,32}[.][a-z0-9]{10,100}$" .Values.cloud.oci.compartmentId }}{{ .Values.cloud.oci.compartmentId | quote }}{{ else }}{{ fail "cloud.oci.compartmentId must be the OCID of a compartment or the tenancy (ocid1.compartment... or ocid1.tenancy...)" }}{{ end }}
+            - name: PHRONTIS_OCI_REGION
+              value: {{ if regexMatch "^[a-z]{2}-[a-z]+(-[a-z]+)?-[0-9]{1,2}$" (required "set cloud.oci.region (the region of the cluster, for example eu-frankfurt-1) when cloud.oci.compartmentId is set" .Values.cloud.oci.region) }}{{ .Values.cloud.oci.region | quote }}{{ else }}{{ fail "cloud.oci.region must be a region identifier such as eu-frankfurt-1" }}{{ end }}
+            {{- with .Values.cloud.oci.homeRegion }}
+            - name: PHRONTIS_OCI_HOME_REGION
+              value: {{ if regexMatch "^[a-z]{2}-[a-z]+(-[a-z]+)?-[0-9]{1,2}$" . }}{{ . | quote }}{{ else }}{{ fail "cloud.oci.homeRegion must be a region identifier such as us-ashburn-1" }}{{ end }}
+            {{- end }}
+            {{- end }}
+            {{- if .Values.cloud.gcp.natCheck }}
+            - name: PHRONTIS_GCP_NAT_CHECK
+              value: "true"
+            {{- end }}
+            {{- if .Values.cloud.aws.costExplorer }}
+            - name: PHRONTIS_AWS_COST_EXPLORER
+              value: "true"
+            {{- end }}
+            {{- if .Values.cloud.aws.costAnomalies }}
+            - name: PHRONTIS_AWS_COST_ANOMALIES
+              value: "true"
+            {{- end }}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities:
               drop: [ALL]
           resources: {{- toYaml .Values.resources | nindent 12 }}
+          {{- if .Values.cloud.aws.projectedToken }}
+          volumeMounts:
+            - name: aws-iam-token
+              mountPath: /var/run/secrets/eks.amazonaws.com/serviceaccount
+              readOnly: true
+          {{- end }}
+      {{- if .Values.cloud.aws.projectedToken }}
+      volumes:
+        - name: aws-iam-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: sts.amazonaws.com
+                  expirationSeconds: 86400
+                  path: token
+      {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector: {{- toYaml . | nindent 8 }}
       {{- end }}

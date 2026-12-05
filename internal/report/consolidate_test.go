@@ -127,3 +127,55 @@ func TestConsolidateSkipsCordonedAndZeroCapacityTargets(t *testing.T) {
 		}
 	}
 }
+
+func gnode(name string, gpu int64) Node { n := cnode(name); n.GPU = gpu; return n }
+
+func gpod(name, node string, gpu int64) Pod {
+	p := cpod(name, node, "Deployment/"+name, 100, 1)
+	p.Containers[0].GPU = gpu
+	return p
+}
+
+// a (candidate) holds the GPU pods; b is busy enough to stay and has the given GPU units.
+func gpuCluster(bGPU int64, gpuPods ...Pod) []NodeVerdict {
+	nodes := []Node{gnode("a", 1), gnode("b", bGPU)}
+	pods := append([]Pod{cpod("busy", "b", "Deployment/busy", 3000, 12)}, gpuPods...)
+	return Consolidate(nodes, pods, nil)
+}
+
+func TestConsolidateGPUPodNeedsFreeGPU(t *testing.T) {
+	v := verdict(t, gpuCluster(0, gpod("train", "a", 1)), "a")
+	if v.Empty || v.Reason != "pod train needs a GPU no other node has free" {
+		t.Errorf("no GPU target: %+v", v)
+	}
+	if v := verdict(t, gpuCluster(1, gpod("train", "a", 1)), "a"); !v.Empty || !slices.Equal(v.To, []string{"b"}) {
+		t.Errorf("free GPU target: %+v", v)
+	}
+	// the target's GPU is taken by its own pod
+	if v := verdict(t, gpuCluster(1, gpod("train", "a", 1), gpod("own", "b", 1)), "a"); v.Empty {
+		t.Errorf("GPU already requested on b: %+v", v)
+	}
+}
+
+func TestConsolidateTwoGPUPodsOneFreeGPU(t *testing.T) {
+	v := verdict(t, gpuCluster(1, gpod("one", "a", 1), gpod("two", "a", 1)), "a")
+	if v.Empty || v.Reason != "pod two needs a GPU no other node has free" {
+		t.Errorf("only one GPU is free: %+v", v)
+	}
+}
+
+func TestConsolidateNonGPUPodsMoveToGPUNode(t *testing.T) {
+	v := verdict(t, gpuCluster(2, cpod("web", "a", "Deployment/web", 100, 1)), "a")
+	if !v.Empty {
+		t.Errorf("a plain pod may land on a GPU node: %+v", v)
+	}
+}
+
+// A target whose pods request more GPUs than it declares (unknown resource name, older agent) still takes plain pods.
+func TestConsolidatePlainPodIgnoresOverRequestedGPUTarget(t *testing.T) {
+	nodes := []Node{gnode("a", 0), gnode("b", 0)}
+	pods := []Pod{cpod("busy", "b", "Deployment/busy", 3000, 12), gpod("odd", "b", 1), cpod("web", "a", "Deployment/web", 100, 1)}
+	if v := verdict(t, Consolidate(nodes, pods, nil), "a"); !v.Empty {
+		t.Errorf("a plain pod must not need free GPUs: %+v", v)
+	}
+}

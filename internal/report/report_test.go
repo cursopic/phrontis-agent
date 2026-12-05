@@ -21,12 +21,12 @@ func TestBuild(t *testing.T) {
 	nodes := []Node{{Name: "n1", Capacity: Resources{4000, 8 * gi}}}
 	pods := []Pod{
 		// over-requested deployment, two replicas
-		{"shop", "web-a", "Deployment/web", "n1", []Container{ct("app", Resources{1000, 2 * gi}, Resources{100, 200 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false},
-		{"shop", "web-b", "Deployment/web", "n1", []Container{ct("app", Resources{1000, 2 * gi}, Resources{120, 300 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false},
+		{"shop", "web-a", "Deployment/web", "n1", []Container{ct("app", Resources{1000, 2 * gi}, Resources{100, 200 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""},
+		{"shop", "web-b", "Deployment/web", "n1", []Container{ct("app", Resources{1000, 2 * gi}, Resources{120, 300 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""},
 		// no requests at all: charged by usage, told to set them
-		{"ops", "cron", "Pod/cron", "n1", []Container{ct("job", Resources{}, Resources{500, 100 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false},
+		{"ops", "cron", "Pod/cron", "n1", []Container{ct("job", Resources{}, Resources{500, 100 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""},
 		// unmeasured: charged by request, never sized
-		{"ops", "new", "Pod/new", "n1", []Container{ct("app", Resources{200, 64 * mi}, Resources{}, false)}, false, nil, false, false, false, false, false, false, nil, false, false},
+		{"ops", "new", "Pod/new", "n1", []Container{ct("app", Resources{200, 64 * mi}, Resources{}, false)}, false, nil, false, false, false, false, false, false, nil, false, false, ""},
 		// static pod: costed, never sized
 		{Namespace: "kube-system", Name: "etcd", Workload: "Pod/etcd", Node: "n1", Static: true, Containers: []Container{ct("etcd", Resources{100, 0}, Resources{20, 50 * mi}, true)}},
 	}
@@ -131,7 +131,7 @@ func TestOvercommittedNodeKeepsTotal(t *testing.T) {
 		{Name: "n3", Capacity: Resources{1000, 1 * gi}}, // requests 2000m on 1000m (stale snapshot): halved
 	}
 	pod := func(name, node string, req, use Resources) Pod {
-		return Pod{"ns", name, "Pod/" + name, node, []Container{ct("app", req, use, true)}, false, nil, false, false, false, false, false, false, nil, false, false}
+		return Pod{"ns", name, "Pod/" + name, node, []Container{ct("app", req, use, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""}
 	}
 	pods := []Pod{
 		pod("big", "n1", Resources{1500, 1 * gi}, Resources{100, 200 * mi}),
@@ -159,7 +159,7 @@ func TestOvercommittedNodeKeepsTotal(t *testing.T) {
 }
 
 func TestSmallGapIsNotARecommendation(t *testing.T) {
-	pods := []Pod{{"a", "p", "Pod/p", "n", []Container{ct("c", Resources{120, 130 * mi}, Resources{100, 100 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false}}
+	pods := []Pod{{"a", "p", "Pod/p", "n", []Container{ct("c", Resources{120, 130 * mi}, Resources{100, 100 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""}}
 	r := Build(nil, pods, Prices{1, 1})
 	if len(r.Recs) != 0 {
 		t.Fatalf("120m/130Mi vs recommended 120m/130Mi is no change, got %+v", r.Recs)
@@ -188,7 +188,7 @@ func TestBuildPerNodePrices(t *testing.T) {
 	nodes := []Node{{Name: "a", Capacity: c, Prices: cheap}, {Name: "b", Capacity: c, Prices: dear}, {Name: "c", Capacity: c}} // c has no price: flat
 	// Two replicas of one workload, on a and b; usage 100m/100Mi each.
 	mk := func(name, node string) Pod {
-		return Pod{"ns", name, "Deployment/w", node, []Container{ct("app", Resources{1000, 2 * gi}, Resources{100, 100 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false}
+		return Pod{"ns", name, "Deployment/w", node, []Container{ct("app", Resources{1000, 2 * gi}, Resources{100, 100 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""}
 	}
 	r := Build(nodes, []Pod{mk("p1", "a"), mk("p2", "b"), mk("p3", "gone")}, flat)
 
@@ -206,7 +206,7 @@ func TestBuildPerNodePrices(t *testing.T) {
 func TestUnlistedNodeBurstIsFlat(t *testing.T) {
 	flat := Prices{CPUHour: 0.03, GiBHour: 0.004}
 	req, use := Resources{100, 64 * mi}, Resources{900, 512 * mi}
-	r := Build(nil, []Pod{{"ns", "p", "Pod/p", "gone", []Container{ct("app", req, use, true)}, false, nil, false, false, false, false, false, false, nil, false, false}}, flat)
+	r := Build(nil, []Pod{{"ns", "p", "Pod/p", "gone", []Container{ct("app", req, use, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""}}, flat)
 	near(t, "workload", r.Workloads[0].Monthly, flat.Monthly(use))
 }
 
@@ -372,7 +372,7 @@ func TestBuildStorage(t *testing.T) {
 }
 
 func TestBuildLoadBalancers(t *testing.T) {
-	lbs := []LoadBalancer{{"a", "web", "classic"}, {"b", "web", "nlb"}, {"c", "web", "unknown"}, {"d", "db", "nlb"}}
+	lbs := []LoadBalancer{{Name: "a", Namespace: "web", Kind: "classic"}, {Name: "b", Namespace: "web", Kind: "nlb"}, {Name: "c", Namespace: "web", Kind: "unknown"}, {Name: "d", Namespace: "db", Kind: "nlb"}}
 	s := BuildLoadBalancers(lbs, map[string]float64{"classic": 0.03, "nlb": 0.027})
 	// web: (0.03+0.027)*730 = 41.61, one unpriced; db: 19.71.
 	if len(s.Namespaces) != 2 || s.Namespaces[0].Namespace != "web" || s.Namespaces[0].Count != 3 || s.Namespaces[0].Unpriced != 1 ||
@@ -386,7 +386,7 @@ func TestBuildLoadBalancers(t *testing.T) {
 
 func TestFloorNeverRaisesTinyRequest(t *testing.T) {
 	// 5m / 30Mi request, 1m / 10Mi usage: the 10m / 32Mi floor is above the request, so it must not become a rec (S36).
-	pods := []Pod{{"a", "p", "Pod/p", "n", []Container{ct("c", Resources{5, 30 * mi}, Resources{1, 10 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false}}
+	pods := []Pod{{"a", "p", "Pod/p", "n", []Container{ct("c", Resources{5, 30 * mi}, Resources{1, 10 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""}}
 	r := Build(nil, pods, Prices{1, 1})
 	if len(r.Recs) != 0 {
 		t.Fatalf("floor alone must not raise a request, got %+v", r.Recs)
@@ -405,7 +405,7 @@ func TestFloorSavingNeverNegativePerReplica(t *testing.T) {
 	// Replica a requests 500m / 256Mi, replica b 5m / 30Mi; both use 1m / 10Mi. The rec is 10m / 32Mi (the floor).
 	// b must not show a cost for the floor: its saving is 0, a's is the full cut (S36b).
 	mk := func(name string, req Resources) Pod {
-		return Pod{"ns", name, "Deployment/w", "n", []Container{ct("c", req, Resources{1, 10 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false}
+		return Pod{"ns", name, "Deployment/w", "n", []Container{ct("c", req, Resources{1, 10 * mi}, true)}, false, nil, false, false, false, false, false, false, nil, false, false, ""}
 	}
 	pr := Prices{1, 1}
 	r := Build(nil, []Pod{mk("a", Resources{500, 256 * mi}), mk("b", Resources{5, 30 * mi})}, pr)

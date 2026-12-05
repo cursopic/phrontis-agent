@@ -23,12 +23,24 @@ type NodePool struct {
 	SpotShare float64  // share of Monthly on nodes that only run spot-safe pods
 	OnDemand  []string // "ns/Kind/name" workloads to pin to on-demand
 	Unplaced  int      // pods no offer can fit
+	GPUPods   int      `json:",omitempty"` // pods that request GPUs: left out, offers have no GPU capacity (spec 044)
 }
 
 const (
 	nodeReserve = 0.10 // kubelet/OS share of every node's CPU and memory
 	maxFamilies = 5
 )
+
+// GPUNodesMonthly is what the GPU nodes cost per month, whole price; a caller takes it off `current` since GPU pods are not simulated.
+func GPUNodesMonthly(nodes []Node, fallback Prices) float64 {
+	var m float64
+	for _, n := range nodes {
+		if n.GPU > 0 {
+			m += orElse(n.Prices, fallback).Monthly(n.Capacity)
+		}
+	}
+	return m
+}
 
 // BuildNodePool packs the pods onto each offer's nodes by first-fit decreasing and returns the cheapest.
 // Spot-safe pods (Deployments with >= 2 pods in this sample) and on-demand pods are packed apart, since a node is one or the other.
@@ -51,8 +63,13 @@ func BuildNodePool(pods []Pod, recs []Rec, offers []Offer, current float64) Node
 	replicas := map[[2]string]int{}
 	daemon := map[[2]string]Resources{} // per DaemonSet: its largest pod
 	var items []item
+	gpuPods := 0
 	for _, p := range pods {
 		if p.Static {
+			continue
+		}
+		if slices.ContainsFunc(p.Containers, func(c Container) bool { return c.GPU > 0 }) {
+			gpuPods++
 			continue
 		}
 		var d Resources
@@ -109,7 +126,7 @@ func BuildNodePool(pods []Pod, recs []Rec, offers []Offer, current float64) Node
 		return len(used)
 	}
 
-	var out NodePool
+	out := NodePool{GPUPods: gpuPods}
 	var plans []plan
 	for _, o := range offers {
 		if a := alloc(o); a.MilliCPU > 0 && a.MemBytes > 0 {
@@ -137,7 +154,7 @@ func BuildNodePool(pods []Pod, recs []Rec, offers []Offer, current float64) Node
 	}
 	slices.Sort(pins)
 	if placed == 0 {
-		return NodePool{Unplaced: out.Unplaced}
+		return NodePool{Unplaced: out.Unplaced, GPUPods: gpuPods}
 	}
 	var ok []plan
 	for _, p := range plans {
@@ -151,7 +168,7 @@ func BuildNodePool(pods []Pod, recs []Rec, offers []Offer, current float64) Node
 		ok = append(ok, p)
 	}
 	if len(ok) == 0 {
-		return NodePool{Unplaced: out.Unplaced}
+		return NodePool{Unplaced: out.Unplaced, GPUPods: gpuPods}
 	}
 	slices.SortFunc(ok, func(a, b plan) int {
 		return cmp.Or(cmp.Compare(a.cost, b.cost), cmp.Compare(a.nodes, b.nodes), cmp.Compare(a.o.Type, b.o.Type))

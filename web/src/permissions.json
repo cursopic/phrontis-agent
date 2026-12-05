@@ -6,9 +6,10 @@
       "pods",
       "persistentvolumes",
       "services",
-      "limitranges"
+      "limitranges",
+      "resourcequotas"
     ],
-    "reason": "Node size and price, what each pod requests, volumes and load balancers, and the defaults a namespace sets."
+    "reason": "Node size and price, what each pod requests, volumes and load balancers, the defaults a namespace sets, and the quotas that cap how much it may request."
   },
   {
     "group": "",
@@ -23,11 +24,12 @@
   {
     "group": "apps",
     "resources": [
+      "deployments",
       "replicasets",
       "statefulsets",
       "daemonsets"
     ],
-    "reason": "Find the workload that owns each pod, so cost is shown per workload."
+    "reason": "Find the workload that owns each pod, so cost is shown per workload. Of a Deployment only its labels and annotations are read, to tell whether Git manages it."
   },
   {
     "group": "policy",

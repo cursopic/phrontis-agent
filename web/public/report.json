@@ -1,12 +1,45 @@
 {
-  "Nodes": 6,
+  "Nodes": 7,
   "Capacity": {
-    "MilliCPU": 12000,
-    "MemBytes": 51539607552
+    "MilliCPU": 20000,
+    "MemBytes": 85899345920
   },
-  "Monthly": 503.69999999999993,
-  "IdleMonthly": 145.26429687499999,
+  "Monthly": 772.3399999999999,
+  "IdleMonthly": 212.42429687499998,
+  "NodeModes": [
+    {
+      "Mode": "karpenter",
+      "Nodes": 3,
+      "Monthly": 251.84999999999997
+    },
+    {
+      "Mode": "eks-auto-mode",
+      "Nodes": 1,
+      "Monthly": 83.94999999999999
+    },
+    {
+      "Mode": "managed-node-group",
+      "Nodes": 2,
+      "Monthly": 167.89999999999998
+    },
+    {
+      "Mode": "unknown",
+      "Nodes": 1,
+      "Monthly": 268.64
+    }
+  ],
   "Namespaces": [
+    {
+      "Namespace": "ml",
+      "Workload": "",
+      "Pods": 2,
+      "Monthly": 201.48,
+      "CPUPct": 85,
+      "MemPct": 82.03125,
+      "GPUs": 3,
+      "GPUMonthly": 201.48,
+      "GPUEstimate": true
+    },
     {
       "Namespace": "checkout",
       "Workload": "",
@@ -43,12 +76,23 @@
       "Namespace": "kube-system",
       "Workload": "",
       "Pods": 9,
-      "Monthly": 26.861718749999998,
+      "Monthly": 26.861718749999994,
       "CPUPct": 7.555555555555555,
       "MemPct": 49.67948717948718
     }
   ],
   "Workloads": [
+    {
+      "Namespace": "ml",
+      "Workload": "StatefulSet/trainer",
+      "Pods": 1,
+      "Monthly": 134.32,
+      "CPUPct": 85,
+      "MemPct": 82.03125,
+      "GPUs": 2,
+      "GPUMonthly": 134.32,
+      "GPUEstimate": true
+    },
     {
       "Namespace": "checkout",
       "Workload": "Deployment/api",
@@ -56,6 +100,17 @@
       "Monthly": 104.02499999999999,
       "CPUPct": 18,
       "MemPct": 29.296875
+    },
+    {
+      "Namespace": "ml",
+      "Workload": "Deployment/embed",
+      "Pods": 1,
+      "Monthly": 67.16,
+      "CPUPct": 85,
+      "MemPct": 82.03125,
+      "GPUs": 1,
+      "GPUMonthly": 67.16,
+      "GPUEstimate": true
     },
     {
       "Namespace": "payments",
@@ -125,7 +180,7 @@
       "Namespace": "kube-system",
       "Workload": "Deployment/coredns",
       "Pods": 2,
-      "Monthly": 5.9740234375000005,
+      "Monthly": 5.9740234375,
       "CPUPct": 4,
       "MemPct": 35.714285714285715
     },
@@ -182,14 +237,15 @@
         "MilliCPU": 0,
         "MemBytes": 0
       },
-      "MonthlySaving": 26.011953125,
+      "MonthlySaving": 26.011953124999998,
       "OOMKilled": false,
       "Throttled": false,
       "Explanation": "Sized on the peak CPU and memory of the live samples, plus 20% CPU and 30% memory headroom.",
       "Pod": "kafka-connect-0",
       "CPUUsage": 150,
       "MemUsage": 1258291200,
-      "MonthlyCost": 36.5
+      "MonthlyCost": 36.5,
+      "GitOps": "flux"
     },
     {
       "Namespace": "checkout",
@@ -211,7 +267,13 @@
       "MonthlySaving": 25.970890625,
       "OOMKilled": false,
       "Throttled": false,
-      "Explanation": "Sized on the peak CPU and memory of the live samples, plus 20% CPU and 30% memory headroom.",
+      "HPA": {
+        "Name": "web",
+        "Resources": [
+          "cpu"
+        ]
+      },
+      "Explanation": "Sized on the peak CPU and memory of the live samples, plus 20% CPU and 30% memory headroom; HPA web scales this workload, so a request change can move its replica count.",
       "Pod": "web-5c4b-a",
       "CPUUsage": 60,
       "MemUsage": 125829120,
@@ -263,11 +325,12 @@
       "MonthlySaving": 9.922011718749998,
       "OOMKilled": false,
       "Throttled": false,
-      "Explanation": "Sized on the peak CPU and memory of the live samples, plus 20% CPU and 30% memory headroom.",
+      "Explanation": "Sized on the peak CPU and memory of the live samples, plus 20% CPU and 30% memory headroom; memory still growing, a larger request may hide a leak.",
       "Pod": "prometheus-0",
       "CPUUsage": 400,
       "MemUsage": 3040870400,
-      "MonthlyCost": 36.5
+      "MonthlyCost": 36.5,
+      "MemGrowing": true
     },
     {
       "Namespace": "monitoring",
@@ -331,21 +394,23 @@
         "MemBytes": 268435456
       },
       "Recommended": {
-        "MilliCPU": 348,
-        "MemBytes": 524288000
+        "MilliCPU": 250,
+        "MemBytes": 268435456
       },
       "Limit": {
         "MilliCPU": 300,
         "MemBytes": 402653184
       },
-      "MonthlySaving": -4.030968750000001,
+      "MonthlySaving": 0,
       "OOMKilled": true,
       "Throttled": true,
       "Explanation": "Sized on the peak CPU and memory of the live samples, plus 20% CPU and 30% memory headroom; memory is held above the last OOM kill; CPU usage is within 10% of its limit, so the container is likely throttled and the limit must rise too.",
       "Pod": "worker-6f8d-a",
       "CPUUsage": 290,
       "MemUsage": 398458880,
-      "MonthlyCost": 18.586484374999998
+      "MonthlyCost": 18.586484374999998,
+      "QuotaNote": "Raise ResourceQuota payments/compute or free requests first",
+      "QuotaBlocked": true
     },
     {
       "Namespace": "data",
@@ -358,28 +423,39 @@
       },
       "Recommended": {
         "MilliCPU": 1560,
-        "MemBytes": 4886364160
+        "MemBytes": 3758096384
       },
       "Limit": {
         "MilliCPU": 0,
         "MemBytes": 0
       },
-      "MonthlySaving": -10.952851562499994,
+      "MonthlySaving": -8.354086901763225,
       "OOMKilled": false,
       "Throttled": false,
       "Explanation": "Sized on the peak CPU and memory of the live samples, plus 20% CPU and 30% memory headroom.",
       "Pod": "nightly-etl-29170",
       "CPUUsage": 1300,
       "MemUsage": 3758096384,
-      "MonthlyCost": 48.3625
+      "MonthlyCost": 48.3625,
+      "QuotaNote": "Capped by ResourceQuota data/mem-quota: 512Mi free"
     }
   ],
   "Labels": {
     "app": [
       {
+        "Value": "trainer",
+        "Pods": 1,
+        "Monthly": 134.32
+      },
+      {
         "Value": "api",
         "Pods": 3,
         "Monthly": 104.02499999999999
+      },
+      {
+        "Value": "embed",
+        "Pods": 1,
+        "Monthly": 67.16
       },
       {
         "Value": "ledger-db",
@@ -419,7 +495,7 @@
       {
         "Value": "",
         "Pods": 9,
-        "Monthly": 26.861718749999998
+        "Monthly": 26.861718749999994
       }
     ],
     "team": [
@@ -440,12 +516,30 @@
       },
       {
         "Value": "",
-        "Pods": 11,
-        "Monthly": 70.66171875
+        "Pods": 13,
+        "Monthly": 272.14171874999994
       }
     ]
   },
+  "IdleGPUs": 1,
+  "IdleGPUMonthly": 67.16,
+  "GPUEstimate": true,
+  "GPUNoRate": true,
   "Risks": [
+    {
+      "Namespace": "checkout",
+      "Workload": "Deployment/web",
+      "Container": "",
+      "Kind": "hpa",
+      "Detail": "HPA web at its maximum, 2 replicas"
+    },
+    {
+      "Namespace": "monitoring",
+      "Workload": "StatefulSet/prometheus",
+      "Container": "prometheus",
+      "Kind": "leak",
+      "Detail": "memory grew 4 days in a row, +45%, suspected leak"
+    },
     {
       "Namespace": "payments",
       "Workload": "Deployment/worker",
@@ -496,6 +590,11 @@
       "Node": "node-f",
       "Source": "aws on-demand",
       "Hourly": 0.115
+    },
+    {
+      "Node": "gpu-a",
+      "Source": "flat",
+      "Hourly": 0.368
     }
   ],
   "Samples": 1,
@@ -508,7 +607,7 @@
         "Namespace": "data",
         "Volumes": 2,
         "GiB": 600,
-        "Monthly": 57.120000000000005,
+        "Monthly": 61.88,
         "Unpriced": 0
       },
       {
@@ -529,7 +628,7 @@
         "Namespace": "checkout",
         "Volumes": 1,
         "GiB": 50,
-        "Monthly": 4.760000000000001,
+        "Monthly": 5.949999999999999,
         "Unpriced": 0
       }
     ],
@@ -556,11 +655,29 @@
         "Monthly": 9.520000000000001
       }
     ],
+    "Gp3": [
+      {
+        "Name": "pv-etl",
+        "Class": "gp2",
+        "GiB": 200,
+        "Monthly": 23.799999999999997,
+        "NewMonthly": 19.040000000000003,
+        "CheckIOPS": false
+      },
+      {
+        "Name": "pv-uploads",
+        "Class": "gp2",
+        "GiB": 50,
+        "Monthly": 5.949999999999999,
+        "NewMonthly": 4.760000000000001,
+        "CheckIOPS": false
+      }
+    ],
     "Total": {
       "Namespace": "",
       "Volumes": 7,
       "GiB": 1250,
-      "Monthly": 119.00000000000001,
+      "Monthly": 124.95,
       "Unpriced": 0
     }
   },
@@ -568,8 +685,14 @@
     "Namespaces": [
       {
         "Namespace": "checkout",
-        "Count": 2,
-        "Monthly": 41.61,
+        "Count": 3,
+        "Monthly": 63.51,
+        "Unpriced": 0
+      },
+      {
+        "Namespace": "data",
+        "Count": 1,
+        "Monthly": 19.71,
         "Unpriced": 0
       },
       {
@@ -581,10 +704,28 @@
     ],
     "Total": {
       "Namespace": "",
-      "Count": 3,
-      "Monthly": 41.61,
+      "Count": 5,
+      "Monthly": 83.22,
       "Unpriced": 1
     }
+  },
+  "IdleLBs": {
+    "Items": [
+      {
+        "Name": "legacy-api",
+        "Namespace": "checkout",
+        "Monthly": 21.9,
+        "Priced": true
+      },
+      {
+        "Name": "beta-gateway",
+        "Namespace": "data",
+        "Monthly": 19.71,
+        "Priced": true
+      }
+    ],
+    "Monthly": 41.61,
+    "Unpriced": 0
   },
   "NodePool": {
     "Families": [
@@ -603,13 +744,14 @@
       "payments/StatefulSet/ledger-db"
     ],
     "Unplaced": 0,
+    "GPUPods": 2,
     "YAML": "# Set nodeClassRef.name to your EC2NodeClass before you apply.\napiVersion: karpenter.sh/v1\nkind: NodePool\nmetadata:\n  name: phrontis\nspec:\n  disruption:\n    budgets:\n      - nodes: 10%\n    consolidateAfter: 1m\n    consolidationPolicy: WhenEmptyOrUnderutilized\n  template:\n    spec:\n      expireAfter: 720h\n      nodeClassRef:\n        group: karpenter.k8s.aws\n        kind: EC2NodeClass\n        name: default\n      requirements:\n        - key: karpenter.k8s.aws/instance-family\n          operator: In\n          values:\n            - m5\n        - key: kubernetes.io/arch\n          operator: In\n          values:\n            - amd64\n        - key: karpenter.sh/capacity-type\n          operator: In\n          values:\n            - on-demand\n  weight: 1\n---\napiVersion: karpenter.sh/v1\nkind: NodePool\nmetadata:\n  name: phrontis-spot\nspec:\n  disruption:\n    budgets:\n      - nodes: 10%\n    consolidateAfter: 1m\n    consolidationPolicy: WhenEmptyOrUnderutilized\n  template:\n    spec:\n      expireAfter: 720h\n      nodeClassRef:\n        group: karpenter.k8s.aws\n        kind: EC2NodeClass\n        name: default\n      requirements:\n        - key: karpenter.k8s.aws/instance-family\n          operator: In\n          values:\n            - m5\n        - key: kubernetes.io/arch\n          operator: In\n          values:\n            - amd64\n        - key: karpenter.sh/capacity-type\n          operator: In\n          values:\n            - spot\n      taints:\n        - effect: NoSchedule\n          key: karpenter.sh/capacity-type\n          value: spot\n"
   },
   "Spot": {
     "Priced": true,
     "Note": "made-up demo spot price, not an AWS quote",
     "Saving": 91.97218919836958,
-    "Kept": 7,
+    "Kept": 9,
     "Workloads": [
       {
         "Namespace": "checkout",
@@ -629,8 +771,8 @@
         "Namespace": "kube-system",
         "Workload": "Deployment/coredns",
         "Pods": 2,
-        "Monthly": 5.9740234375000005,
-        "Saving": 3.8961022418478266
+        "Monthly": 5.9740234375,
+        "Saving": 3.8961022418478257
       }
     ]
   },
@@ -717,6 +859,22 @@
         "System": true
       },
       {
+        "Namespace": "ml",
+        "Workload": "Deployment/embed",
+        "Container": "embed",
+        "Check": "no-limits",
+        "Level": "low",
+        "System": false
+      },
+      {
+        "Namespace": "ml",
+        "Workload": "StatefulSet/trainer",
+        "Container": "train",
+        "Check": "no-limits",
+        "Level": "low",
+        "System": false
+      },
+      {
         "Namespace": "monitoring",
         "Workload": "Deployment/grafana",
         "Container": "grafana",
@@ -745,6 +903,14 @@
   },
   "Consolidation": {
     "Verdicts": [
+      {
+        "Node": "gpu-a",
+        "CPU": 0.0375,
+        "Mem": 0.0234375,
+        "Monthly": 268.64,
+        "Empty": false,
+        "Reason": "runs StatefulSet/trainer"
+      },
       {
         "Node": "node-e",
         "CPU": 0.475,
@@ -802,5 +968,19 @@
     ],
     "Nodes": 3,
     "Monthly": 251.84999999999997
-  }
+  },
+  "CheaperRegion": [
+    {
+      "Provider": "aws",
+      "Type": "m5.large",
+      "From": "eu-central-1",
+      "To": "eu-north-1",
+      "Nodes": 6,
+      "FromHourly": 0.115,
+      "ToHourly": 0.079,
+      "Percent": 31.30434782608696,
+      "Monthly": 157.68,
+      "URL": "https://aws.amazon.com/ec2/pricing/on-demand/"
+    }
+  ]
 }
