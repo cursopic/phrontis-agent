@@ -12,8 +12,7 @@ type AzureRead struct {
 	Reason  string   `json:"reason"`
 }
 
-// AzureReads is the one list the template (deploy/azure), the agent's daily test and the Settings page agree on. A test in deploy/azure keeps
-// the template equal to it. No action is a wildcard.
+// AzureReads is the one list the access template, the agent's daily test and the Settings page agree on. No action is a wildcard.
 var AzureReads = []AzureRead{
 	{"advisor", "Azure Advisor", []string{"Microsoft.Advisor/recommendations/read"}, "Read the cost advice that Azure already made. Advisor works out its savings at retail prices."},
 	{"disks", "Managed disks", []string{"Microsoft.Compute/disks/read"}, "Find disks that no machine uses. Only the id, size, type and state are used."},

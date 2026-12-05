@@ -13,7 +13,7 @@ api:
 every: 60s                # time between samples
 
 # Read-only access to your AWS account. Off while roleArn is empty.
-# IRSA: set roleArn to the Role from deploy/aws/phrontis-readonly-role.yaml; the chart annotates the service account.
+# IRSA: set roleArn to your read-only role; the chart annotates the service account.
 # EKS Pod Identity: leave roleArn empty, set podIdentity: true and create the association yourself for the role, cluster, namespace and service account.
 cloud:
   aws:
@@ -21,17 +21,17 @@ cloud:
     podIdentity: false    # true when you use EKS Pod Identity instead of IRSA (no roleArn then)
     projectedToken: false # true on a cluster without the EKS webhook (kind, k3s): the chart mounts the token and sets AWS_ROLE_ARN itself; needs roleArn
     region: ""            # required with roleArn or podIdentity: Pod Identity does not set AWS_REGION
-    costExplorer: false   # true only if you turned on EnableCostExplorer in the template: it reads the bill of the whole account, once a day
-    costAnomalies: false  # true only if you turned on EnableCostAnomalies in the template: it reads the anomalies AWS found, at most 5 calls a day
+    costExplorer: false   # true only if your role allows Cost Explorer reads: it reads the bill of the whole account, once a day
+    costAnomalies: false  # true only if your role allows cost anomaly reads: it reads the anomalies AWS found, at most 5 calls a day
   azure:                  # AKS with Microsoft Entra Workload ID; all three empty = off, all three needed to turn it on
-    clientId: ""          # clientId output of deploy/azure/phrontis-readonly.json
+    clientId: ""          # client id of the read-only managed identity
     tenantId: ""
     subscriptionId: ""
   gcp:                    # GKE with Workload Identity Federation (direct principal binding: no annotation, no key); empty = off
-    projectId: ""         # the project id; run deploy/gcp/setup.sh first, with this release name as KSA
-    natCheck: false       # true only if you ran setup.sh with NAT_CHECK=1: it reads two Cloud NAT metrics once a day (monitoring.timeSeries.list reads all metrics of the project)
+    projectId: ""         # the project id; grant its read-only roles first to the service account named after this release
+    natCheck: false       # true only if you granted monitoring.timeSeries.list: it reads two Cloud NAT metrics once a day (monitoring.timeSeries.list reads all metrics of the project)
   oci:                    # OKE Workload Identity (enhanced clusters only; no annotation, no key); empty compartmentId = off
-    compartmentId: ""     # OCID of the compartment (or the tenancy) that the policy of deploy/oci covers
+    compartmentId: ""     # OCID of the compartment (or the tenancy) that your read-only policy covers
     region: ""            # the region of this cluster, for example eu-frankfurt-1; required with compartmentId
     homeRegion: ""        # optional: the tenancy's home region, where Cloud Advisor keeps its data; empty = the cluster's region
 

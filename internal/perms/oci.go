@@ -14,8 +14,7 @@ type OCIRead struct {
 	Reason   string `json:"reason"`
 }
 
-// OCIReads is the one list the policy template (deploy/oci), the agent's daily test and the Settings page agree on. A test in deploy/oci keeps the
-// template equal to it. Only the verb read, only on the Cloud Advisor family. Nothing reads a compute instance (GetInstance returns user data and
+// OCIReads is the one list the policy template, the agent's daily test and the Settings page agree on. Only the verb read, only on the Cloud Advisor family. Nothing reads a compute instance (GetInstance returns user data and
 // SSH keys), and nothing reads a public IP: Oracle's table gives "inspect public-ips" no API, and listing one needs "read public-ips", which this
 // first version does not ask for (no idle public IP check; Oracle's price list has no public IP item anyway).
 var OCIReads = []OCIRead{
