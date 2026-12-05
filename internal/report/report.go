@@ -157,7 +157,7 @@ type Rec struct {
 	Explanation                    string  `json:",omitempty"` // one sentence: how the values came out (see Explain)
 	// What MarkHPA needs to turn a request change into a target advice; not part of the report.
 	CPUCost, MemCost, CPUSaving float64 `json:"-"`
-	// For the CSV (S20b): an example pod (the first seen), the peak usage over the pods, and what the container costs now per month.
+	// For the CSV: an example pod (the first seen), the peak usage over the pods, and what the container costs now per month.
 	Pod         string  `json:",omitempty"`
 	CPUUsage    int64   `json:",omitempty"`
 	MemUsage    int64   `json:",omitempty"`
@@ -368,7 +368,7 @@ func Build(nodes []Node, pods []Pod, fallback Prices) Report {
 			continue
 		}
 		// A replica with a request below rec would show a negative saving from the floor alone (g.req is the largest
-		// request). Per replica, rec is charged only up to what usage needs: the floor never counts as a cost (S36b).
+		// request). Per replica, rec is charged only up to what usage needs: the floor never counts as a cost.
 		need := Resources{int64(math.Ceil(float64(g.peak.MilliCPU) * cpuHeadroom)), max(ceilMi(float64(g.peak.MemBytes)*memHeadroom), g.oomFloor)}
 		var nowCPU, nowMem, save, saveCPU float64
 		for _, u := range g.uses {
