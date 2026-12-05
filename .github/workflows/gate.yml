@@ -24,5 +24,6 @@ jobs:
         run: |
           set_args=(--set api.url=https://api.example.com --set api.key=k)
           helm lint deploy/helm/phrontis-agent "${set_args[@]}"
-          helm template r deploy/helm/phrontis-agent "${set_args[@]}" >/dev/null
+          out=$(helm template r deploy/helm/phrontis-agent "${set_args[@]}")
+          grep -qF 'image: "ghcr.io/cursopic/phrontis-agent-public:0.2.0"' <<<"$out" || { echo "wrong default image"; exit 1; }
           if helm template r deploy/helm/phrontis-agent --set api.key=k >/dev/null 2>&1; then echo "api.url must be required"; exit 1; fi
