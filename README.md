@@ -61,4 +61,6 @@ The chart's ClusterRole only has `get`, `list` and `watch`. The agent reads no S
 
 ## License
 
-Apache-2.0. See `LICENSE` and `NOTICE`.
+Proprietary. All rights reserved. See `LICENSE` and `NOTICE`.
+
+Versions published before 13 December 2026 remain available under the Apache License 2.0.
