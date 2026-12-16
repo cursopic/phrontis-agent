@@ -13,9 +13,14 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: The tagged commit is on main
+        run: git merge-base --is-ancestor HEAD origin/main
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
+          cache: false # a release is built from source only
       - run: scripts/check-allowlist.sh
       - run: go mod verify
       - run: go vet ./...
@@ -38,6 +43,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
+          cache: false # a release is built from source only
       - run: scripts/release-build.sh "$GITHUB_REF_NAME"
       - run: |
           pre=; case "$GITHUB_REF_NAME" in *-*) pre=--prerelease;; esac # v0.1.0-rc.1 must not become "latest"
