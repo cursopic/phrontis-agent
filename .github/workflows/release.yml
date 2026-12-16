@@ -5,15 +5,30 @@ on:
     tags: ["v*"]
 
 jobs:
-  allowlist:
+  # Nothing is built or signed before these pass: a tag can name a commit that no PR run has tested.
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
       - run: scripts/check-allowlist.sh
+      - run: go mod verify
+      - run: go vet ./...
+      - name: go test, red on 0 tests
+        shell: bash # with pipefail: a failed test fails the step
+        run: |
+          go test -count=1 -v ./... | tee "$RUNNER_TEMP/test.log"
+          n=$(grep -c '^--- PASS' "$RUNNER_TEMP/test.log" || true)
+          echo "go tests passed: $n"
+          [ "$n" -gt 0 ]
 
   release:
-    needs: allowlist
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -31,7 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   image:
-    needs: allowlist
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
